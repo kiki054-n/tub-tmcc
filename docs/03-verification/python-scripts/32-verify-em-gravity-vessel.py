@@ -53,3 +53,28 @@ ok &= check("m_P/m = lambda_bar/l_P（同じ値）", all(abs(A[x] - lam[x]/lP)/A
 print(f"\n  要素数の比 陽子1500/電子500 = {1500/500:.1f}  （A(e)/A(p) = 1836.15 には届かない）")
 print("\n注意：組み直しは標準物理学の恒等式の書き換えであり、TTT からの導出ではない。")
 print("残る目標：alpha（1/137.036）、m_p/m_e（1836.15…）、A(e) = 2.389e22 の3つ。")
+
+print("\n== 追記（2026-12-01 22:17〜22:36）：A(e) = (501/3)^10 x sqrt2 ==")
+import numpy as np
+V = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], float)  # 立方体に内接する正四面体
+O = V.mean(0)
+M1, M2 = (V[0] + V[1]) / 2, (V[0] + V[2]) / 2  # 頂点を1つ共有する2辺の中点
+leg1, leg2 = np.linalg.norm(M1 - O), np.linalg.norm(M2 - O)
+ang = math.degrees(math.acos((M1 - O) @ (M2 - O) / (leg1 * leg2)))
+hyp = np.linalg.norm(M1 - M2)
+print(f"  中心 O = {O}, 辺の中点 M1 = {M1}, M2 = {M2}")
+print(f"  OM1 = {leg1:.6f}, OM2 = {leg2:.6f}, 角 M1-O-M2 = {ang:.6f} 度, 斜辺 M1M2 = {hyp:.6f}")
+check("中心点と2辺の中点で直角二等辺三角形（斜辺/等辺 = sqrt2）", abs(ang - 90) < 1e-9 and abs(leg1 - leg2) < 1e-12 and abs(hyp / leg1 - math.sqrt(2)) < 1e-12)
+mids = {tuple((V[i] + V[j]) / 2) for i in range(4) for j in range(i + 1, 4)}
+check("6本の辺の中点が ±X・±Y・±Z（正八面体の頂点）", mids == {(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)})
+side = 501 / 3
+for n in (9, 10, 11):
+    print(f"  (501/3)^{n} = {side**n:.4e}   A(e)/それ = {A['e']/side**n:.4f}")
+val = side**10 * math.sqrt(2)
+rel = (val - A['e']) / A['e']
+print(f"  (501/3)^10 x sqrt2 = {val:.6e}   A(e) = {A['e']:.6e}   差 = {rel*100:+.3f} %")
+need = (A['e'] / math.sqrt(2)) ** 0.1
+print(f"  差なしに必要な1次元あたりの数 = {need:.5f}（要素数にして {3*need:.4f}）")
+print(f"  参考：G の相対不確かさ {0.00015/6.6743:.2e} → A(e) の相対不確かさ 約 {0.5*0.00015/6.6743:.1e}")
+check("(501/3)^10 x sqrt2 が A(e) に 1% 以内で一致", abs(rel) < 0.01)
+check("(501/3)^10 x sqrt2 が A(e) に G の不確かさ以内で一致", abs(rel) < 0.5 * 0.00015 / 6.6743)
