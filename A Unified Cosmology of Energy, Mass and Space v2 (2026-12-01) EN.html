@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Unified Cosmology of Energy, Mass and Space — Geometric Redefinition of Mass in Tri-Tetra Theory (TTT), 2nd ed.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f1ec;
+            --surface: #ffffff;
+            --ink: #1a1a2e;
+            --ink-secondary: #3d3d5c;
+            --muted: #6b6b8a;
+            --accent: #1e3a5f;
+            --accent-light: #4a6fa5;
+            --accent-weak: rgba(30, 58, 95, 0.08);
+            --line: rgba(26, 26, 46, 0.1);
+            --line-strong: rgba(30, 58, 95, 0.25);
+            --step-0: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+            --step-1: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+            --step-2: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+            --step-3: clamp(1.8rem, 1.4rem + 2vw, 2.8rem);
+            --step-4: clamp(2.2rem, 1.6rem + 3vw, 3.8rem);
+            --space: clamp(1.2rem, 1rem + 1vw, 2rem);
+            --radius: 8px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px -10px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Serif", "Noto Serif JP", Georgia, serif;
+            font-size: var(--step-0);
+            line-height: 1.9;
+            color: var(--ink);
+            background: var(--bg);
+            word-break: normal;
+            overflow-wrap: anywhere;
+        }
+
+        /* 格子背景パターン */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(30,58,95,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30,58,95,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 var(--space);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ヘッダー */
+        header {
+            padding: calc(var(--space) * 3) 0 calc(var(--space) * 2);
+            text-align: center;
+            border-bottom: 1px solid var(--line-strong);
+            margin-bottom: calc(var(--space) * 2);
+        }
+
+        .eyebrow {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: var(--step-4);
+            font-weight: 900;
+            line-height: 1.3;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: var(--step-1);
+            color: var(--ink-secondary);
+            font-weight: 400;
+            line-height: 1.6;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .meta {
+            margin-top: 1.5rem;
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* 要旨 */
+        .abstract {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: calc(var(--space) * 1.2);
+            margin: calc(var(--space) * 1.5) 0;
+            box-shadow: var(--shadow);
+        }
+
+        .abstract-label {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .abstract p {
+            font-size: 0.95rem;
+            line-height: 1.85;
+            color: var(--ink-secondary);
+        }
+
+        /* セクション */
+        section {
+            margin-bottom: calc(var(--space) * 2.5);
+        }
+
+        h2 {
+            font-size: var(--step-2);
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--line-strong);
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: var(--step-1);
+            font-weight: 600;
+            color: var(--ink-secondary);
+            margin-top: 1.8rem;
+            margin-bottom: 0.7rem;
+        }
+
+        p {
+            margin-bottom: 1.1rem;
+            text-align: left;
+        }
+
+        /* 定義ボックス */
+        .definition {
+            background: var(--accent-weak);
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .definition-title {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+
+        .definition p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* 比較テーブル */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            font-size: 0.92rem;
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            background: var(--accent-weak);
+            font-family: "Noto Sans JP", sans-serif;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 数式 */
+        .equation {
+            text-align: center;
+            font-family: "Times New Roman", serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            padding: 1rem;
+            margin: 1.2rem 0;
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            color: var(--ink-secondary);
+        }
+
+        /* 図解ボックス */
+        .figure-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .figure-box svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .figure-caption {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.8rem;
+        }
+
+        /* 引用 */
+        blockquote {
+            border-left: 3px solid var(--accent-light);
+            padding-left: 1.2rem;
+            margin: 1.5rem 0;
+            color: var(--ink-secondary);
+            font-style: italic;
+        }
+
+        /* 箇条書き */
+        ul, ol {
+            margin: 1rem 0 1rem 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* 強調 */
+        strong {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: calc(var(--space) * 2) 0;
+            border-top: 1px solid var(--line);
+            margin-top: calc(var(--space) * 2);
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* 印刷 */
+        @media print {
+            body {
+                background: #fff;
+            }
+            body::before {
+                display: none;
+            }
+            .abstract, table, .figure-box {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 18mm;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="eyebrow">Tri-Tetra Theory (TTT) / Theoretical Physics</div>
+            <h1>A Unified Cosmology of Energy, Mass and Space</h1>
+            <p class="subtitle">Geometric Redefinition of Mass in Tri-Tetra Theory — The Constitutive Principle of the Universe Seen from the Lattice-Line Structure of OπO</p>
+            <div class="meta">Naoyuki Kawakami | December 2026 | TTT Unified Theory Research | 2nd edition (display and typography revised) | English translation of the Japanese original</div>
+        </header>
+
+        <div class="abstract">
+            <span class="abstract-label">ABSTRACT</span>
+            <p>
+                Based on Tri-Tetra Theory (TTT), this paper presents a new cosmological framework that describes energy, mass and space in a unified way. In standard physics, mass is defined as the magnitude of inertia, and energy is treated as a separate form equivalent to mass. In TTT, however, the constitutive unit of the universe is the bipolar relation of OπO; space, light and mass all share the same OπO lattice-line structure and are distinguished only by their state of energy. Mass is redefined as "weight relative to space," and its origin lies in the lattice-line energy held within as F and F pull on each other. Gravity is not a special force but follows naturally as the mutual pull of lattice lines between massive particles. Light is energy circulating on lattice lines; when its motion stops, it simply turns into force and remains held within. This paper develops this unified structure geometrically and dynamically.
+            </p>
+        </div>
+
+        <section>
+            <h2>1. Introduction: The Limits of Standard Physics and the Starting Point of TTT</h2>
+            <p>
+                Over the 20th century, standard physics built two great pillars: relativity and quantum mechanics. Yet a fundamental rift remains between them. Relativity describes gravity as the geometry of spacetime but resists quantization. Quantum field theory describes the electromagnetic, strong and weak forces in a unified way but cannot include gravity in that framework.
+            </p>
+            <p>
+                The root of this rift is that standard physics defines the "vacuum" as empty space and treats particles as points within it. Because nothing is assumed to lie between particles, the substance of the "relation" between them cannot be seen.
+            </p>
+            <p>
+                TTT overturns this premise at its root. The constitutive unit of the universe is OπO, and space itself is filled with OπO. There are no gaps between particles; everything is directly connected by lattice lines. Force is not "the flight of exchange particles" but is held within as the mutual pull of lattice lines.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. OπO: The Constitutive Unit of the Universe</h2>
+            <h3>2.1 The Structure of OπO</h3>
+            <p>
+                OπO is a bipolar structure made of two rings (O) and one oscillator (π). It is the smallest unit containing the orthogonal FBI structure, and every existence in the universe appears as a relation of this OπO.
+            </p>
+
+            <div class="definition">
+                <div class="definition-title">Definition 1: Composition of OπO</div>
+                <p>
+                    OπO = two rings (O) + one oscillator (π). The ring represents circular motion (I: orbit), and the oscillator represents the tension between the dipoles (B: rotational speed). F (the dynamical field) is determined geometrically as the product of the orbital radius of I and the rotational speed of B.
+                </p>
+            </div>
+
+            <h3>2.2 The Orthogonal FBI Structure</h3>
+            <p>
+                F (dynamical field), B (magnetic field) and I (rotation/orbit) exist as three mutually orthogonal axes. The magnitude of F is determined as follows.
+            </p>
+            <div class="equation">
+                F ∝ I (orbital radius) × B (rotational speed)
+            </div>
+            <p>
+                The circular motion of I "stretches" the lattice line, and the rotation of B gives that lattice line "tension." In the direction orthogonal to F, the mutual pull of lattice lines arises. This orthogonal structure is the geometric basis on which OπO functions as a "vessel" that stores force.
+            </p>
+
+            <h3>2.3 The Minimal Tetra Unit and Space</h3>
+            <p>
+                The minimal tetra unit of OπO is the smallest unit of matter relative to space. Space is the state in which OπO is uniformly at rest: lattice lines exist, but no energy flows. Strictly speaking, the constituent Oπ of space has mass, yet it has no volume, no weight and no energy. Space is a substrate carrying the "groundwork of mass," and as a compressible structure it holds the possibility of mass within.
+            </p>
+        </section>
+
+        <section>
+            <h2>3. Redefining Mass: Separating Quality and Quantity</h2>
+            <h3>3.1 The Problem with the Concept of Mass in Standard Physics</h3>
+            <p>
+                In standard physics, mass is regarded as equivalent to energy through <i>E</i> = <i>mc</i><sup>2</sup>. This equivalence, however, does not explain the structure of "why mass can store energy." The mass defect is interpreted as "mass decreased," yet the number of elements (quality) does not change.
+            </p>
+
+            <h3>3.2 The Definition of Mass in TTT</h3>
+            <div class="definition">
+                <div class="definition-title">Definition 2: Composition of Mass</div>
+                <p>
+                    Mass = quality (number of elements) + quantity (lattice-line energy). Quality (the number of elements) is the invariant "vessel," and quantity (lattice-line energy) is the total amount of mutual pull accumulated in that vessel. Quality is the vessel that stores force; quantity is the expression of that accumulation.
+                </p>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Concept</th>
+                    <th>Standard physics</th>
+                    <th>TTT</th>
+                </tr>
+                <tr>
+                    <td>Essence of mass</td>
+                    <td>Magnitude of inertia / a form of energy</td>
+                    <td>Weight relative to space</td>
+                </tr>
+                <tr>
+                    <td>Mass defect</td>
+                    <td>Mass itself decreases</td>
+                    <td>Only quantity (lattice-line energy) leaves; quality is unchanged</td>
+                </tr>
+                <tr>
+                    <td>Rest mass</td>
+                    <td>An invariant quantity</td>
+                    <td>Invariant as quality (number of elements)</td>
+                </tr>
+                <tr>
+                    <td>Origin of weight</td>
+                    <td>Response to a gravitational field (equivalence principle)</td>
+                    <td>Binding to space by the mutual pull of lattice lines</td>
+                </tr>
+            </table>
+
+            <h3>3.3 Invariance of Quality (Number of Elements)</h3>
+            <p>
+                In TTT, the number of elements of massive particles is defined as follows.
+            </p>
+            <ul>
+                <li>Electron = 500 elements</li>
+                <li>Proton = 1500 elements</li>
+                <li>Neutron = 2000 elements</li>
+                <li>Helium atom = electrons 1000 + nucleus 7000 = 8000 elements</li>
+            </ul>
+            <p>
+                When two hydrogen atoms bond to form a hydrogen molecule, standard physics says a mass defect occurs. In TTT, however, what changes on bonding is the distribution of lattice-line energy, and the number of elements (quality) remains unchanged at 4000. Only the surplus lattice-line energy (quantity) is released outward, and this corresponds to the binding energy.
+            </p>
+        </section>
+
+        <section>
+            <h2>4. The Structure of Space: OπO Uniformly at Rest</h2>
+            <h3>4.1 Space Is Not "Nothing"</h3>
+            <p>
+                Standard physics regards outer space as a vacuum, an empty space. Observing creation from TTT, however, space is what rotors and dipoles filled in as they connected and pushed the boundary outward. Strictly speaking, the constituent Oπ of space has mass, yet it has no volume, no weight and no energy.
+            </p>
+
+            <h3>4.2 Distinguishing Space and Mass</h3>
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Space</th>
+                    <th>Quality</th>
+                </tr>
+                <tr>
+                    <td>State of OπO</td>
+                    <td>Uniformly at rest</td>
+                    <td>Bound and compressed by lattice lines</td>
+                </tr>
+                <tr>
+                    <td>Volume</td>
+                    <td>Reference (specific gravity 1)</td>
+                    <td>Reduced</td>
+                </tr>
+                <tr>
+                    <td>Weight</td>
+                    <td>Reference</td>
+                    <td>Heavier relative to space</td>
+                </tr>
+                <tr>
+                    <td>Transmission of force</td>
+                    <td>Not transmitted immediately</td>
+                    <td>Transmitted through lattice lines</td>
+                </tr>
+            </table>
+
+            <h3>4.3 Self-Preservation of Space</h3>
+            <p>
+                Space does not release energy because, if it did, space itself would vanish. Space preserves itself as a structure that "does not permit its own disappearance." This shows that the "vacuum" of standard physics is not in fact empty, but a substrate filled with the lattice structure of OπO.
+            </p>
+        </section>
+
+        <section>
+            <h2>5. The Nature of Light: Energy Circulating on Lattice Lines</h2>
+            <h3>5.1 Light Has No Mass</h3>
+            <p>
+                In standard physics, light is treated as particles called "photons" or as "electromagnetic waves." In TTT, light is defined as an existence with the same volume as space, in which lattice lines are tied and energy circulates on them.
+            </p>
+
+            <div class="definition">
+                <div class="definition-title">Definition 3: Structure of Light</div>
+                <p>
+                    Light has the same volume as space (specific gravity 1); lattice lines are tied, and energy circulates on those lattice lines. Because light does not have the OπO vessel (quality, number of elements), it cannot store energy, and its mass is zero.
+                </p>
+            </div>
+
+            <h3>5.2 Spreading and Conservation of Energy</h3>
+            <p>
+                As light moves away from its source, standard physics says its intensity decreases (the inverse-square law). In TTT, the density of lattice lines thins, but the total energy flowing on the lattice lines does not change. The energy density per unit area decreases, but the energy itself is conserved.
+            </p>
+
+            <h3>5.3 "Once It Turns into Force, It Simply Becomes Invisible"</h3>
+            <p>
+                Light is visible because energy is "moving" on lattice lines. When that motion stops and the energy is held within as the relation of F (mutual pull), it "simply becomes invisible." The energy itself has not vanished. This connects directly with the insight that force can exist without motion.
+            </p>
+        </section>
+
+        <section>
+            <h2>6. The Nature of Force: The Mutual Pull of Lattice Lines Between Two Points</h2>
+            <h3>6.1 Force Requires Two Points</h3>
+            <p>
+                For a force to exist, two points are needed. With only one point, the direction of "pulling" or "pushing" cannot be defined, and no lattice line can be stretched. Only when two points pull on each other is a lattice line stretched, energy accumulated in its vessel, and mass established.
+            </p>
+
+            <h3>6.2 Force Exists Even Without Motion</h3>
+            <p>
+                In standard physics, from <i>F</i> = <i>ma</i>, force is defined as what produces acceleration, and an object at rest is regarded as having no net force acting on it. In TTT, however, lattice-line energy is held within as F and F pull on each other between two existences. Even without motion, that mutual pull continues to exist.
+            </p>
+
+            <h3>6.3 The Duality of Force</h3>
+            <table>
+                <tr>
+                    <th>Aspect of force</th>
+                    <th>Characteristic</th>
+                    <th>Observation</th>
+                </tr>
+                <tr>
+                    <td>Held-within force</td>
+                    <td>Mutual pull of lattice lines; exists without motion</td>
+                    <td>Appears as weight</td>
+                </tr>
+                <tr>
+                    <td>Acting force</td>
+                    <td>The mutual pull of lattice lines is released and redistributed</td>
+                    <td>Observed as <i>F</i> = <i>ma</i></td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>7. A Unified Description of Gravity</h2>
+            <h3>7.1 Gravity Is Not a Special Force</h3>
+            <p>
+                In standard physics, gravity is "in a class of its own." Newtonian mechanics treats it as action at a distance, and general relativity as the curvature of spacetime; neither answers "why masses attract each other." Quantum gravity tries to describe it as the exchange of gravitons but has not achieved unification.
+            </p>
+            <p>
+                In TTT, gravity is held within as the mutual pull of lattice lines between massive particles. It is always present; it is invisible only because it does not move. There are no gaps between any pieces of matter; lines of energy (lattice lines) connect them directly. The mutual pull of lattice lines inside a particle extends outward as lattice lines between particles. This is gravity.
+            </p>
+
+            <h3>7.2 Why Gravity Is "Weak"</h3>
+            <p>
+                One of the great puzzles of standard physics is that gravity is extremely weak compared with the other forces (about 10<sup>−40</sup> of the electromagnetic force). In TTT, this can be understood as a "hierarchy" in the mutual pull of lattice lines.
+            </p>
+            <ul>
+                <li><strong>Lattice lines inside a particle</strong>: strongly bound; volume is compressed (the quantity of mass)</li>
+                <li><strong>Lattice lines between particles</strong>: directly connected, but less tightly bound than inside a particle</li>
+                <li><strong>Lattice lines between distant masses</strong>: connected, but with low lattice-line density and tension</li>
+            </ul>
+            <p>
+                Gravity is "the mutual pull of lattice lines between distant masses." Compared with the lattice lines inside a particle, the tension of lattice lines thins over long distances, so the force that appears on the surface looks "weak." Yet it is invisible only because it does not move; the mutual pull is always held within.
+            </p>
+
+            <h3>7.3 The Time-Independent Nature of Gravity</h3>
+            <p>
+                Because lattice lines are directly connected, the "relation" of mutual pull holds without the mediation of time. That standard physics says gravitational waves travel at the speed of light reflects the "motion" aspect of the energy flow along lattice lines; the relation of mutual pull itself is held within from before that. This may explain the similarity between the non-locality of quantum entanglement and gravity.
+            </p>
+        </section>
+
+        <section>
+            <h2>8. The Unified Structure: Three Phases of Space, Light and Mass</h2>
+            <p>
+                In TTT, space, light and mass share the same OπO structure; the only difference is their "state of energy."
+            </p>
+
+            <div class="figure-box">
+                <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 空間 -->
+                    <rect x="20" y="40" width="160" height="120" rx="8" fill="var(--accent-weak)" stroke="var(--line-strong)" stroke-width="1.5"/>
+                    <text x="100" y="75" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="var(--accent)">Space</text>
+                    <text x="100" y="100" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">OπO uniformly at rest</text>
+                    <text x="100" y="118" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">Lattice lines exist,</text>
+                    <text x="100" y="136" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">but no energy flows</text>
+
+                    <!-- 矢印 -->
+                    <path d="M200 100 L240 100" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arrow)"/>
+                    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="var(--line-strong)"/></marker></defs>
+                    <text x="220" y="90" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9" fill="var(--muted)">Lines are tied</text>
+
+                    <!-- 光 -->
+                    <rect x="260" y="40" width="160" height="120" rx="8" fill="#fff8e7" stroke="#d4c4a0" stroke-width="1.5"/>
+                    <text x="340" y="75" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#8b6914">Light</text>
+                    <text x="340" y="100" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">Lattice lines tied,</text>
+                    <text x="340" y="118" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">energy circulates</text>
+                    <text x="340" y="136" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">Visible because it moves</text>
+
+                    <!-- 矢印 -->
+                    <path d="M440 100 L480 100" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+                    <defs><marker id="arrow2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="var(--line-strong)"/></marker></defs>
+                    <text x="460" y="90" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9" fill="var(--muted)">Motion stops</text>
+
+                    <!-- 質量 -->
+                    <rect x="500" y="40" width="160" height="120" rx="8" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.5"/>
+                    <text x="580" y="75" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="var(--accent)">Mass</text>
+                    <text x="580" y="100" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">Lattice lines bound,</text>
+                    <text x="580" y="118" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">energy stored in vessel</text>
+                    <text x="580" y="136" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">At rest, seen as weight</text>
+                </svg>
+                <div class="figure-caption">Figure 1: The unified structure of space, light and mass. All three share the same OπO lattice-line structure and are distinguished by their state of energy.</div>
+            </div>
+
+            <p>
+                The transitions from space to light, and from light to mass, are understood as changes in the state of energy. Light, which has no vessel (quality, number of elements), cannot store energy; mass, which has a vessel, stores energy and carries "weight relative to space."
+            </p>
+        </section>
+
+        <section>
+            <h2>9. Conclusion and Outlook</h2>
+            <p>
+                TTT presents a framework that describes energy, mass and space in a unified way from a single principle: the lattice-line structure of OπO. The rift created by standard physics, which defines the "vacuum" as empty space and treats particles as points within it, is resolved by redefining space itself as a structure filled with OπO.
+            </p>
+            <p>
+                The core of this paper can be summarized in three points.
+            </p>
+            <ol>
+                <li><strong>Mass is weight relative to space.</strong> Quality (number of elements) is the invariant vessel, and quantity (lattice-line energy) is the total amount of mutual pull accumulated in that vessel.</li>
+                <li><strong>Gravity is not a special force.</strong> It is held within as the mutual pull of lattice lines between massive particles, and only looks "weak" because tension thins over long distances.</li>
+                <li><strong>Light is energy circulating on lattice lines.</strong> It is visible because it moves; when its motion stops, it is held within as the relation of F. The energy itself does not vanish.</li>
+            </ol>
+            <p>
+                Remaining tasks include deriving the fractional part of the proton-to-electron mass ratio 1836.152673, a geometric explanation of the neutron lifetime and decay, and explaining the factor of 10<sup>35</sup> between binding and the distortion of mass. Even so, the geometric vocabulary of TTT has the potential, as a framework able to connect relativity and quantum mechanics, to open a new path toward unified physics.
+            </p>
+        </section>
+
+        <section>
+            <h2>Revision History</h2>
+            <p><strong>2nd edition (2026-12-01)</strong>: Only display and typography were revised. The theoretical content is unchanged from the 1st edition.</p>
+            <table>
+                <tr><th>Location</th><th>1st edition</th><th>2nd edition</th><th>Reason</th></tr>
+                <tr><td>Figure 1</td><td>viewBox width 600</td><td>width 680</td><td>The right edge of the "Mass" box (x = 500–660) was clipped</td></tr>
+                <tr><td>§3.1, §6.2, §6.3, §7.2, §9</td><td>Equations with $ delimiters</td><td>Plain notation with superscripts</td><td>No math library was loaded, so the $ delimiters showed as-is</td></tr>
+                <tr><td>§1, §4.1, §7.1, §8, §9, Figure 1</td><td>Typographical errors in the Japanese text (6 places)</td><td>Corrected</td><td>Typos, a missing character and one term</td></tr>
+            </table>
+            <p><strong>English translation (2026-12-01)</strong>: Translated from the Japanese 2nd edition. The Japanese text is the original; where wording differs, the Japanese text takes precedence. Terms: 質 = "quality" (number of elements), 量 = "quantity" (lattice-line energy), 格子線 = "lattice line."</p>
+            <p>Theoretical issues (consistency of the mass of space with Definition 2, the ratio of element counts to observed masses, and four others) are recorded in the review notes and are pending judgment.</p>
+        </section>
+
+        <footer>
+            <p>Tri-Tetra Theory (TTT) — A Unified Cosmology of Energy, Mass and Space</p>
+            <p style="margin-top:0.3rem;">© 2026 Naoyuki Kawakami | TTT Unified Theory Research</p>
+        </footer>
+    </div>
+</body>
+</html>

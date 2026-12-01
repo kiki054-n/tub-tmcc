@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エネルギー・質量・空間の統一的宇宙論 v2 — TTT理論における質量の幾何学的再定義</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f1ec;
+            --surface: #ffffff;
+            --ink: #1a1a2e;
+            --ink-secondary: #3d3d5c;
+            --muted: #6b6b8a;
+            --accent: #1e3a5f;
+            --accent-light: #4a6fa5;
+            --accent-weak: rgba(30, 58, 95, 0.08);
+            --line: rgba(26, 26, 46, 0.1);
+            --line-strong: rgba(30, 58, 95, 0.25);
+            --step-0: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+            --step-1: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+            --step-2: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+            --step-3: clamp(1.8rem, 1.4rem + 2vw, 2.8rem);
+            --step-4: clamp(2.2rem, 1.6rem + 3vw, 3.8rem);
+            --space: clamp(1.2rem, 1rem + 1vw, 2rem);
+            --radius: 8px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px -10px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+            font-size: var(--step-0);
+            line-height: 1.9;
+            color: var(--ink);
+            background: var(--bg);
+            word-break: normal;
+            overflow-wrap: anywhere;
+        }
+
+        /* 格子背景パターン */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(30,58,95,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30,58,95,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 var(--space);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ヘッダー */
+        header {
+            padding: calc(var(--space) * 3) 0 calc(var(--space) * 2);
+            text-align: center;
+            border-bottom: 1px solid var(--line-strong);
+            margin-bottom: calc(var(--space) * 2);
+        }
+
+        .eyebrow {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: var(--step-4);
+            font-weight: 900;
+            line-height: 1.3;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: var(--step-1);
+            color: var(--ink-secondary);
+            font-weight: 400;
+            line-height: 1.6;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .meta {
+            margin-top: 1.5rem;
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* 要旨 */
+        .abstract {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: calc(var(--space) * 1.2);
+            margin: calc(var(--space) * 1.5) 0;
+            box-shadow: var(--shadow);
+        }
+
+        .abstract-label {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .abstract p {
+            font-size: 0.95rem;
+            line-height: 1.85;
+            color: var(--ink-secondary);
+        }
+
+        /* セクション */
+        section {
+            margin-bottom: calc(var(--space) * 2.5);
+        }
+
+        h2 {
+            font-size: var(--step-2);
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--line-strong);
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: var(--step-1);
+            font-weight: 600;
+            color: var(--ink-secondary);
+            margin-top: 1.8rem;
+            margin-bottom: 0.7rem;
+        }
+
+        p {
+            margin-bottom: 1.1rem;
+            text-align: justify;
+        }
+
+        /* 定義ボックス */
+        .definition {
+            background: var(--accent-weak);
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .definition-title {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+
+        .definition p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* 比較テーブル */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            font-size: 0.92rem;
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            background: var(--accent-weak);
+            font-family: "Noto Sans JP", sans-serif;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 数式 */
+        .equation {
+            text-align: center;
+            font-family: "Times New Roman", serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            padding: 1rem;
+            margin: 1.2rem 0;
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            color: var(--ink-secondary);
+        }
+
+        /* 図解ボックス */
+        .figure-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .figure-box svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .figure-caption {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.8rem;
+        }
+
+        /* 引用 */
+        blockquote {
+            border-left: 3px solid var(--accent-light);
+            padding-left: 1.2rem;
+            margin: 1.5rem 0;
+            color: var(--ink-secondary);
+            font-style: italic;
+        }
+
+        /* 箇条書き */
+        ul, ol {
+            margin: 1rem 0 1rem 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* 強調 */
+        strong {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: calc(var(--space) * 2) 0;
+            border-top: 1px solid var(--line);
+            margin-top: calc(var(--space) * 2);
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* 印刷 */
+        @media print {
+            body {
+                background: #fff;
+            }
+            body::before {
+                display: none;
+            }
+            .abstract, table, .figure-box {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 18mm;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="eyebrow">Tri-Tetra Theory (TTT) / 理論物理学</div>
+            <h1>エネルギー・質量・空間の統一的宇宙論</h1>
+            <p class="subtitle">TTT理論における質量の幾何学的再定義 — OπOの格子線構造から見る宇宙の構成原理</p>
+            <div class="meta">2026年12月 | TTT統一理論研究 | 第2版（表示・体裁の改訂）</div>
+        </header>
+
+        <div class="abstract">
+            <span class="abstract-label">要 旨</span>
+            <p>
+                本論文は、Tri-Tetra Theory（TTT）に基づき、エネルギー・質量・空間の三者を統一的に記述する新たな宇宙論的枠組みを提示する。標準物理学では、質量は慣性の大きさとして定義され、エネルギーは質量と等価な別の形態として扱われる。しかし、TTT理論によれば、宇宙の構成単位はOπOの双極子関係性であり、空間・光・質量はいずれも同じOπOの格子線構造を持ち、エネルギーの状態の違いによって区別される。質量は「空間に対しての重さ」として再定義され、その根源はFとFの引き合う格子線エネルギーの内在にある。重力は特別な力ではなく、質量粒子間の格子線の引き合いとして自然に導かれる。光は格子線の上をエネルギーが回っている存在であり、動きが止まれば力に代わって内在するだけである。本論文は、この統一的構造を幾何学的・力学的に展開する。
+            </p>
+        </div>
+
+        <section>
+            <h2>1. 序論：標準物理学の限界とTTTの出発点</h2>
+            <p>
+                標準物理学は、20世紀を通じて相対性理論と量子力学という二大柱を築いてきた。しかし、両理論の間には根本的な断絶が存在する。相対性理論は重力を時空の幾何学として記述するが、量子化に失敗する。量子場論は電磁力・強い力・弱い力を統一的に記述するが、重力をその枠組みに含めることができない。
+            </p>
+            <p>
+                この断絶の根源は、標準物理学が「真空」を何もない空間として定義し、粒子を空間の中の点として扱うことにある。粒子間の空間には何もないと仮定されるため、粒子間の「関係」の実体が見えてこない。
+            </p>
+            <p>
+                TTT理論はこの前提を根本から覆す。宇宙の構成単位はOπOであり、空間そのものがOπOで満たされている。粒子間に隙間はなく、すべては格子線で直接つながっている。力は「交換粒子の飛翔」ではなく、格子線の引き合いとして内在する。
+            </p>
+        </section>
+
+        <section>
+            <h2>2. OπO：宇宙の構成単位</h2>
+            <h3>2.1 OπOの構造</h3>
+            <p>
+                OπOは、リング2つ（O）と振動子1つ（π）からなる双極子構造である。これはFBIの直交構造を内在する最小単位であり、宇宙のすべての存在はこのOπOの関係性として現れる。
+            </p>
+
+            <div class="definition">
+                <div class="definition-title">定義 1：OπOの構成</div>
+                <p>
+                    OπO = リング2つ（O）+ 振動子1つ（π）。リングは円運動（I：軌道）を表し、振動子は双極子間の張力（B：回転速度）を表す。F（力学場）はIの軌道半径とBの回転速度の積として幾何学的に決定される。
+                </p>
+            </div>
+
+            <h3>2.2 FBIの直交構造</h3>
+            <p>
+                F（力学場）・B（磁場）・I（回転/軌道）は互いに直交する3軸として存在する。Fの大きさは以下のように決定される。
+            </p>
+            <div class="equation">
+                F ∝ I（軌道半径）× B（回転速度）
+            </div>
+            <p>
+                Iの円運動が格子線を「張り」、Bの回転がその格子線に「張力」を与える。そしてFの直交方向に、格子線の引き合いが生じる。この直交構造は、OπOが力を蓄える「器」として機能する幾何学的基盤である。
+            </p>
+
+            <h3>2.3 最小テトラ単位と空間</h3>
+            <p>
+                OπOの最小テトラ単位は、空間に対する物質の最小単位である。空間はOπOが一様に静止した状態であり、格子線は存在するがエネルギーは流れていない。空間の構成Oπは厳密には質量を持つが、体積も重さもエネルギーもない。空間は「質量の素地」を持つ基底であり、圧縮可能な構造として質量の可能性を内在している。
+            </p>
+        </section>
+
+        <section>
+            <h2>3. 質量の再定義：質と量の分離</h2>
+            <h3>3.1 標準物理学の質量概念の問題</h3>
+            <p>
+                標準物理学では質量は <i>E</i> = <i>mc</i><sup>2</sup> によってエネルギーと等価視される。しかし、この等価性は「なぜ質量がエネルギーをためられるのか」の構造を説明しない。質量欠損は「質量が減った」と解釈されるが、要素数（質）は変わらない。
+            </p>
+
+            <h3>3.2 TTTにおける質量の定義</h3>
+            <div class="definition">
+                <div class="definition-title">定義 2：質量の構成</div>
+                <p>
+                    質量 = 質（要素数）+ 量（格子線エネルギー）。質（要素数）は不変の「器」であり、量（格子線エネルギー）はその器にたまった引き合いの総量である。質が力を蓄える器であり、量がその蓄積の表れである。
+                </p>
+            </div>
+
+            <table>
+                <tr>
+                    <th>概念</th>
+                    <th>標準物理学</th>
+                    <th>TTT理論</th>
+                </tr>
+                <tr>
+                    <td>質量の本質</td>
+                    <td>慣性の大きさ / エネルギーの一形態</td>
+                    <td>空間に対しての重さ</td>
+                </tr>
+                <tr>
+                    <td>質量欠損</td>
+                    <td>質量そのものが減少</td>
+                    <td>量（格子線エネルギー）が抜けるだけ、質は不変</td>
+                </tr>
+                <tr>
+                    <td>静止質量</td>
+                    <td>不変の量</td>
+                    <td>質（要素数）として不変</td>
+                </tr>
+                <tr>
+                    <td>重さの根源</td>
+                    <td>重力場への応答（等価原理）</td>
+                    <td>格子線の引き合いによる空間への拘束</td>
+                </tr>
+            </table>
+
+            <h3>3.3 質（要素数）の不変性</h3>
+            <p>
+                TTT理論では、質量粒子の要素数は以下のように定義される。
+            </p>
+            <ul>
+                <li>電子 = 500要素</li>
+                <li>陽子 = 1500要素</li>
+                <li>中性子 = 2000要素</li>
+                <li>ヘリウム原子 = 電子1000 + 核7000 = 8000要素</li>
+            </ul>
+            <p>
+                水素原子2つが結合して水素分子を作るとき、標準物理学では質量欠損が生じるとされる。しかしTTT理論では、結合によって変わるのは格子線エネルギーの配分であり、要素数（質）は4000のまま不変である。余分な格子線エネルギー（量）が外部に放出されるだけであり、これが結合エネルギーに相当する。
+            </p>
+        </section>
+
+        <section>
+            <h2>4. 空間の構造：OπOの一様静止</h2>
+            <h3>4.1 空間は「何もない」のではない</h3>
+            <p>
+                標準物理学では宇宙空間を真空として、何もない空間とみなす。しかしTTT理論から創成を観察すると、空間は回転子と双極子がつながって境界を広げながら埋めていったものである。空間の構成物Oπは厳密には質量を持つが、体積も重さもエネルギーもない。
+            </p>
+
+            <h3>4.2 空間と質量の区別</h3>
+            <table>
+                <tr>
+                    <th>性質</th>
+                    <th>空間</th>
+                    <th>質</th>
+                </tr>
+                <tr>
+                    <td>OπOの状態</td>
+                    <td>一様に静止</td>
+                    <td>格子線で拘束・圧縮</td>
+                </tr>
+                <tr>
+                    <td>体積</td>
+                    <td>基準（比重1）</td>
+                    <td>小さくなっている</td>
+                </tr>
+                <tr>
+                    <td>重さ</td>
+                    <td>基準</td>
+                    <td>空間に対して重い</td>
+                </tr>
+                <tr>
+                    <td>力の伝達</td>
+                    <td>すぐには伝わらない</td>
+                    <td>格子線を介して伝わる</td>
+                </tr>
+            </table>
+
+            <h3>4.3 空間の自己保存</h3>
+            <p>
+                空間がエネルギーを放出しない理由は、放出すれば空間自体が消滅するためである。空間は「消えることを許さない」構造として自己保存する。これが、標準物理学の「真空」が実は何もないのではなく、OπOの格子構造として満たされた基底であることを示している。
+            </p>
+        </section>
+
+        <section>
+            <h2>5. 光の本質：格子線の上を回るエネルギー</h2>
+            <h3>5.1 光は質量を持たない</h3>
+            <p>
+                標準物理学では光は「光子」という粒子、あるいは「電磁波」として扱われる。TTT理論では、光は空間と同じ体積で、格子線が結ばれ、その上をエネルギーが回っている存在として定義される。
+            </p>
+
+            <div class="definition">
+                <div class="definition-title">定義 3：光の構造</div>
+                <p>
+                    光は空間と同じ体積（比重1）で、格子線が結ばれ、エネルギーがその格子線の上を回っている存在である。光はOπOの器（質・要素数）を持たないため、エネルギーをため込むことができず、質量はゼロである。
+                </p>
+            </div>
+
+            <h3>5.2 拡散とエネルギー保存</h3>
+            <p>
+                光が光源から遠ざかると、標準物理学では強度が減衰する（逆二乗則）。TTT理論では、格子線の密度は薄まるが、格子線の上を流れるエネルギーの総量は変わらない。単位面積あたりのエネルギー密度は減るが、エネルギーそのものは保存されている。
+            </p>
+
+            <h3>5.3 「力に代われば見えなくなるだけ」</h3>
+            <p>
+                光が見えるのは、格子線の上をエネルギーが「動いている」からである。しかし、そのエネルギーは動きが止まり、Fの関係性（引き合い）として内在したときに「見えなくなるだけ」である。エネルギー自体は消えていない。これは、力は動かなくとも存在できるという洞察と完全に接続する。
+            </p>
+        </section>
+
+        <section>
+            <h2>6. 力の本質：2点間の格子線の引き合い</h2>
+            <h3>6.1 力には2点が必要</h3>
+            <p>
+                力が存在するためには、2点が必要である。1点だけでは「引く」「押す」の方向が定義できず、格子線は張れない。2点が引き合うことで初めて、格子線が張られ、エネルギーがその器にたまり、質量が成立する。
+            </p>
+
+            <h3>6.2 力は動かなくても存在する</h3>
+            <p>
+                標準物理学では <i>F</i> = <i>ma</i> から、力は加速度を生じさせるものとして定義される。静止している物体には力が働いていないと見なされる。しかしTTT理論では、格子線エネルギーは2つの存在の間でFとFが引き合うことで内在している。動かなくても、その引き合いは存在し続ける。
+            </p>
+
+            <h3>6.3 力の二重性</h3>
+            <table>
+                <tr>
+                    <th>力の側面</th>
+                    <th>特徴</th>
+                    <th>観測</th>
+                </tr>
+                <tr>
+                    <td>内在する力</td>
+                    <td>格子線の引き合い。動かなくても存在</td>
+                    <td>重さとして現れる</td>
+                </tr>
+                <tr>
+                    <td>働く力</td>
+                    <td>格子線の引き合いが解放・再配分される</td>
+                    <td><i>F</i> = <i>ma</i> で観測される</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>7. 重力の統一的記述</h2>
+            <h3>7.1 重力は特別な力ではない</h3>
+            <p>
+                標準物理学では重力は「別格」である。ニュートン力学では遠隔作用として、一般相対性理論では時空の曲率として、いずれも「なぜ質量同士が引き合うのか」に答えていない。量子重力は重力子の交換として記述しようとするが、統一には至っていない。
+            </p>
+            <p>
+                TTT理論では、重力は質量粒子間の格子線の引き合いとして内在している。動かないから見えないだけで、常に存在している。すべての物質の間に隙間はなく、エネルギーの線（格子線）が直接つながっている。粒子内部の格子線の引き合いが、粒子間の格子線として延長される。これが重力である。
+            </p>
+
+            <h3>7.2 なぜ重力は「弱い」のか</h3>
+            <p>
+                標準物理学の大きな謎の一つは、重力が他の力に比べて極端に弱い（電磁力の約 10<sup>−40</sup> 倍）ことである。TTT理論では、格子線の引き合いには「階層」があると理解できる。
+            </p>
+            <ul>
+                <li><strong>粒子内部の格子線</strong>：強く拘束され、体積が圧縮される（質量の量）</li>
+                <li><strong>粒子間の格子線</strong>：直接つながっているが、拘束の度合いは粒子内部より弱い</li>
+                <li><strong>遠距離の質量間の格子線</strong>：つながっているが、格子線の密度・張力が低い</li>
+            </ul>
+            <p>
+                重力は「遠距離の質量間の格子線の引き合い」である。粒子内部の格子線に比べて、遠距離では格子線の張力が薄まるため、表に出る力が「弱い」ように見える。しかし、動かないから見えないだけで、その引き合いは常に内在している。
+            </p>
+
+            <h3>7.3 重力の時間を介さない性質</h3>
+            <p>
+                格子線は直接つながっているため、引き合いの「関係」は時間を介さずに成立する。標準物理学で重力波が光速で伝わるとされるのは、格子線のエネルギー流の「動き」としての側面であり、引き合いの関係そのものはそれ以前から内在している。これが、量子もつれの非局所性と重力の相似性を説明する可能性がある。
+            </p>
+        </section>
+
+        <section>
+            <h2>8. 統一的構造：空間・光・質量の三相</h2>
+            <p>
+                TTT理論において、空間・光・質量は同じOπOの構造を持ち、違うのは「エネルギーの状態」だけである。
+            </p>
+
+            <div class="figure-box">
+                <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 空間 -->
+                    <rect x="20" y="40" width="160" height="120" rx="8" fill="var(--accent-weak)" stroke="var(--line-strong)" stroke-width="1.5"/>
+                    <text x="100" y="75" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="var(--accent)">空 間</text>
+                    <text x="100" y="100" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">OπOが一様に静止</text>
+                    <text x="100" y="118" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">格子線はあるが</text>
+                    <text x="100" y="136" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">エネルギーは流れない</text>
+
+                    <!-- 矢印 -->
+                    <path d="M200 100 L240 100" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arrow)"/>
+                    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="var(--line-strong)"/></marker></defs>
+                    <text x="220" y="90" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9" fill="var(--muted)">格子線が結ばれる</text>
+
+                    <!-- 光 -->
+                    <rect x="260" y="40" width="160" height="120" rx="8" fill="#fff8e7" stroke="#d4c4a0" stroke-width="1.5"/>
+                    <text x="340" y="75" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#8b6914">光</text>
+                    <text x="340" y="100" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">格子線が結ばれ</text>
+                    <text x="340" y="118" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">エネルギーが回る</text>
+                    <text x="340" y="136" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">動いているから見える</text>
+
+                    <!-- 矢印 -->
+                    <path d="M440 100 L480 100" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+                    <defs><marker id="arrow2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="var(--line-strong)"/></marker></defs>
+                    <text x="460" y="90" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9" fill="var(--muted)">動きが止まる</text>
+
+                    <!-- 質量 -->
+                    <rect x="500" y="40" width="160" height="120" rx="8" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.5"/>
+                    <text x="580" y="75" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="var(--accent)">質 量</text>
+                    <text x="580" y="100" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">格子線が拘束され</text>
+                    <text x="580" y="118" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">エネルギーが器に蓄えられる</text>
+                    <text x="580" y="136" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" fill="var(--muted)">動かないから重さが見える</text>
+                </svg>
+                <div class="figure-caption">図1：空間・光・質量の統一的構造。三者は同じOπOの格子線構造を持ち、エネルギーの状態の違いによって区別される。</div>
+            </div>
+
+            <p>
+                空間から光へ、そして光から質量への遷移は、エネルギーの状態変化として理解される。器（質・要素数）がない光はエネルギーをため込めず、器を持つ質量はエネルギーを蓄えて「空間に対しての重さ」を持つ。
+            </p>
+        </section>
+
+        <section>
+            <h2>9. 結論と展望</h2>
+            <p>
+                TTT理論は、エネルギー・質量・空間をOπOの格子線構造という単一の原理から統一的に記述する枠組みを提示する。標準物理学が「真空」を何もない空間として定義し、粒子をその中の点として扱うことで生じた断絶を、空間そのものがOπOで満たされた構造として再定義することで解消する。
+            </p>
+            <p>
+                本論文の核心は以下の3点に集約される。
+            </p>
+            <ol>
+                <li><strong>質量は空間に対しての重さである</strong>。質（要素数）は不変の器であり、量（格子線エネルギー）はその器にたまった引き合いの総量である。</li>
+                <li><strong>重力は特別な力ではない</strong>。質量粒子間の格子線の引き合いとして内在しており、遠距離では張力が薄まるため「弱い」ように見えるだけである。</li>
+                <li><strong>光は格子線の上を回るエネルギーである</strong>。動いているから見え、動きが止まればFの関係性として内在する。エネルギー自体は消えない。</li>
+            </ol>
+            <p>
+                今後の課題として、陽子と電子の質量比1836.152673の小数部の導出、中性子の寿命と崩壊の幾何学的説明、結合と質量のゆがみの差 10<sup>35</sup> 倍の説明などが残されている。しかし、TTT理論の幾何学的語彙は、相対性理論と量子力学を接続できる枠組みとして、統一物理学への新たな道を開く可能性を持っている。
+            </p>
+        </section>
+
+        <section>
+            <h2>改訂履歴</h2>
+            <p><strong>第2版（2026-12-01）</strong>：表示と体裁のみを改めた。理論の記述は第1版のまま変えていない。</p>
+            <table>
+                <tr><th>箇所</th><th>第1版</th><th>第2版</th><th>理由</th></tr>
+                <tr><td>図1</td><td>viewBox 幅600</td><td>幅680</td><td>「質量」の箱（x=500〜660）の右端が切れていた</td></tr>
+                <tr><td>§3.1・§6.2・§6.3・§7.2・§9</td><td>$記号付きの数式</td><td>上付き文字の通常表記</td><td>数式ライブラリがなく、$付きのまま表示されていた</td></tr>
+                <tr><td>§1</td><td>直接ながってる</td><td>直接つながっている</td><td>誤字</td></tr>
+                <tr><td>§4.1</td><td>観察すと</td><td>観察すると</td><td>誤字</td></tr>
+                <tr><td>§7.1</td><td>超距離作用</td><td>遠隔作用</td><td>用語</td></tr>
+                <tr><td>§8</td><td>間・光・質量</td><td>空間・光・質量</td><td>脱字</td></tr>
+                <tr><td>§9</td><td>崩崩壊</td><td>崩壊</td><td>重複</td></tr>
+                <tr><td>図1</td><td>重さだ見える</td><td>重さが見える</td><td>誤字</td></tr>
+            </table>
+            <p>理論上の論点（空間の質量と定義2の整合、要素数と観測質量比など6点）は、査読ノート「エネルギー・質量・空間の統一的宇宙論・査読ノート（2026-12-01）」に記録し、判定待ちとしている。</p>
+        </section>
+
+        <footer>
+            <p>Tri-Tetra Theory (TTT) — エネルギー・質量・空間の統一的宇宙論</p>
+            <p style="margin-top:0.3rem;">© 2026 | TTT統一理論研究</p>
+        </footer>
+    </div>
+</body>
+</html>
