@@ -272,3 +272,17 @@ The 23:19 addendum above is not rewritten; this is added.
 **Open**
 - 51 = 3 × 17, and 17 is half the boundary pressure 34. Does the 51 that a shell can confine arise as pressure 17 in three directions?
 - The difference 0.05089 from the observed 612.05089 is not yet explained.
+
+---
+
+## Addendum (2026-12-12 23:36): The remainder 0.05089 is the F of the umbilical cord parting (answer to the open question of 23:33)
+
+**Author's statement**: "This is the proportion of the F force by which the umbilical cord parts at the midpoint when it separates. The umbilical cord is also of three elements and does not become half."
+
+**Arrangement (Claude, awaiting judgment)**
+- The remainder 0.05089 above 612 (8.315 × 10⁻⁵ relative to 612) is taken as the proportion of the F force that parts at the midpoint when the umbilical cord linking proton and electron separates.
+- The cord is made of three elements, so it does not split exactly in half at the midpoint. That imbalance is the remainder.
+- This refers to the same scene as the 2026-11-03 record, "when the cord is cut, an O attaches and the electron becomes 501."
+
+**What is needed to make it a number**
+- How the three elements split at the midpoint (for example 1 and 2, or another division), and a formula that gives 8.315 × 10⁻⁵ from that division. If shown, the mass ratio 1836.15267 would follow from TTT as 3 × (612 + the cord's proportion).
