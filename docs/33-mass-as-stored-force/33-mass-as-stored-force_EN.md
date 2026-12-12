@@ -129,3 +129,20 @@ The earlier text is not rewritten; the changes and their reasons are kept here.
 
 **Data**: CODATA 2018 (electron, proton and neutron masses; atomic mass unit), AME2020 (atomic masses of ¹H, ²H, ⁴He).
 **Related**: tub-tmcc docs/29 (quality stores energy as amount), docs/32, JA0XUY-BPFF PR #14, TTT-core TTT-physics.
+
+---
+
+## Addendum (2026-12-12 23:04): Quality of space (answer to item 5 of §6)
+
+The text of §6 is not rewritten; this is added instead.
+
+**Author's statement**: "The space of 125 is a space with 125 threes. The space containing 125 OπO is the unit cell."
+
+**Summary**
+- The unit cell of space is the space made of 125 OπO (5 × 5 × 5).
+- The quality of one OπO is 3.
+- The quality per unit cell is therefore 3 × 125 = 375.
+
+"3 or 125" was not an either-or choice. 3 is the quality of one OπO, and 125 is the number of OπO in a unit cell; both hold at once. Item 5 of §6 is settled by this.
+
+**Still open**: When the proton is volume-confined (125 → 1), whether the relation between the quality 375 of one unit cell and the proton's quality 1500 (1500 = 375 × 4) has meaning is unconfirmed.
