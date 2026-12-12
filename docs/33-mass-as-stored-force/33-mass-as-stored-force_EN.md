@@ -170,3 +170,21 @@ The neutron has 500 more quality than the proton and more amount by F. This poin
 
 **Open**
 - Tritium (1 proton, 2 neutrons) beta-decays with a half-life of about 12.3 years. Some nuclei decay even with a shared shell. Is there an upper limit on how many neutrons one proton's shell can protect, or a condition on how the shell is shared?
+
+---
+
+## Addendum (2026-12-12 23:14): The partner of the force, and why the neutron's force is not seen
+
+**Author's statement**: "The partner of the proton's force is the electron, and the electron and the proton have the same force. In the neutron, this force cancels at a point and is not seen. This is because the midpoint of the force is absent."
+
+**Arrangement (Claude, awaiting judgment)**
+- The proton and the electron are each other's force partners and carry forces of the same size. In the hydrogen atom there is a midpoint between proton and electron, where the forces face each other.
+- In the neutron, the proton 1500 and the quality 500 are gathered into one tetra (500 × 4), and the forces cancel at a single point. Since the partners are not separated, there is no midpoint (midpoint absent), and the force is not seen from outside.
+
+**Comparison with observation**
+- The magnitudes of the proton and electron charges are measured to be equal to a precision of about 10⁻²¹. Agrees with "they have the same force."
+- The neutron's charge is measured as 0 (upper bound about 10⁻²¹ e). Agrees with "the force is not seen."
+- On the other hand, the neutron has a magnetic moment (about −1.913 nuclear magnetons), and its internal charge distribution is not zero. Even though the charge forces cancel, the magnetic force is visible from outside.
+
+**Open**
+- When the charge force becomes invisible through the absent midpoint, why does the magnetic force (B) remain visible? How does this connect to the record of 2026-11-08, "the neutron has poles and no charge"?
