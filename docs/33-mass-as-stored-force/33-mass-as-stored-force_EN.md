@@ -241,3 +241,18 @@ The 23:19 addendum above is not rewritten; this is added.
 **Recorded as a position**: The neutron's spin and magnetic moment point opposite ways because of which of + and − prevails among the six directions mixed at the point XYZ0.
 
 **Remaining test**: Whether the sign and size of the neutron's −1.913 and the proton's +2.793 (in nuclear magnetons) can be derived from the mixing of the six directions.
+
+---
+
+## Addendum (2026-12-12 23:30): Ways of splitting 612 (a clue toward item 2 of §6)
+
+**Author's statement**: "612 = 153 × 4, 612 = 204 × 3"
+
+**Claude's arrangement (awaiting judgment)**
+- The two splits have the same form as the first principle "see the thing of 3 by 4; see the thing of 4 by 3" (2026-11-10): 153 seen by 4 gives 612; 204 seen by 3 gives 612.
+- 153 = 1 + 2 + … + 17 (the sum up to 17); 204 = 1² + 2² + … + 8² (the sum of squares up to 8).
+- 612 can also be written 36 × 17. 36 appears in the particle condition 37 = 1 + 36 (36 = 3 × 3 × 4, 2026-11-22), and 17 is half the boundary pressure 34 (2026-11-07, 11-08); both are numbers already in the records.
+
+**Difference from observation**: The value from the observed mass ratio is 1836.15267 ÷ 3 = 612.05089, which differs from 612 by 0.05089 (about 0.0083%). If the split of the integer 612 comes from structure, the next question is where the remainder 0.05089 comes from.
+
+**Caution**: Matching factorizations alone are not a derivation. It must be shown which of 153, 204, 36 and 17 arise from volume confinement 125 → 1 or from the unit-cell quality 375.
