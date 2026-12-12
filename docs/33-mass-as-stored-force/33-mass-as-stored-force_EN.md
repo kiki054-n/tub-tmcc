@@ -600,3 +600,35 @@ Verification script: tub-tmcc `docs/03-verification/python-scripts/33-carbon.py`
 ### 4. Open
 - Can the ratio of the limit speeds of each level (c and about c/300) be derived from that level's quality or lattice structure?
 - In what unit to count the electron's weight seen from outside the boundary (the weight of quality 500)?
+
+---
+
+## Addendum (2026-12-13 00:31): Where is the partner of energy, and where is the partner of mass?
+
+**Author's question**: "It is the relation between energy and weight. Energy turns into F. F always has a partner. Where is energy's partner? Where is mass's partner?"
+
+### From the earlier records (the author's words)
+- The F of a moving electron has its partner in M (nothingness), definable in any direction; a resting electron's partner is the proton (2026-12-01).
+- A hydrogen ion's partner is inside U (being) and cannot be pinned to one (2026-12-01).
+- A wave's partner is space, and space is invisible (2026-12-04).
+- Gravity needs a partner; force acts between nothingness and being; inside space the force is 0 (2026-11-05).
+
+### Claude's arrangement (awaiting judgment)
+
+| Holder | Partner | Where the partner is |
+|---|---|---|
+| Binding energy (proton and electron, C and H) | the bond partner | inside U; can be pinned to one |
+| Energy exchanged with surroundings (hydrogen ion) | the surroundings | inside U; cannot be pinned |
+| Wave energy (light) | space | space itself (invisible) |
+| Motion of the π electron in a lattice | the lattice | the lattice itself |
+| Mass (weight) | nothingness | outside the boundary (M) |
+
+**Rule that can be read**: Energy whose partner is inside a place is not seen there as mass. Only amount whose partner is outside the place is seen there as mass (weight).
+- Light's partner is space (inside the vacuum), so in the vacuum it has mass 0.
+- Graphene's π electron has the lattice as the partner of its motion, so within the lattice its effective mass is 0.
+- The electron's 0.511 MeV has its partner outside the boundary (M), so in the vacuum it is seen as mass.
+- 00:26's "stepping one level inward, what was seen outside becomes 0" can be restated: what has its partner inside that level is no longer seen.
+
+**Reading of E = mc²**: Whether energy is seen as mass is decided by whether the partner of its F is inside or outside the place of viewing. Giving up amount on binding (mass defect) can be read as amount that had its partner outside (M) changing to a partner inside (the bond partner).
+
+**Open**: When the partner is changed, where does the partner of the released amount (light, heat) go?
