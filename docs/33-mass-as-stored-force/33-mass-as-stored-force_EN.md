@@ -356,3 +356,20 @@ Computed after the author's agreement (consider the state of rₑ, unaffected by
 - In electron-orbit physics, the small numbers that arise without using m_p/m_e are α (7.3 × 10⁻³) and α² (5.3 × 10⁻⁵). Target ÷ α² = 1.5616, not a clean number. Using m_p/m_e would put in the value we want to derive, which is circular.
 
 **Next need**: Determine from TTT structure (the size of OπO, its relation to the Planck length, etc.) why π (dipole length) is about one ten-thousandth of O (ring size). a₀ and rₑ serve to fix the size on the O side; the length of π must come by another route.
+
+---
+
+## Addendum (2026-12-12 23:56): With quality only, π and O are the Planck length (correction to the premise of the 23:49 trial)
+
+The 23:49 trial is not rewritten; this is added.
+
+**Author's statement**: "The length of π and the diameter of O are both the Planck length when there is quality only. When force is added they become longer, but in space only energy increases; it has nothing to do with diameter or length. We cannot know without looking at the difference in amount due to the size of the force, and where the midpoint of the force is."
+
+**Reason for revision**
+- The 23:49 trial tried to fix the ratio of O to π by lengths (geometry), a₀ and rₑ. But with quality only, the length of π and the diameter of O are both the Planck length, the same.
+- When force is added the apparent length grows, but inside space only energy (amount) increases; the ratio of diameter and length does not decide the imbalance.
+- Therefore the imbalance 8.3155 × 10⁻⁵ is decided not by a ratio of lengths but by two things: (1) the difference in amount due to the size of the force, and (2) the position of the force's midpoint. The failure of the three fittings at 23:49 to reach the target can be read as due to this difference in premise.
+
+**Next needs**
+- The difference in amount (energy) carried by the electron-side O and the proton-side πO when the cord separates.
+- Where the midpoint of the force is. It must be decided whether the midpoint is fixed by the balance of amount, or in some other way.
