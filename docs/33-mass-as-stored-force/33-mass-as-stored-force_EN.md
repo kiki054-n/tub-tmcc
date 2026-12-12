@@ -714,3 +714,17 @@ UM = 1 and XYZπ = 1 are taken as equations of the same form expressing this bip
 **Claude's note (awaiting judgment)**: In mathematics, a sphere and a plane correspond one-to-one by stereographic projection, with one point of the sphere corresponding to the plane's point at infinity. The form "a closed sphere (U) and an open plane (M) made into one pair through a point" resembles this correspondence. Whether the correspondence is only formal is unconfirmed.
 
 **Open**: If M does not narrow, where in M, and how, does 00:37's "weight is the force acting on M seen from M" appear?
+
+---
+
+## Addendum (2026-12-13 00:49): Weight acts on the boundary and does not reach M (answer to the open question of 00:46)
+
+**Author's statement**: "It acts on the boundary, and from the boundary the force is not transmitted to M. It only appears that force acts and there is weight. In fact the force does not act."
+
+**Arrangement (Claude, awaiting judgment)**
+- The force of U stops at the boundary (outer shell). From the boundary no force passes to M.
+- Seen from M looking at U, force acts on the boundary, so it appears that "there is weight." But no force acts on M. Weight is only something seen from the viewing position (M).
+- This makes 00:37 and 00:46 consistent: the partner of force is inside U (00:33); M does not narrow (00:46); weight is how it looks from M, while the actual action extends only to the boundary.
+- The 2026-11-08 record "34 is the pressure held by the universe's boundary" may be, as the force acting on the boundary, the source of this appearance of weight (unconfirmed).
+
+**Reading for 00:37's question on light**: Light's force too stops at the boundary inside U. Whether light appears as weight seen from M is then decided by whether light exerts force on the boundary.
