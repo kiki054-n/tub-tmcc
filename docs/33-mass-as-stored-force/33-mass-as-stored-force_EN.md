@@ -558,3 +558,15 @@ Verification script: tub-tmcc `docs/03-verification/python-scripts/33-carbon.py`
 - Relation to electron freedom: graphite and graphene, which have a free π electron, conduct electricity; diamond, with no free electron, does not (band gap 5.47 eV). The one π electron can be read as force (amount) left over, not used up in bonding (the same form as 00:09, "bound hydrogen still holds force").
 
 **Open**: How to count the amount held by the one free π electron in terms of the electron's quality 500 and its amount.
+
+---
+
+## Addendum (2026-12-13 00:25): The free π electron is a question of "the electron's quality and mass"
+
+**Author's statement**: "It is the relation between the electron's quality and its mass."
+
+**Arrangement (Claude, awaiting judgment)**
+- The electron has quality 500 and amount 0.511 MeV (1.022 keV per unit quality). The open item of 00:21 becomes the relation between the quality and the mass of one free π electron.
+- Correspondence with observation: graphene's π electrons, when moving within the lattice, behave as particles of effective mass 0 (massless Dirac particles), with a nearly constant speed (about 1 × 10⁶ m/s, about 1/300 of light speed). Electrons and holes in diamond have effective masses of 0.2 to 1.x electron masses within the lattice.
+- Correspondence with the TTT record: this can be read in the same form as 2026-11-04 night, "without amount, the electron has specific gravity 1 and mass 0." Graphene's π electron keeps its quality 500 but, for motion within the lattice, carries no amount (moves with mass 0).
+- Caution: effective mass is the difficulty of moving within the lattice; the electron's own rest mass 0.511 MeV does not vanish. This may connect, as "mass seen from inside the lattice (space)" versus "mass seen from outside," to the inside/outside views of UM = 1 (2026-12-01).
