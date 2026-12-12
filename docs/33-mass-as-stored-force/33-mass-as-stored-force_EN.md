@@ -451,3 +451,32 @@ The 23:49 trial is not rewritten; this is added.
 - Binding energy per electron (in 13.6057 eV units): hydrogen 1.000, helium 2.903, neon 25.8.
 
 **Open**: When turning "force to react" into a number, should it be seen through electron affinity (force to take), ionization energy (force to release), or the pair of both?
+
+---
+
+## Addendum (2026-12-13 00:15): See the force to react as the pair "force to release and force to take" / compare across the periodic table and isotopes
+
+**Author's plan**: "We will look at both as a pair, and also compare across the periodic table and isotopes."
+
+**Stage 1 (H to Ne)** Verification script: tub-tmcc `docs/03-verification/python-scripts/33-pairs.py`
+I = energy needed to release one electron (ionization energy); A = energy released on taking one electron (electron affinity; set to 0 where no stable negative ion forms). As the pair, list (I + A)/2 (average pulling force) and (I − A)/2 (resistance to reacting). Units: eV.
+
+| Element | I | A | (I + A)/2 | (I − A)/2 |
+|---|---|---|---|---|
+| H | 13.598 | 0.754 | 7.176 | 6.422 |
+| He | 24.587 | 0 | 12.293 | 12.293 |
+| Li | 5.392 | 0.618 | 3.005 | 2.387 |
+| Be | 9.323 | 0 | 4.662 | 4.662 |
+| B | 8.298 | 0.280 | 4.289 | 4.009 |
+| C | 11.260 | 1.262 | 6.261 | 4.999 |
+| N | 14.534 | 0 | 7.267 | 7.267 |
+| O | 13.618 | 1.461 | 7.540 | 6.079 |
+| F | 17.423 | 3.401 | 10.412 | 7.011 |
+| Ne | 21.565 | 0 | 10.783 | 10.783 |
+
+- He and Ne have A = 0, and their resistance (I − A)/2 is the largest in each period. Agrees with "force to react is 0."
+- (I + A)/2 and (I − A)/2 are the pair used in chemistry as (Mulliken) electronegativity and chemical hardness.
+
+**Isotopes (hydrogen)**: The ionization energy changes slightly with nuclear mass (I = 13.605693 eV ÷ (1 + m_e/M)): H 13.598287, D 13.601987, T 13.603218 eV. This is a place where the electron–nucleus mass ratio appears directly inside the electron orbit. Using it to obtain m_p/m_e, however, is a measurement, not a derivation from structure.
+
+**Next stage**: Extend to period 3 and beyond, and to other isotopes such as helium-3/4.
