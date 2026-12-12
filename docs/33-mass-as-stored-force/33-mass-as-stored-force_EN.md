@@ -188,3 +188,21 @@ The neutron has 500 more quality than the proton and more amount by F. This poin
 
 **Open**
 - When the charge force becomes invisible through the absent midpoint, why does the magnetic force (B) remain visible? How does this connect to the record of 2026-11-08, "the neutron has poles and no charge"?
+
+---
+
+## Addendum (2026-12-12 23:16): The neutron's magnetic force is the rotation of a dipole (answer to the open question of 23:14)
+
+**Author's statement**: "By the rotation of the dipole it has the force of the gyro effect."
+
+**Arrangement (Claude, awaiting judgment)**
+- In the neutron, the charge force (F) cancels at one point because the midpoint is absent, and is not seen from outside.
+- At the same time, the neutron rotates as a dipole. That rotation carries the force of the gyro effect, and it is seen from outside as the magnetic force (B).
+- This connects with the record of 2026-11-08, "the neutron has poles and no charge": the poles are the rotating dipole.
+
+**Comparison with observation**
+- The neutron has spin (angular momentum ħ/2), and its magnetic moment lies along the same axis as the spin. Agrees with rotation (gyro) producing a magnetic force.
+- The neutron's magnetic moment points opposite to its spin (−1.913 nuclear magnetons, negative sign). The proton's points the same way (+2.793).
+
+**Open**
+- Which direction of the dipole's rotation makes the neutron's spin and magnetic moment opposite? Does this connect with the 2026-11-22 night record, "left rotation is basic; seen from another viewpoint it looks like right rotation"?
