@@ -286,3 +286,24 @@ The 23:19 addendum above is not rewritten; this is added.
 
 **What is needed to make it a number**
 - How the three elements split at the midpoint (for example 1 and 2, or another division), and a formula that gives 8.315 × 10⁻⁵ from that division. If shown, the mass ratio 1836.15267 would follow from TTT as 3 × (612 + the cord's proportion).
+
+---
+
+## Addendum (2026-12-12 23:41): How the cord's three elements split (answer to the question of 23:36)
+
+**Author's statement**: "Is it O and πO, or OO and π? I think it is one of these. O is the size of the ring; π is the length of the dipole, or something whose amount changes with rotation."
+
+**Arrangement (Claude, awaiting judgment)**
+The cord's three elements are O, π, O, and there are two candidates for how they split at the midpoint.
+
+| Candidate | One side | Other side | Source of imbalance |
+|---|---|---|---|
+| A | O | πO | one ring versus "dipole + ring" |
+| B | OO | π | two rings versus one dipole |
+
+- O is fixed by the ring size.
+- π is the dipole length, or an amount that changes with rotation.
+
+**What is needed to make it a number**
+- The values of O (ring size) and π (dipole length / amount of rotation) compared in the same unit. From this ratio, compute the imbalance for A and B, and choose the one that gives 8.315 × 10⁻⁵.
+- The observed mass ratio is a constant, so if the amount of π changes with rotation, the state of π at the moment the cord separates must be a single fixed one. That state also has to be determined.
