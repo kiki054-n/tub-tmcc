@@ -533,3 +533,28 @@ Verification script: tub-tmcc `docs/03-verification/python-scripts/33-pairs-2.py
 - Tritium (T) and helium-3 have the same quality, 6000. Their mass difference is 18.6 keV, T heavier. T beta-decays into helium-3, releasing 18.6 keV. This has the same form as §5.1's neutron and hydrogen atom (same quality 2000, difference 782 keV): with the same quality, the one with more amount gives it up and moves over.
 - Helium-4's amount per unit quality (466.050) is smaller than the next, Li-6 and Li-7 (466.9). He-4, with force to react 0, has given up much amount and is tightly bound.
 - The amount per unit quality broadly decreases for heavier nuclei (465.57 at Ne).
+
+---
+
+## Addendum (2026-12-13 00:21): Comparing the carbon atom, graphite, diamond and graphene by carbon's electron freedom
+
+**Author's question**: "From carbon's electron freedom, can you compute carbon, graphite and diamond? Graphene looks interesting too."
+
+Verification script: tub-tmcc `docs/03-verification/python-scripts/33-carbon.py`. The quality of a carbon-12 atom is 24000 (6 protons × 1500 + 6 neutrons × 2000 + 6 electrons × 500). The amount given up on bonding is counted as the cohesive energy (binding energy from separate atoms, 0 K).
+
+| Form | Electron freedom | Amount given up per atom (eV) | Per unit quality (meV) | Mass decrease |
+|---|---|---|---|---|
+| Carbon atom (separate) | all four valence electrons unbonded | 0 | 0 | 0 |
+| Graphite | sp²: three σ bonds; one π electron moves freely within the sheet; layers attract weakly | 7.371 | 0.3071 | 6.59 × 10⁻¹⁰ |
+| Diamond | sp³: four σ bonds; no free electron | 7.351 | 0.3063 | 6.58 × 10⁻¹⁰ |
+| Graphene | sp²: one layer of graphite; no interlayer attraction | 7.31–7.33 | about 0.305 | 6.55 × 10⁻¹⁰ |
+
+(For graphene, the interlayer binding of graphite, 39–65 meV/atom, was subtracted; measured values of this vary.)
+
+**Readings**
+- Quality is the same 24000 in every form; only the amount given up differs. Graphite > diamond > graphene in amount given up, and in that order they are lighter.
+- Graphite and diamond differ by 0.0196 eV per atom (0.82 μeV per unit quality). The mass difference is of order 10⁻¹², too small to weigh, but graphite is slightly lighter.
+- Per bond: diamond 3.68 eV (two bonds per atom), graphite in-plane 4.91 eV (1.5 bonds, σ and π together). sp², with its free π electron, binds more strongly per bond.
+- Relation to electron freedom: graphite and graphene, which have a free π electron, conduct electricity; diamond, with no free electron, does not (band gap 5.47 eV). The one π electron can be read as force (amount) left over, not used up in bonding (the same form as 00:09, "bound hydrogen still holds force").
+
+**Open**: How to count the amount held by the one free π electron in terms of the electron's quality 500 and its amount.
