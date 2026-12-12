@@ -687,3 +687,30 @@ The 00:31 arrangement is not rewritten; this is added.
 
 **Open**
 - On 00:37's question (does light exert force on M as weight?): if light's energy is also part of U's spreading, light too is on the side that narrows M. Then how to write its relation to light appearing massless inside space?
+
+---
+
+## Addendum (2026-12-13 00:46): U can spread because it is confined; M does not narrow because it is not confined (correction of the 00:42 arrangement)
+
+The 00:42 addendum is not rewritten; this is added.
+
+**Author's statement**: "U is a confined space, so it can spread. M is not confined, so it does not narrow. Sphere and plane. Point and solid. There is a bipolar relation. It is UM = 1, and it is XYZπ = 1."
+
+**Reason for revision**
+- The 00:42 arrangement's "M narrows by as much as U swells" and "weight is the force by which U presses M narrower" treated M like a closed container, and are errors.
+- U is a space confined by its boundary (outer shell), so it can spread. M is not confined, so it does not narrow even when U spreads.
+
+**Bipolar pair (author's statement)**
+
+| U (being) | M (nothingness) |
+|---|---|
+| confined | not confined |
+| sphere | plane |
+| solid | point |
+| can spread | does not narrow |
+
+UM = 1 and XYZπ = 1 are taken as equations of the same form expressing this bipolar pair.
+
+**Claude's note (awaiting judgment)**: In mathematics, a sphere and a plane correspond one-to-one by stereographic projection, with one point of the sphere corresponding to the plane's point at infinity. The form "a closed sphere (U) and an open plane (M) made into one pair through a point" resembles this correspondence. Whether the correspondence is only formal is unconfirmed.
+
+**Open**: If M does not narrow, where in M, and how, does 00:37's "weight is the force acting on M seen from M" appear?
