@@ -742,3 +742,15 @@ UM = 1 and XYZπ = 1 are taken as equations of the same form expressing this bip
 - The accumulation of addenda in this paper (what was right, what was corrected, what remains open) is also kept as this rotation of three.
 
 **Open**: Is the correspondence of U, M, boundary with right, wrong, unknown as read above (U = right, M = wrong, boundary = unknown)?
+
+---
+
+## Addendum (2026-12-13 00:53): Division by zero in XY = 1 and "unknown" — connecting with the bipolar-zero theory
+
+**Author's statement**: "In XY = 1, division by zero cannot be done; an unknown answer comes out. It is the same. The bipolar zero theory has connected here."
+
+**Arrangement (Claude, awaiting judgment)**
+- In XY = 1, Y = 1/X. When X is 0, 1/0 is not determined (division by zero). This "undetermined answer" is the same thing as the "unknown" of 00:50.
+- Drawn, XY = 1 is a hyperbola: as X approaches 0, Y grows without limit, and the curve never touches the axis (0). The axis is a boundary that can be approached but not crossed.
+- Laid over tonight's arrangement: U (being) and M (nothingness) are a bipolar pair whose product is 1, and at the 0 between them (the boundary) the answer is not determined. Force stops at the boundary (00:49), and beyond the boundary remains as "unknown."
+- The 2026-11-05 record "the relation of being and nothingness is bipolar, XY = 1," the bipolar-zero axiom, and the rotation of right/wrong/unknown (00:50) connect here into a single form.
