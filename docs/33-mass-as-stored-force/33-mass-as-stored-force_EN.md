@@ -480,3 +480,56 @@ I = energy needed to release one electron (ionization energy); A = energy releas
 **Isotopes (hydrogen)**: The ionization energy changes slightly with nuclear mass (I = 13.605693 eV ÷ (1 + m_e/M)): H 13.598287, D 13.601987, T 13.603218 eV. This is a place where the electron–nucleus mass ratio appears directly inside the electron orbit. Using it to obtain m_p/m_e, however, is a measurement, not a derivation from structure.
 
 **Next stage**: Extend to period 3 and beyond, and to other isotopes such as helium-3/4.
+
+---
+
+## Addendum (2026-12-13 00:17): Extension to periods 3 and 4 and to isotopes
+
+Verification script: tub-tmcc `docs/03-verification/python-scripts/33-pairs-2.py`
+
+**I and A pairs (eV; period 4 main groups only)**
+
+| Element | I | A | (I + A)/2 | (I − A)/2 |
+|---|---|---|---|---|
+| Na | 5.139 | 0.548 | 2.844 | 2.296 |
+| Mg | 7.646 | 0 | 3.823 | 3.823 |
+| Al | 5.986 | 0.433 | 3.209 | 2.776 |
+| Si | 8.152 | 1.390 | 4.771 | 3.381 |
+| P | 10.487 | 0.746 | 5.617 | 4.870 |
+| S | 10.360 | 2.077 | 6.218 | 4.141 |
+| Cl | 12.968 | 3.613 | 8.290 | 4.678 |
+| Ar | 15.760 | 0 | 7.880 | 7.880 |
+| K | 4.341 | 0.501 | 2.421 | 1.920 |
+| Ca | 6.113 | 0.025 | 3.069 | 3.044 |
+| Ga | 5.999 | 0.301 | 3.150 | 2.849 |
+| Ge | 7.900 | 1.233 | 4.567 | 3.333 |
+| As | 9.789 | 0.804 | 5.296 | 4.492 |
+| Se | 9.752 | 2.021 | 5.886 | 3.866 |
+| Br | 11.814 | 3.364 | 7.589 | 4.225 |
+| Kr | 14.000 | 0 | 7.000 | 7.000 |
+
+- In every period, the noble gas (He, Ne, Ar, Kr) has the largest (I − A)/2.
+- Be, N and Mg also have A = 0, but their (I − A)/2 is much smaller than the noble gases', and they react. A alone does not decide "force to react = 0"; it must be seen as a pair with I.
+
+**Isotopes: quality and amount per unit quality (atoms, keV)**
+
+| Isotope | Quality | Per unit quality |
+|---|---|---|
+| H-1 | 2000 | 469.392 |
+| H-2 (D) | 4000 | 469.031 |
+| H-3 (T) | 6000 | 468.239 |
+| He-3 | 6000 | 468.236 |
+| He-4 | 8000 | 466.050 |
+| Li-6 | 12000 | 466.921 |
+| Li-7 | 14000 | 466.812 |
+| C-12 | 24000 | 465.747 |
+| C-13 | 26000 | 465.867 |
+| N-14 | 28000 | 465.849 |
+| O-16 | 32000 | 465.599 |
+| Ne-20 | 40000 | 465.571 |
+| Ne-22 | 44000 | 465.565 |
+
+**Readings**
+- Tritium (T) and helium-3 have the same quality, 6000. Their mass difference is 18.6 keV, T heavier. T beta-decays into helium-3, releasing 18.6 keV. This has the same form as §5.1's neutron and hydrogen atom (same quality 2000, difference 782 keV): with the same quality, the one with more amount gives it up and moves over.
+- Helium-4's amount per unit quality (466.050) is smaller than the next, Li-6 and Li-7 (466.9). He-4, with force to react 0, has given up much amount and is tightly bound.
+- The amount per unit quality broadly decreases for heavier nuclei (465.57 at Ne).
