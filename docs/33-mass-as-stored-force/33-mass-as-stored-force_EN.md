@@ -728,3 +728,17 @@ UM = 1 and XYZπ = 1 are taken as equations of the same form expressing this bip
 - The 2026-11-08 record "34 is the pressure held by the universe's boundary" may be, as the force acting on the boundary, the source of this appearance of weight (unconfirmed).
 
 **Reading for 00:37's question on light**: Light's force too stops at the boundary inside U. Whether light appears as weight seen from M is then decided by whether light exerts force on the boundary.
+
+---
+
+## Addendum (2026-12-13 00:50): UM = 1 is the relation of three: "right, wrong, and unknown"
+
+**Author's statement**: "UM = 1 is the relation of three: right, wrong, and unknown. Turned, it becomes the universe."
+
+**Arrangement (Claude, awaiting judgment)**
+- UM = 1 is not a relation of U and M alone but includes a third. As with UMN = 1 of 2026-11-06 (being U, nothingness M, boundary N), there is a third between the two.
+- Laid over right/wrong/unknown, it can be read, for example, as U = what is confirmed to be, M = what is not, boundary = unknown (not yet decided). In tonight's arrangement, force acts inside U up to the boundary, and weight is how the boundary looks from M; "unknown" sits at the position of the boundary.
+- Same form as 2026-11-05: "the greatest question of this theory is the rotation of three — right, wrong, unknown — and the answer and the unknown are in a bipolar relation"; turning it becomes the universe.
+- The accumulation of addenda in this paper (what was right, what was corrected, what remains open) is also kept as this rotation of three.
+
+**Open**: Is the correspondence of U, M, boundary with right, wrong, unknown as read above (U = right, M = wrong, boundary = unknown)?
