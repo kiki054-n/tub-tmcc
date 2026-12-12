@@ -231,3 +231,13 @@ The 23:19 addendum above is not rewritten; this is added.
 **Reason for revision**: At the point XYZ0, each of the three directions x, y, z has a bipolar + and −, so six directions in all are mixed. "Three directions" is the count when those six are grouped by axis (the same counting as 2026-11-10: "the true form of four directions is six directions"; "directions are the six: east, west, south, north, up, down").
 
 **Open**: Does the way the six directions mix (whether + or − prevails) decide that the neutron's spin and magnetic moment point opposite ways?
+
+---
+
+## Addendum (2026-12-12 23:21): The mixing of the six directions decides the direction
+
+**Author's judgment**: On the open question above (whether the way the six directions mix, i.e. whether + or − prevails, decides that the neutron's spin and magnetic moment point opposite ways): "I think that is right."
+
+**Recorded as a position**: The neutron's spin and magnetic moment point opposite ways because of which of + and − prevails among the six directions mixed at the point XYZ0.
+
+**Remaining test**: Whether the sign and size of the neutron's −1.913 and the proton's +2.793 (in nuclear magnetons) can be derived from the mixing of the six directions.
