@@ -206,3 +206,16 @@ The neutron has 500 more quality than the proton and more amount by F. This poin
 
 **Open**
 - Which direction of the dipole's rotation makes the neutron's spin and magnetic moment opposite? Does this connect with the 2026-11-22 night record, "left rotation is basic; seen from another viewpoint it looks like right rotation"?
+
+---
+
+## Addendum (2026-12-12 23:19): The direction of rotation is three directions at the point XYZ0 (answer to the open question of 23:16)
+
+**Author's statement**: "The direction (muki) is three directions at the point XYZ0 where the three directions meet."
+
+**Arrangement (Claude, awaiting judgment)**
+- The rotation direction of the dipole is not single; it is fixed as three rotation directions at the origin XYZ0, where x, y and z meet (term defined 2026-11-10: "muki" means the three rotation directions x, y, z).
+- The neutron has no outer shell, and its forces gather at the single point XYZ0 with the midpoint absent. The neutron's rotation direction is therefore fixed by the three directions of rotation meeting at that point.
+
+**Open (awaiting the author's confirmation)**
+- When the three rotations combine at XYZ0, which combination gives a magnetic moment opposite to the spin (neutron), and which gives the same direction (proton)? Is the difference that the proton's outer shell holds a center, while the neutron's center is only the single point XYZ0?
