@@ -632,3 +632,22 @@ Verification script: tub-tmcc `docs/03-verification/python-scripts/33-carbon.py`
 **Reading of E = mc²**: Whether energy is seen as mass is decided by whether the partner of its F is inside or outside the place of viewing. Giving up amount on binding (mass defect) can be read as amount that had its partner outside (M) changing to a partner inside (the bond partner).
 
 **Open**: When the partner is changed, where does the partner of the released amount (light, heat) go?
+
+---
+
+## Addendum (2026-12-13 00:33): U's partner is inside U, not in M (correction of the 00:31 arrangement)
+
+The 00:31 arrangement is not rewritten; this is added.
+
+**Author's statement**: "A partner in space is in space. U's partner is inside U; it is not in M."
+
+**Reason for revision**
+- In the 00:31 table, "the partner of mass (weight) is nothingness (outside the boundary, M)" and "only amount whose partner is outside the place is seen as mass" become errors. Everything in U (being) has its partner inside U.
+- Answer to 00:31's open question, "where does the partner of the released amount (light, heat) go?": a partner in space is in space. Light's partner is space (agreeing with 2026-12-04, "a wave's partner is space").
+
+**Relation to earlier records (needs the author's judgment)**
+- 2026-12-01: "To move, a force is needed to leave the proton's confinement. If the partner is taken to be in M, a force in any direction can be defined."
+- 2026-11-05: "Gravity needs a partner; force acts between nothingness and being."
+- How do these two stand with today's "U's partner is inside U, not in M"? One possible reading: the M of 12-01 is a device of viewing ("definable in any direction"), while the actual partner is space inside U.
+
+**Mass's partner**: If U's partner is inside U, then the partner of mass (weight) is also inside U, namely space (OπO). This connects with 2026-12-04, "gravity is affected by the OπO of space." The next question is then how to distinguish this from light, whose partner is also space yet which has no mass.
