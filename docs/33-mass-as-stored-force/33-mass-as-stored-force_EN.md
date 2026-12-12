@@ -317,3 +317,20 @@ The cord's three elements are O, π, O, and there are two candidates for how the
 **Record**: The cord's three elements O, π, O split with O on the electron side and πO on the proton side (candidate A of 23:41). The πO left on the proton side becomes the pole. This agrees with the 2026-11-03 record, "when cut, an O attaches and the electron becomes 501; the twisted Oπ becomes a pole of the proton's outer membrane."
 
 **Remaining task**: Turn the imbalance between O (ring size) and πO (dipole + ring) into a number that gives 8.315 × 10⁻⁵ relative to 612. This requires the size ratio of O to π.
+
+---
+
+## Addendum (2026-12-12 23:47): The path to the ratio of O and π
+
+**Author's statement**: "It seems we will have to find it from the electron's orbit. I think the distance between protons in a molecule also holds the answer. Since the distance between protons grows with temperature, that must also be considered."
+
+**Recorded as the plan**
+The ratio of O (ring size) to π (dipole length) is to be found from:
+1. The electron orbit: the size of the hydrogen atom's electron orbit (Bohr radius a₀ = 0.529177 Å)
+2. The proton–proton distance in the hydrogen molecule: equilibrium internuclear distance rₑ = 0.74144 Å (rₑ / a₀ = 1.4011)
+
+**On temperature (Claude's arrangement, awaiting judgment)**
+- The proton–proton distance becomes longer on average as vibration grows (as temperature rises). Even at absolute zero there is zero-point vibration, and the mean distance is slightly longer than rₑ.
+- The observed mass ratio 1836.15267, however, is a constant fixed by Penning-trap measurements regardless of temperature. It is natural to take the state at the moment the cord parts as one unaffected by temperature (corresponding to rₑ, with no vibration). Whether this reading is right awaits the author's judgment.
+
+**Next calculation**: Set up a formula fixing the ratio of O to π from a₀ and rₑ, and check whether the imbalance of candidate A (O on the electron side, πO on the proton side) gives 8.315 × 10⁻⁵ relative to 612.
