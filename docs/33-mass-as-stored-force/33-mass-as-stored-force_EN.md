@@ -334,3 +334,25 @@ The ratio of O (ring size) to π (dipole length) is to be found from:
 - The observed mass ratio 1836.15267, however, is a constant fixed by Penning-trap measurements regardless of temperature. It is natural to take the state at the moment the cord parts as one unaffected by temperature (corresponding to rₑ, with no vibration). Whether this reading is right awaits the author's judgment.
 
 **Next calculation**: Set up a formula fixing the ratio of O to π from a₀ and rₑ, and check whether the imbalance of candidate A (O on the electron side, πO on the proton side) gives 8.315 × 10⁻⁵ relative to 612.
+
+---
+
+## Addendum (2026-12-12 23:49): Trial computation of the O-to-π ratio from a₀ and rₑ (result)
+
+Computed after the author's agreement (consider the state of rₑ, unaffected by temperature). Three ways of fitting were fixed before computing, and no others were tried. Verification script: tub-tmcc `docs/03-verification/python-scripts/33-cord-split.py`
+
+**Target**: remainder relative to 612 = 8.3155 × 10⁻⁵
+
+| Fitting | Imbalance | Relation to target |
+|---|---|---|
+| A1: O = a₀, πO = rₑ/2 (proton to H₂ midpoint) | −1.76 × 10⁻¹ | about 2000 times larger |
+| A2: O = rₑ/2, πO = a₀ | +1.76 × 10⁻¹ | about 2000 times larger |
+| A3: π = rₑ − √2·a₀ (departure from the √2 tetra geometry), O = a₀ | −6.59 × 10⁻³ | about 80 times larger |
+
+**Readings**
+- The ratio of a₀ to rₑ is 1.4011, a number of order 1. Assigned directly to O and π, the imbalance is 10⁻¹ to 10⁻³ and does not reach 8.3 × 10⁻⁵.
+- rₑ/a₀ = 1.4011 is close to √2 = 1.4142 but 0.93% smaller (whether this relates to the helium √2 of 2026-11-07 is unconfirmed).
+- To match the target, π must be much shorter than O (π/O = 1.66 × 10⁻⁴ if the imbalance is π/(2O + π); 8.3 × 10⁻⁵ if it is π/O).
+- In electron-orbit physics, the small numbers that arise without using m_p/m_e are α (7.3 × 10⁻³) and α² (5.3 × 10⁻⁵). Target ÷ α² = 1.5616, not a clean number. Using m_p/m_e would put in the value we want to derive, which is circular.
+
+**Next need**: Determine from TTT structure (the size of OπO, its relation to the Planck length, etc.) why π (dipole length) is about one ten-thousandth of O (ring size). a₀ and rₑ serve to fix the size on the O side; the length of π must come by another route.

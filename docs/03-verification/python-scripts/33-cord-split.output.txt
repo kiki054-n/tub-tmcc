@@ -1,0 +1,18 @@
+612 remainder            = 0.050891
+relative to 612 (target) = 8.3155e-05
+re/a0                    = 1.401119   sqrt2 = 1.414214  diff = -0.9260%
+
+Model A1: O = a0, pi O = re/2 (proton to H2 midpoint); imbalance (piO - O)/(piO + O)
+  -1.7608e-01
+Model A2: O = re/2, pi O = a0 ; imbalance (piO - O)/(piO + O)
+  +1.7608e-01
+Model A3: pi = re - sqrt2*a0 (departure from the sqrt2 tetra geometry), O = a0; pi/(2O+pi)
+  -6.5907e-03
+
+What pi/O would have to be:
+  if imbalance = pi/(2O+pi): pi/O = 1.6632e-04
+  if imbalance = pi/O      : pi/O = 8.3155e-05
+
+Small numbers available in the electron orbit (not derived from m_p/m_e):
+  alpha   = 7.2974e-03
+  alpha^2 = 5.3251e-05  (target/alpha^2 = 1.5616)
