@@ -395,3 +395,22 @@ The 23:49 trial is not rewritten; this is added.
 **Readings**: The order (10⁻⁵) matches the target, much closer than the 23:49 length fittings with a₀ and rₑ (10⁻¹ to 10⁻³). But the values are off by factors 1.56 and 2.55; this is not agreement. The observed mass ratio is known to about ten digits, so a match would require the factor itself to come from structure.
 
 **Open**: How does TTT fix the size (centre to vertex) of the bound electron's tetra of 500?
+
+---
+
+## Addendum (2026-12-13 00:06): Thinking from methane's electron arrangement / force becomes amount, and added to mass turns into energy
+
+**Author's statement**: "Think about the relation between hydrogen and carbon in methane's electron arrangement. Force becomes amount, but force is added to mass and turns into energy."
+
+**Relations in methane (observed values and geometry)**
+- Carbon at the centre, four hydrogens at the vertices of a regular tetrahedron. H–C–H angle 109.47° (cos = −1/3).
+- C–H distance rₑ = 1.0870 Å (= 2.054 a₀). Four bonding electron pairs lie along the four directions from centre to vertex.
+- Regular-tetrahedron ratios: vertex-to-vertex ÷ centre-to-vertex = 1.633; height ÷ centre-to-vertex = 1.333; centre-to-vertex ÷ edge = 0.612.
+- Record of 2026-11-23: in methane, the invisible partners of F are three.
+
+**Claude's arrangement (awaiting judgment)**
+- The factor 1.5616 left by the 00:01 trial matches none of the tetrahedral ratios (1.633, 1.333, 0.612). Geometry alone does not give the factor.
+- Following "force is added to mass and turns into energy," look on the energy side. The energy of binding an electron to a proton is α²/2 (13.6 eV) of the electron's amount 0.511 MeV. The target 8.3155 × 10⁻⁵ is 3.1231 times this.
+- Taking the same 3 as methane's "three invisible partners" gives 3 × α²/2 = 7.99 × 10⁻⁵, 4% below the target. Close, but not agreement.
+
+**Open**: How to map methane's carbon–hydrogen relation onto the proton and the electron tetra of 500 (proton at carbon's position, electron-tetra vertices at the hydrogens' positions?).
