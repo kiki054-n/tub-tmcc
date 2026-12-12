@@ -1,0 +1,3 @@
+target (relative to 612)          = 8.315546e-05
+circumradius = r_e                       shift/(d/2) = 5.325135e-05  target/this = 1.56157
+edge = r_e (circumradius = 0.612 r_e)    shift/(d/2) = 3.260966e-05  target/this = 2.55003

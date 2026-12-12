@@ -373,3 +373,25 @@ The 23:49 trial is not rewritten; this is added.
 **Next needs**
 - The difference in amount (energy) carried by the electron-side O and the proton-side πO when the cord separates.
 - Where the midpoint of the force is. It must be decided whether the midpoint is fixed by the balance of amount, or in some other way.
+
+---
+
+## Addendum (2026-12-13 00:01): The force midpoint is the midpoint between the proton centre and one point of the electron tetra
+
+**Author's statement**: "The proton's centre and the electron's centre are the centre of F, so it is not the whole; it is only that the vector sum is 0. Taking the electron 500 as a tetra, the distance between one of its points and the proton's centre can be taken as giving the midpoint."
+
+**Record**: The force midpoint is the midpoint between the proton's centre and one vertex of the electron 500 taken as a tetra. It is not the centre of the whole; the only condition is that the vector sum is 0.
+
+**Trial (Claude; fitting fixed before computing)** Verification script: tub-tmcc `docs/03-verification/python-scripts/33-force-midpoint.py`
+- Distance between proton centre and electron centre d = a₀.
+- The size of the electron tetra is taken as the length fixed by its amount (0.511 MeV): the classical electron radius r_e (= α² a₀, the radius at which electric energy equals 0.511 MeV).
+- The midpoint moves from the centre-to-centre midpoint toward the proton by (distance to vertex)/2. That shift divided by d/2 is compared with the target.
+
+| Fitting | Shift fraction | Target 8.3155 × 10⁻⁵ ÷ this |
+|---|---|---|
+| Tetra centre to vertex = r_e | 5.3251 × 10⁻⁵ | 1.5616 |
+| Tetra edge = r_e (centre to vertex 0.612 r_e) | 3.2610 × 10⁻⁵ | 2.5500 |
+
+**Readings**: The order (10⁻⁵) matches the target, much closer than the 23:49 length fittings with a₀ and rₑ (10⁻¹ to 10⁻³). But the values are off by factors 1.56 and 2.55; this is not agreement. The observed mass ratio is known to about ten digits, so a match would require the factor itself to come from structure.
+
+**Open**: How does TTT fix the size (centre to vertex) of the bound electron's tetra of 500?
