@@ -219,3 +219,15 @@ The neutron has 500 more quality than the proton and more amount by F. This poin
 
 **Open (awaiting the author's confirmation)**
 - When the three rotations combine at XYZ0, which combination gives a magnetic moment opposite to the spin (neutron), and which gives the same direction (proton)? Is the difference that the proton's outer shell holds a center, while the neutron's center is only the single point XYZ0?
+
+---
+
+## Addendum (2026-12-12 23:19, continued): Precisely, six directions are mixed
+
+The 23:19 addendum above is not rewritten; this is added.
+
+**Author's correction**: "Precisely, six directions are mixed."
+
+**Reason for revision**: At the point XYZ0, each of the three directions x, y, z has a bipolar + and −, so six directions in all are mixed. "Three directions" is the count when those six are grouped by axis (the same counting as 2026-11-10: "the true form of four directions is six directions"; "directions are the six: east, west, south, north, up, down").
+
+**Open**: Does the way the six directions mix (whether + or − prevails) decide that the neutron's spin and magnetic moment point opposite ways?
