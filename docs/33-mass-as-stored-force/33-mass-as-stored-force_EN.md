@@ -256,3 +256,19 @@ The 23:19 addendum above is not rewritten; this is added.
 **Difference from observation**: The value from the observed mass ratio is 1836.15267 ÷ 3 = 612.05089, which differs from 612 by 0.05089 (about 0.0083%). If the split of the integer 612 comes from structure, the next question is where the remainder 0.05089 comes from.
 
 **Caution**: Matching factorizations alone are not a derivation. It must be shown which of 153, 204, 36 and 17 arise from volume confinement 125 → 1 or from the unit-cell quality 375.
+
+---
+
+## Addendum (2026-12-12 23:33): What 153 and 204 are (answer to the question of 23:30)
+
+**Author's statement**: "153 is the lattice-confined tetra; 204 is 51 × 4, and 51 is what a tetra can confine as its outer shell."
+
+**Arrangement (Claude, awaiting judgment)**
+- 153: one tetra under lattice confinement. 612 = 153 × 4 is the lattice-confined tetra seen by four.
+- 51: the number a tetra can confine as its outer shell. 204 = 51 × 4, so 612 = 204 × 3 = 51 × 4 × 3 = 51 × 12.
+- Since 153 = 51 × 3, one lattice-confined tetra equals three outer shells of 51 (the form of enclosing three elements).
+- 12 equals the element count of the regular tetrahedron (2026-11-08). 612 = 51 × 12 can also be read as "the outer shell 51 seen by the tetra's 12 elements."
+
+**Open**
+- 51 = 3 × 17, and 17 is half the boundary pressure 34. Does the 51 that a shell can confine arise as pressure 17 in three directions?
+- The difference 0.05089 from the observed 612.05089 is not yet explained.
