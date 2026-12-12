@@ -414,3 +414,14 @@ The 23:49 trial is not rewritten; this is added.
 - Taking the same 3 as methane's "three invisible partners" gives 3 × α²/2 = 7.99 × 10⁻⁵, 4% below the target. Close, but not agreement.
 
 **Open**: How to map methane's carbon–hydrogen relation onto the proton and the electron tetra of 500 (proton at carbon's position, electron-tetra vertices at the hydrogens' positions?).
+
+---
+
+## Addendum (2026-12-13 00:09): Bound hydrogen still holds force
+
+**Author's statement**: "Methane too is a molecule that wants to react, so even the same hydrogen holds force."
+
+**Arrangement (Claude, awaiting judgment)**
+- The hydrogens of methane keep force (amount) even while bound to carbon. That is why they react.
+- Comparison with observation: methane releases a large energy when it reacts with oxygen (heat of combustion about 890 kJ/mol). At room temperature, however, it hardly reacts and needs a trigger such as a flame. This can be read as "it holds force, but its outer shell (the bond) keeps it from releasing it at once."
+- On the 00:06 result that "3 × α²/2 is 4% below the target": one can read the remainder as the force kept by the bound hydrogen, beyond the three invisible partners (3.1231 − 3 = 0.1231 times α²/2). Whether this 0.1231 can be derived from structure is unconfirmed.
