@@ -651,3 +651,24 @@ The 00:31 arrangement is not rewritten; this is added.
 - How do these two stand with today's "U's partner is inside U, not in M"? One possible reading: the M of 12-01 is a device of viewing ("definable in any direction"), while the actual partner is space inside U.
 
 **Mass's partner**: If U's partner is inside U, then the partner of mass (weight) is also inside U, namely space (OπO). This connects with 2026-12-04, "gravity is affected by the OπO of space." The next question is then how to distinguish this from light, whose partner is also space yet which has no mass.
+
+---
+
+## Addendum (2026-12-13 00:37): The relation of force, weight and mass
+
+**Author's statement**: "Seen from M looking at U's force, the force acting on M is weight, and what is in U is mass."
+
+**Arrangement (Claude, awaiting judgment)**
+
+| | Viewed from | What it is |
+|---|---|---|
+| Force | inside U | relation with a partner in U (the partner is always in U) |
+| Mass | what is inside U | the amount of force stored in quality |
+| Weight | from M (outside) looking at U | the force U exerts on M |
+
+- Mass and weight are a pair of views of the same thing, from inside U and from M (outside). The inside/outside views of UM = 1 (2026-12-01) apply directly.
+- 00:33's "U's partner is inside U, not in M" and 2026-11-05's "gravity acts between nothingness and being" are thereby reconciled. The partner of force is inside U. M is not a partner but the position from which the whole of U is seen from outside; what is seen from there is weight.
+- 2026-12-01's "if the partner is taken to be in M, a force in any direction can be defined" takes the same form if M is read as the viewing position.
+- Weight measured from inside space (specific gravity) is a value seen as relations between partners inside U, and differs from the true weight seen from M (2026-11-04 night: "the vacuum is taken to weigh 0, but compared from nothingness it has weight").
+
+**Open**: Light holds energy inside U; seen from M, does it exert force on M as weight? If not, what distinguishes it from things that have mass?
