@@ -672,3 +672,18 @@ The 00:31 arrangement is not rewritten; this is added.
 - Weight measured from inside space (specific gravity) is a value seen as relations between partners inside U, and differs from the true weight seen from M (2026-11-04 night: "the vacuum is taken to weigh 0, but compared from nothingness it has weight").
 
 **Open**: Light holds energy inside U; seen from M, does it exert force on M as weight? If not, what distinguishes it from things that have mass?
+
+---
+
+## Addendum (2026-12-13 00:42): U spreads, M narrows
+
+**Author's statement**: "In the bipolar field, the world of U has energy spreading inflation-like, and space spreads as energy. The world of M is narrowed by that swollen space. Because UN = 1." ("UN = 1" was read as UM = 1; awaiting the author's confirmation.)
+
+**Arrangement (Claude, awaiting judgment)**
+- In U (being), energy keeps spreading as space. Space itself is the spreading of energy.
+- M (nothingness) narrows by as much as U swells. Since UM = 1, when U grows M shrinks (the same form as 2026-11-05, "as being increases nothingness decreases; the sum is 0").
+- Joined with 00:37's "weight is the force acting on M when U is seen from M," weight can be read as the force that U, by spreading, exerts on M as it presses M narrower.
+- This connects with the 2026-11-08 records "the boundary moves out by one OπO at light speed per step" and "34 is the pressure held by the universe's boundary." Whether the weight on M and the boundary pressure 34 are the same thing is unconfirmed.
+
+**Open**
+- On 00:37's question (does light exert force on M as weight?): if light's energy is also part of U's spreading, light too is on the side that narrows M. Then how to write its relation to light appearing massless inside space?
