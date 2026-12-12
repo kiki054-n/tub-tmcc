@@ -1,0 +1,131 @@
+# Redefining Mass — Mass as the Amount of Force Stored in Quality
+
+**Author**: Kawakami Naoyuki (川上真潔), ORCID 0009-0009-2972-6511
+**Affiliation**: Belly Beads Winery / Team Shiojiri (Shiojiri, Nagano, Japan)
+**Date**: 2026-12-12
+**Status**: Working hypothesis within Tri-Tetra Theory (TTT) and JA0XUY-BPFF. Its truth is left to future verification.
+
+---
+
+## Abstract
+
+This paper redefines mass as "the amount of force stored in quality." Quality (shitsu, 質) is the number of elements that make up a particle: 500 for the electron, 1500 for the proton, and 2000 for the neutron. Quality itself is a count; inside space it has specific gravity 1 and no weight. The observed mass is the amount of force stored in that quality.
+
+Comparing this definition with observed values gives three readings.
+
+1. The hydrogen atom (proton + electron) and the neutron have the same quality, 2000. The 782 keV mass difference between them is a difference in stored amount, not in quality.
+2. Quality is unchanged by reactions (beta decay 2000 → 1500 + 500; nuclear fusion D + T, 9000 → 9000). The mass lost in a reaction is amount released from quality.
+3. The proton and the electron differ by about a factor of 612 in the amount stored per unit of quality. The count of quality alone does not fix mass; how much force the quality can store does.
+
+---
+
+## 1. Introduction
+
+Physics has treated mass as a single quantity. The size of inertia, the source of gravity, and the conversion to energy (E = mc²) are all written with the same m.
+
+In TTT, particles are built from elements of OπO, the smallest unit of space. Then "how many elements a particle is made of" (quality) and "how much force those elements store" (amount, ryō, 量) are different things. Based on this distinction, this paper defines mass on the side of amount.
+
+## 2. Definitions
+
+**Definition 1 (Quality)**: The number of OπO elements that make up a particle. It is a count and has no unit of weight.
+
+**Definition 2 (Amount)**: The amount of force stored in quality. It has the dimension of force × length, that is, energy.
+
+**Definition 3 (Mass)**: Mass is the amount of force stored in quality.
+
+$$m = \frac{Q}{c^2}$$
+
+Here Q is the total amount stored in the particle's quality. The count of quality N does not enter the mass formula directly. N fixes the size of the vessel that stores the amount.
+
+**Note (specific gravity)**: Quality occupies the same volume as space and floats inside space with specific gravity 1. Measured from inside space, the weight of quality itself therefore appears as 0. The observed mass is the value measured from inside space, namely the stored amount only.
+
+## 3. Assignment of quality
+
+| Particle / system | Composition | Quality N |
+|---|---|---|
+| Electron e | outer shell O | 500 |
+| Proton p | three electrons' worth (O and π elements) | 1500 |
+| Neutron n | tetra OπO and O bound into one | 2000 |
+| Hydrogen atom H | p + e | 2000 |
+| Deuterium atom D | p + n + e | 4000 |
+| Helium nucleus ⁴He | 2p + 2n | 7000 |
+| Helium atom ⁴He | 2p + 2n + 2e | 8000 |
+
+The helium nucleus 7000 and helium atom 8000 agree with the record of 2026-11-09.
+
+## 4. Comparison with observed values
+
+Particle masses from CODATA 2018; atomic masses from AME2020.
+
+| Particle / system | Quality N | Mass (MeV/c²) | Amount per unit quality (keV) |
+|---|---|---|---|
+| Electron e | 500 | 0.510999 | 1.022 |
+| Proton p | 1500 | 938.272 | 625.51 |
+| Neutron n | 2000 | 939.565 | 469.78 |
+| Hydrogen atom H | 2000 | 938.783 | 469.39 |
+| Deuterium atom D | 4000 | 1876.124 | 469.03 |
+| Helium atom ⁴He | 8000 | 3728.401 | 466.05 |
+
+## 5. Readings
+
+### 5.1 Same quality, different amount — the hydrogen atom and the neutron
+
+The hydrogen atom and the neutron both have quality 2000.
+
+- Neutron − hydrogen atom = 782.3 keV
+
+This difference is a difference in stored amount, not in quality. The neutron stores 782 keV more force than the hydrogen atom in the same 2000 of quality. The energy released in neutron beta decay (n → p + e + antineutrino) equals this 782 keV. Beta decay can be read as a process that gives up stored amount while keeping quality.
+
+### 5.2 Quality is conserved; amount moves in and out
+
+| Reaction | Quality before | Quality after | Amount released |
+|---|---|---|---|
+| Beta decay n → p + e | 2000 | 1500 + 500 = 2000 | 0.782 MeV |
+| Electron capture p + e → n | 1500 + 500 = 2000 | 2000 | (amount taken in) |
+| Deuterium binding p + n + e → D | 4000 | 4000 | 2.225 MeV |
+| Helium binding 2p + 2n + 2e → ⁴He | 8000 | 8000 | 28.30 MeV |
+| Fusion D + T → ⁴He + n (nuclei) | 3500 + 5500 = 9000 | 7000 + 2000 = 9000 | 17.59 MeV |
+
+In every reaction, quality is unchanged. The so-called mass defect is not a loss of quality but amount released from quality. This agrees with the position of 2026-11-23 that "quality does not change in nuclear fusion."
+
+### 5.3 The amount stored per unit quality differs by particle
+
+- Proton: 625.5 keV per unit quality
+- Electron: 1.022 keV per unit quality
+- Ratio: about 612
+
+The quality ratio of proton to electron is 3, but the mass ratio is 1836.15.
+
+$$\frac{m_p}{m_e} = \frac{N_p}{N_e} \times \frac{q_p}{q_e} = 3 \times 612.05 = 1836.15$$
+
+Here q is the amount per unit quality. The mass ratio 1836 splits into the product of "quality ratio 3" and "stored-force ratio 612." The electron floats in space and is not volume-confined. The proton is confined by the force of lattice lines so that volume 125 becomes 1. We consider that the presence or absence of this confinement is what makes the stored amounts differ.
+
+## 6. Limits and open questions
+
+1. **Why neutral systems line up at about 469 keV per unit quality**: For the neutron, hydrogen atom, deuterium and helium atom, the amount per unit quality is nearly the same (466–470 keV). However, this follows directly from established physics, because the neutron and hydrogen-atom masses are nearly equal and binding energies are below 1% of the total. It is not independent evidence for this definition.
+2. **No formula yet gives 612**: There is not yet a formula deriving the factor-612 difference in amount per unit quality between proton and electron, for example from volume confinement 125 → 1. If one is found, the proton/electron mass ratio would follow from TTT.
+3. **501 for the free electron**: A record gives quality 501 for an electron released from the proton (2026-11-03). This paper uses 500, for an electron at rest and bound to a proton.
+4. **Quality of the positron**: In β⁺ decay p → n + e⁺, quality goes 1500 → 2000 + (positron). If quality is conserved, the positron's quality must be counted as −500. How to count antiparticle quality is undecided.
+5. **Quality of space**: Whether quality per unit cell of space is 3 or 125 is undecided.
+6. **Inside and outside the boundary (UM = 1)**: All masses in this paper are values measured from inside space by specific gravity. Conversion to mass seen from outside the boundary (nothingness, M) continues the study in tub-tmcc docs/32.
+
+## 7. Record of revisions to the definition
+
+The earlier text is not rewritten; the changes and their reasons are kept here.
+
+| Date | Statement | Reason for revision |
+|---|---|---|
+| 2026-11-04 | mass = count of quality + energy of force stored by quality | Adding quality and amount adds things of different units (a count and an energy) |
+| 2026-11-22 night | amount = energy; mass = amount ÷ c² | This paper carries this forward |
+| 2026-12-12 (this paper) | mass = amount of force stored in quality | Makes clear that quality is the vessel that stores amount, not mass itself |
+| 2026-11-04, 11-09 | quality of the hydrogen atom 1500 | Counting proton 1500 + electron 500 gives 2000, the same quality as the neutron. This paper adopts 2000 |
+
+## 8. What can be tested
+
+- **Conservation of quality**: Check against nuclear-reaction data whether the total quality before and after (1500 × protons + 2000 × neutrons + 500 × electrons) is conserved in every reaction.
+- **The ratio 612 of amount per unit quality**: Whether a value derived from volume confinement reproduces the observed mass ratio 1836.15.
+
+---
+
+**Data**: CODATA 2018 (electron, proton and neutron masses; atomic mass unit), AME2020 (atomic masses of ¹H, ²H, ⁴He).
+**Related**: tub-tmcc docs/29 (quality stores energy as amount), docs/32, JA0XUY-BPFF PR #14, TTT-core TTT-physics.
