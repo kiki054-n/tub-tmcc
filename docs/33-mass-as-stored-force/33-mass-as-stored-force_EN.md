@@ -307,3 +307,13 @@ The cord's three elements are O, π, O, and there are two candidates for how the
 **What is needed to make it a number**
 - The values of O (ring size) and π (dipole length / amount of rotation) compared in the same unit. From this ratio, compute the imbalance for A and B, and choose the one that gives 8.315 × 10⁻⁵.
 - The observed mass ratio is a constant, so if the amount of π changes with rotation, the state of π at the moment the cord separates must be a single fixed one. That state also has to be determined.
+
+---
+
+## Addendum (2026-12-12 23:43): The split is candidate A (O on the electron side)
+
+**Author's judgment**: "A pole remains on the proton, so the electron side is O."
+
+**Record**: The cord's three elements O, π, O split with O on the electron side and πO on the proton side (candidate A of 23:41). The πO left on the proton side becomes the pole. This agrees with the 2026-11-03 record, "when cut, an O attaches and the electron becomes 501; the twisted Oπ becomes a pole of the proton's outer membrane."
+
+**Remaining task**: Turn the imbalance between O (ring size) and πO (dipole + ring) into a number that gives 8.315 × 10⁻⁵ relative to 612. This requires the size ratio of O to π.
