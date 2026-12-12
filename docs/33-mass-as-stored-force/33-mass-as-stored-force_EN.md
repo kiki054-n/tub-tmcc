@@ -146,3 +146,27 @@ The text of §6 is not rewritten; this is added instead.
 "3 or 125" was not an either-or choice. 3 is the quality of one OπO, and 125 is the number of OπO in a unit cell; both hold at once. Item 5 of §6 is settled by this.
 
 **Still open**: When the proton is volume-confined (125 → 1), whether the relation between the quality 375 of one unit cell and the proton's quality 1500 (1500 = 375 × 4) has meaning is unconfirmed.
+
+---
+
+## Addendum (2026-12-12 23:10): How the proton and neutron are formed, and their stability
+
+**Author's statement**: "375 tetra-confined is the proton particle; with 500 quality and F it becomes the same mass as a tetra of 500. That is the neutron. The proton is protected by its outer shell and does not break. The neutron has no outer shell and decays. Sharing the outer shell with a proton, it makes a stable nucleus."
+(The original "壊れ倍" was read as "does not break"; this reading awaits the author's confirmation.)
+
+**Correspondence of numbers (Claude's arrangement, awaiting judgment)**
+
+| Particle | Formation | Quality |
+|---|---|---|
+| Proton | quality of one unit cell, 375, tetra-confined (375 × 4) | 1500 |
+| Neutron | proton 1500 + quality 500 + F = a tetra of 500 (500 × 4) | 2000 |
+
+The neutron has 500 more quality than the proton and more amount by F. This points the same way as §5.1: with the same quality 2000, the neutron stores 782 keV more than the hydrogen atom.
+
+**Comparison with observation**
+- Proton decay has not been observed (lifetime lower bound about 10³⁴ years). Agrees with "protected by its outer shell, it does not break."
+- A free neutron beta-decays in about 880 seconds. Agrees with "it has no outer shell and decays."
+- Neutrons inside stable nuclei do not decay. Agrees with "sharing the outer shell with a proton, it makes a stable nucleus."
+
+**Open**
+- Tritium (1 proton, 2 neutrons) beta-decays with a half-life of about 12.3 years. Some nuclei decay even with a shared shell. Is there an upper limit on how many neutrons one proton's shell can protect, or a condition on how the shell is shared?
