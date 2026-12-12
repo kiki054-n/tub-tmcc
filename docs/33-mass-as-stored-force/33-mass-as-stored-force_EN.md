@@ -425,3 +425,29 @@ The 23:49 trial is not rewritten; this is added.
 - The hydrogens of methane keep force (amount) even while bound to carbon. That is why they react.
 - Comparison with observation: methane releases a large energy when it reacts with oxygen (heat of combustion about 890 kJ/mol). At room temperature, however, it hardly reacts and needs a trigger such as a flame. This can be read as "it holds force, but its outer shell (the bond) keeps it from releasing it at once."
 - On the 00:06 result that "3 × α²/2 is 4% below the target": one can read the remainder as the force kept by the bound hydrogen, beyond the three invisible partners (3.1231 − 3 = 0.1231 times α²/2). Whether this 0.1231 can be derived from structure is unconfirmed.
+
+---
+
+## Addendum (2026-12-13 00:12): Applying the procedure to helium and neon
+
+**Author's statement**: "How about applying it with electrons and electron orbits up to helium and neon? I think neon and helium have zero force to react."
+
+**Trial (procedure fixed before computing: as for the proton, bare nuclei; amount per unit quality divided by the electron's; integer part and remainder expressed in units of α²/2)** Verification script: tub-tmcc `docs/03-verification/python-scripts/33-noble-gases.py`
+
+| Nucleus | Quality | Per-quality ratio | Integer part | Remainder (α²/2 units) |
+|---|---|---|---|---|
+| Proton | 1500 | 612.05089 | 612 | 3.1231 |
+| Helium-4 nucleus | 7000 | 521.02140 | 521 | 1.5424 |
+| Neon-20 nucleus | 35000 | 520.48566 | 520 | 35.077 |
+
+**Readings**
+- For helium and neon, the remainder did not become 0.
+- But this procedure includes nuclear binding energy (28.3 MeV for helium). Nuclear binding is far larger than the α² scale (eV to keV), so the electrons' "force to react" is buried in these numbers and cannot be seen. The proton has a single nucleon and no nuclear binding, so the comparison is not like with like.
+- Helium's remainder 1.5424 is close to the proton factor 1.5616 of 00:01 (1.2% apart), but does not agree.
+
+**Another route to see "force to react = 0" in observation**
+- Electron affinity (force to take one electron): hydrogen takes one with 0.754 eV. Helium and neon form no stable negative ion; they have no force to take one. Agrees with "force to react is 0."
+- Ionization energy (force to release one electron): hydrogen 13.60 eV, helium 24.59 eV, neon 21.56 eV. Helium and neon hardly release electrons.
+- Binding energy per electron (in 13.6057 eV units): hydrogen 1.000, helium 2.903, neon 25.8.
+
+**Open**: When turning "force to react" into a number, should it be seen through electron affinity (force to take), ionization energy (force to release), or the pair of both?

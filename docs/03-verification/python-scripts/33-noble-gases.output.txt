@@ -1,0 +1,5 @@
+proton p    quality   1500  m/m_e   1836.15267  per-quality  612.05089  int 612  remainder 8.3155e-05  in alpha^2/2 units    3.1231
+alpha He-4  quality   7000  m/m_e   7294.29954  per-quality  521.02140  int 521  remainder 4.1067e-05  in alpha^2/2 units    1.5424
+Ne-20       quality  35000  m/m_e  36433.99588  per-quality  520.48566  int 520  remainder 9.3395e-04  in alpha^2/2 units   35.0771
+
+Electron binding per electron in Rydberg (13.6057 eV): H 1.000, He 2.9034  Ne 25.805
