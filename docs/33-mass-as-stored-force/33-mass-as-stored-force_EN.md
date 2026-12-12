@@ -570,3 +570,33 @@ Verification script: tub-tmcc `docs/03-verification/python-scripts/33-carbon.py`
 - Correspondence with observation: graphene's π electrons, when moving within the lattice, behave as particles of effective mass 0 (massless Dirac particles), with a nearly constant speed (about 1 × 10⁶ m/s, about 1/300 of light speed). Electrons and holes in diamond have effective masses of 0.2 to 1.x electron masses within the lattice.
 - Correspondence with the TTT record: this can be read in the same form as 2026-11-04 night, "without amount, the electron has specific gravity 1 and mass 0." Graphene's π electron keeps its quality 500 but, for motion within the lattice, carries no amount (moves with mass 0).
 - Caution: effective mass is the difficulty of moving within the lattice; the electron's own rest mass 0.511 MeV does not vanish. This may connect, as "mass seen from inside the lattice (space)" versus "mass seen from outside," to the inside/outside views of UM = 1 (2026-12-01).
+
+---
+
+## Addendum (2026-12-13 00:26): Arranging mass "seen from inside and from outside" (Claude's arrangement, awaiting judgment)
+
+**Author's request**: "Try to arrange it." (on 00:25's electron mass seen from inside and outside the lattice)
+
+### 1. Nested "spaces" and the mass seen from inside each
+
+| Viewpoint | The "0" of that place (reference for specific gravity) | How the electron appears | What moves there with mass 0 | Limit speed there |
+|---|---|---|---|---|
+| From outside the boundary (nothingness M) | nothingness | quality 500 + amount 0.511 MeV; quality too has weight | — | — |
+| From inside space (vacuum) | vacuum weight set to 0 (space's quality has specific gravity 1) | mass 0.511 MeV (only the amount is seen) | light (tetra OπO, quality 12) | light speed c |
+| From inside an atom/molecule | unbound atoms | 13.6 eV lighter when bound (partner: proton) | — | — |
+| From inside a lattice (graphene) | the lattice itself | free π electron has effective mass 0 | π electron | about 1 × 10⁶ m/s (about c/300) |
+| From inside a lattice (diamond) | the lattice itself | effective mass 0.2 to 1.x times (no free electron) | none | — |
+
+### 2. Rules that can be read (awaiting judgment)
+1. **Stepping one level inward, what was seen outside becomes the "0."** Inside the vacuum, space's quality is no longer seen (specific gravity 1); inside the lattice, the amount of the electron joined to the lattice is no longer seen.
+2. **At every level of space there is something that moves there with mass 0 at a fixed speed.** In vacuum, light at light speed; in graphene, the π electron at about c/300. Both "have quality but no amount relative to that place," floating with the same specific gravity as that place's quality.
+3. **The mass seen is only the amount stored relative to that place.** This is the paper's definition, "mass is the amount of force stored in quality," applied from inside each level.
+4. **Relation to UM = 1**: the value seen from inside (U, measured by specific gravity) and the value seen from outside (M, measured from nothingness) are a pair of views of the same thing from inside and outside the boundary (2026-12-01). The lattice-to-vacuum relation can be read as the vacuum-to-nothingness relation one level smaller.
+
+### 3. Cautions
+- Graphene's effective mass 0 is the difficulty of moving within the lattice; the electron's rest mass 0.511 MeV does not disappear. Two appearances hold at once: "0 seen from inside, 0.511 MeV seen from outside."
+- Whether light corresponds to "the massless electron inside the vacuum" (or the correspondence is only formal) is unconfirmed.
+
+### 4. Open
+- Can the ratio of the limit speeds of each level (c and about c/300) be derived from that level's quality or lattice structure?
+- In what unit to count the electron's weight seen from outside the boundary (the weight of quality 500)?
