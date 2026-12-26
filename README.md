@@ -62,6 +62,12 @@ M：質（要素数）。不変。
 
 ## リポジトリ構成
 
+### 研究ノート・2026年12月26日
+
+[docs/38　質の数と質量数 ― 定義のし直し](docs/38-quality-number-definition/38-quality-number-definition.md) · [TTT 周期律表](docs/38-quality-number-definition/TTT-periodic-table.html) · [検算用Python](docs/03-verification/python-scripts/38-quality-number-table.py)
+
+Q = 2000A を一つの原子核の質量数で決め、天然の平均・原子量と分ける。水素と重水素の区別、「欠損」を放出量と書く、質 2000 あたりの放出量は鉄56 が最大、銅の 64。正解・不正解・わからないに仕分け。
+
 ### 研究ノート・2026年12月25日
 
 [第7稿　見えないFを読む ― 結晶の歪みから核融合の収支まで](docs/ttt/07-Reading-F.md) · [検算用Python](docs/ttt/verify_07.py)
