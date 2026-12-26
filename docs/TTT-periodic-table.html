@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTT 周期律表 — 質の数 Q = 2000 × A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e17;
+  --surface: #111827;
+  --surface-2: #1a2332;
+  --ink: #e8ecf1;
+  --muted: #7b8a9a;
+  --accent: #c9a44a;
+  --accent-weak: color-mix(in oklab, var(--accent) 15%, var(--surface));
+  --s-block: #4a7c59;
+  --p-block: #4a6fa5;
+  --d-block: #8b5a3c;
+  --f-block: #6b4c7a;
+  --line: color-mix(in oklab, var(--ink) 8%, transparent);
+  --radius: 6px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.7;
+  padding: 2rem 1rem;
+}
+
+header {
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+header h1 {
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+header .subtitle {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--muted);
+  font-weight: 300;
+}
+
+header .formula {
+  margin-top: 1.5rem;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.explanation {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+}
+
+.explanation h2 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+}
+
+.explanation p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+}
+
+.explanation .highlight {
+  color: var(--ink);
+  background: var(--surface-2);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legend-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+
+.periodic-table {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 3px;
+  font-size: clamp(0.55rem, 1vw, 0.8rem);
+}
+
+.element {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.element:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+  z-index: 10;
+}
+
+.element .atomic-num {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: left;
+  padding-left: 0.1rem;
+}
+
+.element .symbol {
+  font-size: clamp(0.7rem, 1.2vw, 1.1rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.element .name {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.element .q-value {
+  font-size: 11px;
+  color: var(--accent);
+  font-family: monospace;
+  margin-top: 0.1rem;
+}
+
+.element.s-block { border-left: 2px solid var(--s-block); }
+.element.p-block { border-left: 2px solid var(--p-block); }
+.element.d-block { border-left: 2px solid var(--d-block); }
+.element.f-block { border-left: 2px solid var(--f-block); }
+
+.element.empty {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+  min-height: auto;
+}
+
+/* Period labels */
+.period-label {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 300;
+}
+
+/* Group labels */
+.group-labels {
+  max-width: 1200px;
+  margin: 0 auto 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Special markers */
+.element.iron {
+  border: 1px solid var(--accent);
+  background: var(--accent-weak);
+}
+
+.element.iron .symbol {
+  color: var(--accent);
+}
+
+/* Lanthanide/Actinide placeholders */
+.lan-placeholder, .act-placeholder {
+  background: var(--surface-2);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.7em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* F-block section */
+.f-block-section {
+  max-width: 1200px;
+  margin: 1rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.f-block-label {
+  grid-column: 1 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+footer {
+  max-width: 800px;
+  margin: 3rem auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.explanation dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1rem; margin: 0.4rem 0 1rem; font-size: 0.95rem; }
+.explanation dt { color: var(--accent); }
+.explanation dd { color: var(--ink); }
+.explanation .star { color: var(--accent); margin-bottom: 0; }
+.scroll { max-width: 1200px; margin: 0 auto; overflow-x: auto; padding: 4px 0 1rem; }
+.scroll > div { min-width: 1120px; }
+button.element { font: inherit; color: inherit; width: 100%; }
+button.element:focus-visible, .element.on { outline: 2px solid var(--accent); outline-offset: -1px; }
+.element .avg { font-size: 10px; color: var(--muted); line-height: 1.3; }
+.element .mass-num { font-size: 11px; color: var(--ink); line-height: 1.3; }
+.element .avg.rep, .rep-key { color: #d9a0a0; }
+.rep-key { font-size: 0.8rem; }
+.detail { max-width: 800px; margin: 0 auto 2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.5rem; }
+.detail h2 { font-family: "Noto Serif JP", serif; font-size: 1.1rem; color: var(--accent); }
+.detail p { font-size: 0.9rem; color: var(--muted); }
+.detail .wrap { overflow-x: auto; }
+.detail table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.6rem; font-variant-numeric: tabular-nums; }
+.detail th, .detail td { text-align: right; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.detail th { color: var(--muted); font-weight: 400; }
+.detail th:first-child, .detail td:first-child { text-align: left; }
+.detail tr.base td { color: var(--accent); }
+footer a { color: var(--accent); }
+
+@media (max-width: 768px) {
+  .explanation, .detail { padding: 1rem; }
+  .explanation dl { grid-template-columns: 1fr; gap: 0.1rem; }
+  .explanation dd { margin-bottom: 0.5rem; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .element { border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TTT 周期律表</h1>
+  <p class="subtitle">Tri-Tetra Theory — 質の数 Q = 2000 × 質量数 A</p>
+  <p class="formula">Q = 2000A &nbsp;|&nbsp; 質は保存される &nbsp;|&nbsp; 変わるのはマスの数と、閉じ込める力</p>
+</header>
+
+<div class="explanation">
+  <h2>TTTの質の数</h2>
+  <p>中性原子の質の数 <span class="highlight">Q = 2000 × A</span></p>
+  <dl>
+    <dt>質量数 A</dt><dd>一つの原子核に入っている陽子と中性子の数。必ず整数。Q はこれで決まる。</dd>
+    <dt>天然の平均</dt><dd>天然にある、陽子の数が同じで質の数が違う原子を、割合で混ぜた平均。一つの原子の数ではない。</dd>
+    <dt>質量</dt><dd>マスに入る数（質）と、それを閉じ込める力（量）。</dd>
+    <dt>放出量</dt><dd>同じ質の数の水素原子と比べて、外へ出た量。質は欠けていない。</dd>
+  </dl>
+  <p>水素（A=1）は Q = 2,000、重水素（A=2）は Q = 4,000。陽子はどちらも1個で、質の数が違う。</p>
+  <p class="star">★ 鉄56は、質 2000 あたりの放出量が最も大きい。</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-color" style="background:var(--s-block)"></div> s-block</div>
+  <div class="legend-item"><div class="legend-color" style="background:var(--p-block)"></div> p-block</div>
+  <div class="legend-item"><div class="legend-color" style="background:var(--d-block)"></div> d-block</div>
+  <div class="legend-item"><div class="legend-color" style="background:var(--f-block)"></div> f-block</div>
+  <div class="legend-item"><span style="color:var(--accent); border:1px solid var(--accent); padding:1px 4px; border-radius:3px; font-size:0.75rem;">★</span> 放出量の頂上（鉄56）</div>
+  <div class="legend-item"><span class="rep-key">代表</span> 天然の割合が決まらない元素。代表の質量数を表示</div>
+  <div class="legend-item">元素を押すと、同じ陽子数の原子を質の数で分けて表示</div>
+</div>
+
+<section class="detail" id="detail" aria-live="polite"></section>
+
+<div class="scroll">
+<div class="group-labels">
+  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+</div>
+
+<div class="periodic-table" id="periodicTable"></div>
+
+<div class="f-block-section" id="fBlock"></div>
+</div>
+
+<footer>
+  <p>核種の質量は AME2020、天然の割合は CIAAW（periodictable 2.1.0 による）。104番以降の放出量は載せていない。</p>
+  <p style="margin:0.5rem 0;">改訂 2026-12-26：<a href="38-quality-number-definition.md">定義と改めた理由</a></p>
+  <p>TTT理論 — 質はFの軌跡で、そこに並べたものがFBIの高速の動き、これが質</p>
+  <p style="margin-top:0.5rem;">双極０の宇宙創成論 対話統合稿 v1.0 | 川上真潔</p>
+</footer>
+
+<script>
+// 38-quality-number-table.py --write が書き込む。A:基準の質量数 mean:質量数の天然平均 w:原子量 iso:[A, 天然%, 質2000あたりの放出量MeV]
+const DATA = /*DATA*/{"1":{"A":1,"mean":1.0,"w":1.008,"iso":[[1,99.9855,0.0],[2,0.0145,0.721],[3,0,2.306]]},"2":{"A":4,"mean":4.0,"w":4.003,"iso":[[3,0.0002,2.312],[4,99.9998,6.683]]},"3":{"A":7,"mean":6.952,"w":6.94,"iso":[[6,4.85,4.941],[7,95.15,5.159]]},"4":{"A":9,"mean":9.0,"w":9.012,"iso":[[9,100.0,6.028]]},"5":{"A":11,"mean":10.803,"w":10.81,"iso":[[10,19.65,6.084],[11,80.35,6.501]]},"6":{"A":12,"mean":12.011,"w":12.011,"iso":[[12,98.94,7.289],[13,1.06,7.049]]},"7":{"A":14,"mean":14.004,"w":14.007,"iso":[[14,99.6337,7.084],[15,0.3663,7.282]]},"8":{"A":16,"mean":16.004,"w":15.999,"iso":[[16,99.7571,7.585],[17,0.0384,7.337],[18,0.2045,7.332]]},"9":{"A":19,"mean":19.0,"w":18.998,"iso":[[19,100.0,7.367]]},"10":{"A":20,"mean":20.188,"w":20.18,"iso":[[20,90.48,7.641],[21,0.27,7.562],[22,9.25,7.654]]},"11":{"A":23,"mean":23.0,"w":22.99,"iso":[[23,100.0,7.703]]},"12":{"A":24,"mean":24.321,"w":24.305,"iso":[[24,78.9642,7.87],[25,10.0109,7.817],[26,11.0249,7.913]]},"13":{"A":27,"mean":27.0,"w":26.982,"iso":[[27,100.0,7.926]]},"14":{"A":28,"mean":28.108,"w":28.085,"iso":[[28,92.2545,8.057],[29,4.672,8.044],[30,3.0735,8.103]]},"15":{"A":31,"mean":31.0,"w":30.974,"iso":[[31,100.0,8.077]]},"16":{"A":32,"mean":32.096,"w":32.06,"iso":[[32,94.8559,8.102],[33,0.763,8.095],[34,4.3653,8.169],[36,0.0158,8.141]]},"17":{"A":35,"mean":35.484,"w":35.45,"iso":[[35,75.8,8.118],[37,24.2,8.147]]},"18":{"A":40,"mean":39.985,"w":39.95,"iso":[[36,0.3336,8.129],[38,0.0629,8.203],[40,99.6035,8.165]]},"19":{"A":39,"mean":39.135,"w":39.098,"iso":[[39,93.2581,8.156],[40,0.0117,8.127],[41,6.7302,8.156]]},"20":{"A":40,"mean":40.116,"w":40.078,"iso":[[40,96.941,8.16],[42,0.647,8.207],[43,0.135,8.182],[44,2.086,8.231],[46,0.004,8.227],[48,0.187,8.21]]},"21":{"A":45,"mean":45.0,"w":44.956,"iso":[[45,100.0,8.202]]},"22":{"A":48,"mean":47.918,"w":47.867,"iso":[[46,8.25,8.248],[47,7.44,8.245],[48,73.72,8.299],[49,5.41,8.28],[50,5.18,8.318]]},"23":{"A":51,"mean":50.998,"w":50.941,"iso":[[50,0.25,8.273],[51,99.75,8.313]]},"24":{"A":52,"mean":52.055,"w":51.996,"iso":[[50,4.345,8.294],[52,83.789,8.355],[53,9.501,8.332],[54,2.365,8.343]]},"25":{"A":55,"mean":55.0,"w":54.938,"iso":[[55,100.0,8.338]]},"26":{"A":56,"mean":55.91,"w":55.845,"iso":[[54,5.845,8.331],[56,91.754,8.371],[57,2.119,8.345],[58,0.282,8.361]]},"27":{"A":59,"mean":59.0,"w":58.933,"iso":[[59,100.0,8.344]]},"28":{"A":58,"mean":58.76,"w":58.693,"iso":[[58,68.0769,8.327],[60,26.2231,8.364],[61,1.1399,8.342],[62,3.6345,8.366],[64,0.9256,8.337]]},"29":{"A":63,"mean":63.617,"w":63.546,"iso":[[63,69.15,8.33],[65,30.85,8.324]]},"30":{"A":64,"mean":65.45,"w":65.38,"iso":[[64,49.17,8.32],[66,27.73,8.333],[67,4.04,8.302],[68,18.45,8.318],[70,0.61,8.283]]},"31":{"A":69,"mean":69.798,"w":69.723,"iso":[[69,60.108,8.294],[71,39.892,8.277]]},"32":{"A":74,"mean":72.708,"w":72.63,"iso":[[70,20.52,8.297],[72,27.45,8.297],[73,7.76,8.266],[74,36.52,8.281],[76,7.75,8.252]]},"33":{"A":75,"mean":75.0,"w":74.922,"iso":[[75,100.0,8.263]]},"34":{"A":80,"mean":79.054,"w":78.971,"iso":[[74,0.86,8.265],[76,9.23,8.279],[77,7.6,8.258],[78,23.69,8.276],[80,49.8,8.261],[82,8.82,8.235]]},"35":{"A":79,"mean":79.987,"w":79.904,"iso":[[79,50.65,8.252],[81,49.35,8.252]]},"36":{"A":84,"mean":83.886,"w":83.798,"iso":[[78,0.355,8.24],[80,2.286,8.263],[82,11.593,8.272],[83,11.5,8.253],[84,56.987,8.27],[86,17.279,8.257]]},"37":{"A":85,"mean":85.557,"w":85.468,"iso":[[85,72.17,8.256],[87,27.83,8.261]]},"38":{"A":88,"mean":87.71,"w":87.62,"iso":[[84,0.56,8.249],[86,9.86,8.272],[87,7.0,8.265],[88,82.58,8.288]]},"39":{"A":89,"mean":89.0,"w":88.906,"iso":[[89,100.0,8.274]]},"40":{"A":90,"mean":91.318,"w":91.224,"iso":[[90,51.45,8.275],[91,11.22,8.255],[92,17.15,8.25],[94,17.38,8.217],[96,2.8,8.179]]},"41":{"A":93,"mean":93.0,"w":92.906,"iso":[[93,100.0,8.227]]},"42":{"A":98,"mean":96.043,"w":95.95,"iso":[[92,14.649,8.233],[94,9.187,8.23],[95,15.873,8.212],[96,16.673,8.214],[97,9.582,8.191],[98,24.292,8.188],[100,9.744,8.151]]},"43":{"A":98,"mean":null,"w":null,"iso":[[98,null,8.171]]},"44":{"A":102,"mean":101.16,"w":101.07,"iso":[[96,5.54,8.186],[98,1.87,8.189],[99,12.76,8.174],[100,12.6,8.181],[101,17.06,8.16],[102,31.55,8.163],[104,18.62,8.136]]},"45":{"A":103,"mean":103.0,"w":102.905,"iso":[[103,100.0,8.144]]},"46":{"A":106,"mean":106.511,"w":106.42,"iso":[[102,1.02,8.151],[104,11.14,8.149],[105,22.33,8.131],[106,27.33,8.137],[108,26.46,8.118],[110,11.72,8.092]]},"47":{"A":107,"mean":107.963,"w":107.868,"iso":[[107,51.839,8.115],[109,48.161,8.103]]},"48":{"A":114,"mean":112.51,"w":112.414,"iso":[[106,1.245,8.111],[108,0.888,8.115],[110,12.47,8.11],[111,12.795,8.093],[112,24.109,8.098],[113,12.227,8.077],[114,28.754,8.079],[116,7.512,8.054]]},"49":{"A":115,"mean":114.914,"w":114.818,"iso":[[113,4.281,8.08],[115,95.719,8.068]]},"50":{"A":120,"mean":118.808,"w":118.71,"iso":[[112,0.97,8.081],[114,0.66,8.083],[115,0.34,8.072],[116,14.54,8.078],[117,7.68,8.062],[118,24.22,8.066],[119,8.59,8.046],[120,32.58,8.048],[122,4.63,8.026],[124,5.79,8.001]]},"51":{"A":121,"mean":121.856,"w":121.76,"iso":[[121,57.21,8.029],[123,42.79,8.014]]},"52":{"A":130,"mean":127.698,"w":127.6,"iso":[[120,0.09,8.034],[122,2.55,8.029],[123,0.89,8.014],[124,4.74,8.019],[125,7.07,8.001],[126,18.84,8.004],[128,31.74,7.984],[130,34.08,7.961]]},"53":{"A":127,"mean":127.0,"w":126.904,"iso":[[127,100.0,7.99]]},"54":{"A":132,"mean":131.388,"w":131.293,"iso":[[124,0.095,7.996],[126,0.089,7.996],[128,1.91,7.991],[129,26.401,7.977],[130,4.071,7.98],[131,21.232,7.964],[132,26.909,7.965],[134,10.436,7.947],[136,8.857,7.924]]},"55":{"A":133,"mean":133.0,"w":132.905,"iso":[[133,100.0,7.951]]},"56":{"A":138,"mean":137.421,"w":137.327,"iso":[[130,0.11,7.96],[132,0.1,7.959],[134,2.42,7.953],[135,6.59,7.94],[136,7.85,7.943],[137,11.23,7.929],[138,71.7,7.929]]},"57":{"A":139,"mean":138.999,"w":138.905,"iso":[[138,0.0888,7.916],[139,99.9112,7.916]]},"58":{"A":140,"mean":140.21,"w":140.116,"iso":[[136,0.185,7.925],[138,0.251,7.924],[140,88.45,7.918],[142,11.114,7.884]]},"59":{"A":141,"mean":141.0,"w":140.908,"iso":[[141,100.0,7.899]]},"60":{"A":142,"mean":144.33,"w":144.242,"iso":[[142,27.152,7.894],[143,12.174,7.876],[144,23.798,7.871],[145,8.293,7.851],[146,17.189,7.843],[148,5.756,7.812],[150,5.638,7.78]]},"61":{"A":145,"mean":null,"w":null,"iso":[[145,null,7.849]]},"62":{"A":152,"mean":150.446,"w":150.36,"iso":[[144,3.08,7.858],[147,15.0,7.828],[148,11.25,7.825],[149,13.82,7.807],[150,7.37,7.803],[152,26.74,7.781],[154,22.74,7.759]]},"63":{"A":153,"mean":152.044,"w":151.964,"iso":[[151,47.81,7.783],[153,52.19,7.768]]},"64":{"A":158,"mean":157.328,"w":157.25,"iso":[[152,0.2,7.78],[154,2.18,7.768],[155,14.8,7.754],[156,20.47,7.754],[157,15.65,7.74],[158,24.84,7.736],[160,21.86,7.714]]},"65":{"A":159,"mean":159.0,"w":158.925,"iso":[[159,100.0,7.726]]},"66":{"A":164,"mean":162.572,"w":162.5,"iso":[[156,0.056,7.741],[158,0.095,7.735],[160,2.329,7.724],[161,18.889,7.712],[162,25.475,7.71],[163,24.896,7.696],[164,28.26,7.691]]},"67":{"A":165,"mean":165.0,"w":164.93,"iso":[[165,100.0,7.682]]},"68":{"A":166,"mean":167.327,"w":167.259,"iso":[[162,0.139,7.698],[164,1.601,7.691],[166,33.503,7.68],[167,22.869,7.668],[168,26.978,7.664],[170,14.91,7.643]]},"69":{"A":169,"mean":169.0,"w":168.934,"iso":[[169,100.0,7.652]]},"70":{"A":174,"mean":173.107,"w":173.045,"iso":[[168,0.126,7.656],[170,3.023,7.646],[171,14.216,7.636],[172,21.754,7.633],[173,16.098,7.622],[174,31.896,7.616],[176,12.887,7.593]]},"71":{"A":175,"mean":175.026,"w":174.967,"iso":[[175,97.401,7.604],[176,2.599,7.592]]},"72":{"A":180,"mean":178.542,"w":178.486,"iso":[[174,0.161,7.61],[176,5.2394,7.599],[177,18.578,7.588],[178,27.277,7.584],[179,13.6285,7.571],[180,35.1161,7.566]]},"73":{"A":181,"mean":181.0,"w":180.948,"iso":[[180,0.0118,7.561],[181,99.9882,7.557]]},"74":{"A":184,"mean":183.891,"w":183.84,"iso":[[180,0.12,7.565],[182,26.5,7.554],[183,14.31,7.542],[184,30.64,7.537],[186,28.43,7.518]]},"75":{"A":187,"mean":186.252,"w":186.207,"iso":[[185,37.4,7.526],[187,62.6,7.509]]},"76":{"A":192,"mean":190.266,"w":190.23,"iso":[[184,0.02,7.529],[186,1.59,7.52],[187,1.96,7.509],[188,13.24,7.508],[189,16.15,7.495],[190,26.26,7.493],[192,40.78,7.476]]},"77":{"A":193,"mean":192.255,"w":192.217,"iso":[[191,37.23,7.481],[193,62.77,7.468]]},"78":{"A":195,"mean":195.12,"w":195.084,"iso":[[190,0.012,7.485],[192,0.782,7.478],[194,32.864,7.468],[195,33.775,7.457],[196,25.211,7.456],[198,7.356,7.44]]},"79":{"A":197,"mean":197.0,"w":196.967,"iso":[[197,100.0,7.447]]},"80":{"A":202,"mean":200.623,"w":200.592,"iso":[[196,0.15,7.451],[198,10.04,7.445],[199,16.94,7.437],[200,23.14,7.436],[201,13.17,7.427],[202,29.74,7.424],[204,6.82,7.41]]},"81":{"A":205,"mean":204.41,"w":204.38,"iso":[[203,29.515,7.416],[205,70.485,7.405]]},"82":{"A":208,"mean":207.241,"w":207.2,"iso":[[204,1.4,7.412],[206,24.1,7.404],[207,22.1,7.397],[208,52.4,7.394]]},"83":{"A":209,"mean":209.0,"w":208.98,"iso":[[209,100.0,7.376]]},"84":{"A":209,"mean":null,"w":null,"iso":[[209,null,7.367]]},"85":{"A":210,"mean":null,"w":null,"iso":[[210,null,7.346]]},"86":{"A":222,"mean":null,"w":null,"iso":[[222,null,7.215]]},"87":{"A":223,"mean":null,"w":null,"iso":[[223,null,7.207]]},"88":{"A":226,"mean":null,"w":null,"iso":[[226,null,7.184]]},"89":{"A":227,"mean":null,"w":null,"iso":[[227,null,7.175]]},"90":{"A":232,"mean":232.0,"w":232.038,"iso":[[230,0.02,7.155],[232,99.98,7.136]]},"91":{"A":231,"mean":231.0,"w":231.036,"iso":[[231,100.0,7.144]]},"92":{"A":238,"mean":237.978,"w":238.029,"iso":[[234,0.0054,7.126],[235,0.7204,7.115],[238,99.2742,7.09]]},"93":{"A":237,"mean":null,"w":null,"iso":[[237,null,7.1]]},"94":{"A":244,"mean":null,"w":null,"iso":[[244,null,7.044]]},"95":{"A":243,"mean":null,"w":null,"iso":[[243,null,7.054]]},"96":{"A":247,"mean":null,"w":null,"iso":[[247,null,7.024]]},"97":{"A":247,"mean":null,"w":null,"iso":[[247,null,7.024]]},"98":{"A":251,"mean":null,"w":null,"iso":[[251,null,6.994]]},"99":{"A":252,"mean":null,"w":null,"iso":[[252,null,6.982]]},"100":{"A":257,"mean":null,"w":null,"iso":[[257,null,6.944]]},"101":{"A":258,"mean":null,"w":null,"iso":[[258,null,6.934]]},"102":{"A":259,"mean":null,"w":null,"iso":[[259,null,6.926]]},"103":{"A":262,"mean":null,"w":null,"iso":[[262,null,6.899]]},"104":{"A":267,"mean":null,"w":null,"iso":[[267,null,null]]},"105":{"A":268,"mean":null,"w":null,"iso":[[268,null,null]]},"106":{"A":269,"mean":null,"w":null,"iso":[[269,null,null]]},"107":{"A":270,"mean":null,"w":null,"iso":[[270,null,null]]},"108":{"A":269,"mean":null,"w":null,"iso":[[269,null,null]]},"109":{"A":278,"mean":null,"w":null,"iso":[[278,null,null]]},"110":{"A":281,"mean":null,"w":null,"iso":[[281,null,null]]},"111":{"A":281,"mean":null,"w":null,"iso":[[281,null,null]]},"112":{"A":285,"mean":null,"w":null,"iso":[[285,null,null]]},"113":{"A":286,"mean":null,"w":null,"iso":[[286,null,null]]},"114":{"A":289,"mean":null,"w":null,"iso":[[289,null,null]]},"115":{"A":289,"mean":null,"w":null,"iso":[[289,null,null]]},"116":{"A":293,"mean":null,"w":null,"iso":[[293,null,null]]},"117":{"A":294,"mean":null,"w":null,"iso":[[294,null,null]]},"118":{"A":294,"mean":null,"w":null,"iso":[[294,null,null]]}}/*END*/;
+
+const elements = [
+  [1,"H","水素","s"],[2,"He","ヘリウム","s"],
+  [3,"Li","リチウム","s"],[4,"Be","ベリリウム","s"],[5,"B","硼素","p"],[6,"C","炭素","p"],[7,"N","窒素","p"],[8,"O","酸素","p"],[9,"F","弗素","p"],[10,"Ne","ネオン","p"],
+  [11,"Na","ナトリウム","s"],[12,"Mg","マグネシウム","s"],[13,"Al","アルミニウム","p"],[14,"Si","ケイ素","p"],[15,"P","燐","p"],[16,"S","硫黄","p"],[17,"Cl","塩素","p"],[18,"Ar","アルゴン","p"],
+  [19,"K","カリウム","s"],[20,"Ca","カルシウム","s"],[21,"Sc","スカンジウム","d"],[22,"Ti","チタン","d"],[23,"V","バナジウム","d"],[24,"Cr","クロム","d"],[25,"Mn","マンガン","d"],[26,"Fe","鉄","d"],[27,"Co","コバルト","d"],[28,"Ni","ニッケル","d"],[29,"Cu","銅","d"],[30,"Zn","亜鉛","d"],[31,"Ga","ガリウム","p"],[32,"Ge","ゲルマニウム","p"],[33,"As","砒素","p"],[34,"Se","セレン","p"],[35,"Br","臭素","p"],[36,"Kr","クリプトン","p"],
+  [37,"Rb","ルビジウム","s"],[38,"Sr","ストロンチウム","s"],[39,"Y","イットリウム","d"],[40,"Zr","ジルコニウム","d"],[41,"Nb","ニオブ","d"],[42,"Mo","モリブデン","d"],[43,"Tc","テクネチウム","d"],[44,"Ru","ルテニウム","d"],[45,"Rh","ロジウム","d"],[46,"Pd","パラジウム","d"],[47,"Ag","銀","d"],[48,"Cd","カドミウム","d"],[49,"In","インジウム","p"],[50,"Sn","スズ","p"],[51,"Sb","アンチモン","p"],[52,"Te","テルル","p"],[53,"I","沃素","p"],[54,"Xe","キセノン","p"],
+  [55,"Cs","セシウム","s"],[56,"Ba","バリウム","s"],
+  [null,"57-71","La-Lu","f"],
+  [72,"Hf","ハフニウム","d"],[73,"Ta","タンタル","d"],[74,"W","タングステン","d"],[75,"Re","レニウム","d"],[76,"Os","オスミウム","d"],[77,"Ir","イリジウム","d"],[78,"Pt","白金","d"],[79,"Au","金","d"],[80,"Hg","水銀","d"],[81,"Tl","タリウム","p"],[82,"Pb","鉛","p"],[83,"Bi","ビスマス","p"],[84,"Po","ポロニウム","p"],[85,"At","アスタチン","p"],[86,"Rn","ラドン","p"],
+  [87,"Fr","フランシウム","s"],[88,"Ra","ラジウム","s"],
+  [null,"89-103","Ac-Lr","f"],
+  [104,"Rf","ラザホージウム","d"],[105,"Db","ドブニウム","d"],[106,"Sg","シーボーギウム","d"],[107,"Bh","ボーリウム","d"],[108,"Hs","ハッシウム","d"],[109,"Mt","マイトネリウム","d"],[110,"Ds","ダームスタチウム","d"],[111,"Rg","レントゲニウム","d"],[112,"Cn","コペルニシウム","d"],[113,"Nh","ニホニウム","p"],[114,"Fl","フレロビウム","p"],[115,"Mc","モスコビウム","p"],[116,"Lv","リバモリウム","p"],[117,"Ts","テネシン","p"],[118,"Og","オガネソン","p"]
+];
+
+const lanthanides = [
+  [57,"La","ランタン","f"],[58,"Ce","セリウム","f"],[59,"Pr","プラセオジム","f"],[60,"Nd","ネオジム","f"],[61,"Pm","プロメチウム","f"],[62,"Sm","サマリウム","f"],[63,"Eu","ユウロピウム","f"],[64,"Gd","ガドリニウム","f"],[65,"Tb","テルビウム","f"],[66,"Dy","ジスプロシウム","f"],[67,"Ho","ホルミウム","f"],[68,"Er","エルビウム","f"],[69,"Tm","ツリウム","f"],[70,"Yb","イッテルビウム","f"],[71,"Lu","ルテチウム","f"]
+];
+
+const actinides = [
+  [89,"Ac","アクチニウム","f"],[90,"Th","トリウム","f"],[91,"Pa","プロトアクチニウム","f"],[92,"U","ウラン","f"],[93,"Np","ネプツニウム","f"],[94,"Pu","プルトニウム","f"],[95,"Am","アメリシウム","f"],[96,"Cm","キュリウム","f"],[97,"Bk","バークレリウム","f"],[98,"Cf","カリホルニウム","f"],[99,"Es","アインスタイニウム","f"],[100,"Fm","フェルミウム","f"],[101,"Md","メンデレビウム","f"],[102,"No","ノーベリウム","f"],[103,"Lr","ローレンシウム","f"]
+];
+
+const fmt = n => Math.round(n).toLocaleString("en-US");
+
+function createElementCell(el) {
+  if (!el || !el[0]) {
+    const div = document.createElement("div");
+    div.className = "element empty";
+    return div;
+  }
+  const [Z, sym, name, block] = el;
+  const d = DATA[Z];
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = `element ${block}-block ${sym === "Fe" ? "iron" : ""}`;
+  b.innerHTML = `
+    <div class="atomic-num">${Z}</div>
+    <div class="symbol">${sym}${sym === "Fe" ? " ★" : ""}</div>
+    <div class="name">${name}</div>
+    <div class="mass-num">A=${d.A}</div>
+    <div class="q-value">${fmt(2000 * d.A)}</div>
+    <div class="avg ${d.mean ? "" : "rep"}">${d.mean ? "平均 " + d.mean.toFixed(2) : "代表"}</div>
+  `;
+  b.onclick = () => showDetail(el, b);
+  return b;
+}
+
+const ISO_NAME = { "1-1": "水素", "1-2": "重水素", "1-3": "三重水素" };
+
+function showDetail([Z, sym, name], cell) {
+  const d = DATA[Z];
+  document.querySelectorAll(".element.on").forEach(x => x.classList.remove("on"));
+  if (cell) cell.classList.add("on");
+  const rows = d.iso.map(([A, x, r]) => `
+    <tr class="${A === d.A ? "base" : ""}">
+      <td>${ISO_NAME[Z + "-" + A] || sym + "-" + A}</td><td>${Z}</td><td>${A - Z}</td>
+      <td>${fmt(2000 * A)}</td><td>${x === null ? "—" : x === 0 ? "微量" : +x.toFixed(4) + "%"}</td>
+      <td>${r === null ? "—" : r.toFixed(3)}</td></tr>`).join("");
+  document.getElementById("detail").innerHTML = `
+    <h2>${name}（${sym}）— 基準の質量数 A = ${d.A}、Q = ${fmt(2000 * d.A)}</h2>
+    <p>${d.mean
+      ? `天然の平均：質量数 ${d.mean.toFixed(3)}、質の数 ${fmt(2000 * d.mean)}、原子量 ${d.w}`
+      : "天然の割合が決まらないので、平均は出していない。"}</p>
+    <div class="wrap"><table>
+      <tr><th>原子</th><th>陽子</th><th>中性子</th><th>質の数 Q</th><th>天然の割合</th><th>放出量（MeV／質2000）</th></tr>${rows}
+    </table></div>`;
+}
+
+function createPlaceholder(text, block) {
+  const div = document.createElement("div");
+  div.className = `element ${block}-block lan-placeholder`;
+  div.textContent = text;
+  return div;
+}
+
+const table = document.getElementById("periodicTable");
+
+// Period 1
+for (let g = 1; g <= 18; g++) {
+  if (g === 1) table.appendChild(createElementCell(elements[0]));
+  else if (g === 18) table.appendChild(createElementCell(elements[1]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 2
+for (let g = 1; g <= 18; g++) {
+  if (g >= 1 && g <= 2) table.appendChild(createElementCell(elements[2 + g - 1]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[2 + 2 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 3
+for (let g = 1; g <= 18; g++) {
+  if (g >= 1 && g <= 2) table.appendChild(createElementCell(elements[10 + g - 1]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[10 + 2 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 4
+for (let g = 1; g <= 18; g++) {
+  if (g >= 1 && g <= 2) table.appendChild(createElementCell(elements[18 + g - 1]));
+  else if (g >= 3 && g <= 12) table.appendChild(createElementCell(elements[20 + g - 3]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[20 + 10 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 5
+for (let g = 1; g <= 18; g++) {
+  if (g >= 1 && g <= 2) table.appendChild(createElementCell(elements[36 + g - 1]));
+  else if (g >= 3 && g <= 12) table.appendChild(createElementCell(elements[38 + g - 3]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[38 + 10 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 6
+for (let g = 1; g <= 18; g++) {
+  if (g === 1) table.appendChild(createElementCell(elements[54]));
+  else if (g === 2) table.appendChild(createElementCell(elements[55]));
+  else if (g === 3) table.appendChild(createPlaceholder("57-71", "f"));
+  else if (g >= 4 && g <= 12) table.appendChild(createElementCell(elements[56 + 1 + g - 4]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[56 + 1 + 9 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 7
+for (let g = 1; g <= 18; g++) {
+  if (g === 1) table.appendChild(createElementCell(elements[72]));
+  else if (g === 2) table.appendChild(createElementCell(elements[73]));
+  else if (g === 3) table.appendChild(createPlaceholder("89-103", "f"));
+  else if (g >= 4 && g <= 12) table.appendChild(createElementCell(elements[74 + 1 + g - 4]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[74 + 1 + 9 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// F-block
+const fBlock = document.getElementById("fBlock");
+const fLabel1 = document.createElement("div");
+fLabel1.className = "f-block-label";
+fLabel1.textContent = "6段 f-block";
+fBlock.appendChild(fLabel1);
+lanthanides.forEach(el => fBlock.appendChild(createElementCell(el)));
+
+const fLabel2 = document.createElement("div");
+fLabel2.className = "f-block-label";
+fLabel2.textContent = "7段 f-block";
+fBlock.appendChild(fLabel2);
+actinides.forEach(el => fBlock.appendChild(createElementCell(el)));
+
+showDetail(elements[0], table.children[0]);
+</script>
+
+</body>
+</html>
