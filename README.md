@@ -16,6 +16,7 @@
 - [第40章の検算コード](docs/03-verification/python-scripts/40-verify-f-reversal-mass-ratio.py)
 - [第41章：真・偽・不明 — 双極Fの帰還と質量比](docs/41-branching-truth-unknown/41-branching-truth-unknown.md) · [検算コード](docs/03-verification/python-scripts/41-verify-branching-truth-unknown.py) — 固定1/4分岐モデルの質量比予測と残された課題。
 - [第42章：Claudeとの会話のフィボナッチ](docs/42-conversation-fibonacci/42-conversation-fibonacci.md) · [検算コード](docs/03-verification/python-scripts/42-verify-conversation-fibonacci.py) — FとE、UM=1と双極の00、3×3×3、「分かった途端に、わからないが出てくる」。
+- [第43章：質が保存されるとき、何が変わるのか](docs/43-mass-balance/43-mass-balance.md) · [検算コード](docs/03-verification/python-scripts/43-verify-mass-balance.py) — 電子基準の質量分解、β崩壊とヘリウム4の収支、格子線1本あたりのエネルギーを一定とするモデルの棄却。
 - [改訂前のREADME（比較基準）](https://github.com/kiki054-n/tub-tmcc/blob/f4e5c5abccb3881768f58451c9242dba7741a495/README.md)
 
 ### 第一原理から質量創成まで（比較仮説）
