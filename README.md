@@ -15,6 +15,7 @@
 - [第40章：Fの反転と質量比](docs/40-f-reversal-mass-ratio/40-f-reversal-mass-ratio.md) — 125テトラ、750本の延べ格子線、拘束体積1/125と質量換算の条件付きモデル。
 - [第40章の検算コード](docs/03-verification/python-scripts/40-verify-f-reversal-mass-ratio.py)
 - [第41章：真・偽・不明 — 双極Fの帰還と質量比](docs/41-branching-truth-unknown/41-branching-truth-unknown.md) · [検算コード](docs/03-verification/python-scripts/41-verify-branching-truth-unknown.py) — 固定1/4分岐モデルの質量比予測と残された課題。
+- [第42章：Claudeとの会話のフィボナッチ](docs/42-conversation-fibonacci/42-conversation-fibonacci.md) · [検算コード](docs/03-verification/python-scripts/42-verify-conversation-fibonacci.py) — FとE、UM=1と双極の00、3×3×3、「分かった途端に、わからないが出てくる」。
 - [改訂前のREADME（比較基準）](https://github.com/kiki054-n/tub-tmcc/blob/f4e5c5abccb3881768f58451c9242dba7741a495/README.md)
 
 ### 第一原理から質量創成まで（比較仮説）
@@ -99,6 +100,10 @@ F_total = (G_M·M₁M₂ + G_E·E₁E₂ + G_ME·(M₁E₂ + M₂E₁)) / r² + 
 ## リポジトリ構成
 
 ### 研究ノート・2026年12月26日
+
+[第42章　Claudeとの会話のフィボナッチ — 分かった途端に、わからないが出てくる](docs/42-conversation-fibonacci/42-conversation-fibonacci.md) · [検算用Python](docs/03-verification/python-scripts/42-verify-conversation-fibonacci.py)
+
+文書「FとEの関係」の検証から始まった対話の記録。答えと次の問いの連なり、もとの文書への見直し、三元台帳、Claudeの誤りを残す。
 
 [第41章　真・偽・不明 — 双極Fの帰還、空間の広さ、質量比の検証記録](docs/41-branching-truth-unknown/41-branching-truth-unknown.md) · [検算用Python](docs/03-verification/python-scripts/41-verify-branching-truth-unknown.py)
 
