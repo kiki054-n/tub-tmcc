@@ -62,6 +62,12 @@ M：質（要素数）。不変。
 
 ## リポジトリ構成
 
+### 研究ノート・2026年12月26日
+
+[docs/38　質の数と質量数 ― 定義のし直し](docs/38-quality-number-definition/38-quality-number-definition.md) · [TTT 周期律表](docs/38-quality-number-definition/TTT-periodic-table.html) · [検算用Python](docs/03-verification/python-scripts/38-quality-number-table.py)
+
+Q = 2000A を一つの原子核の質量数で決め、天然の平均・原子量と分ける。水素と重水素の区別、「欠損」を放出量と書く、質 2000 あたりの放出量は鉄56 が最大、銅の 64。正解・不正解・わからないに仕分け。
+
 ### 研究ノート・2026年12月25日
 
 [第7稿　見えないFを読む ― 結晶の歪みから核融合の収支まで](docs/ttt/07-Reading-F.md) · [検算用Python](docs/ttt/verify_07.py)
@@ -86,7 +92,6 @@ M：質（要素数）。不変。
 | `docs/35-501-review/35-501-review.md` | 501 の意味：501＝3×167（500 は 3 で割れない）。草稿「OπOの重さと正四面体」v1.1 の見直し（10個とボーア半径は循環、倍率は m_P/m_e × 1/α）、境界の増え方 2・6・18・54、XYZπ＝1 の 8 方向、5 が閉じられる最後の数で次が 12。正解・不正解・わからないに仕分け（2026-12-23）。検証：`35-verify-501-review.py` |
 | `docs/36-mass-weight-force-energy/36-mass-weight-force-energy.md` | 質量・重さ・力・エネルギーの関係と、見えない F を探す手段：質量は加速されにくさ、重さは力。M から見るか U から見るか。質の数が同じでも残る差（中性子 0.782 MeV、ヘリウム 26.73 MeV）。向きだけでエネルギーの符号が変わるテトラ、双錘の偏り。比べる順番（NH₄⁺・NO₃⁻・CN⁻ → ¹⁴N と ¹⁵N → C–C と B–N）。正解・不正解・わからないに仕分け（2026-12-25）。検証：`36-verify-mass-weight-force-energy.py` |
 | `docs/37-partner-midpoint-boundary/37-partner-midpoint-boundary.md` | F の相手・中点・境界：質量欠損の説明（重水素 2 個とヘリウム、23.85 MeV）、F は相手がなければ存在できない、境界は F の向きが入れ替わる所、ヘリウム核の 6 つの中点は正八面体、中性子が陽子をつなぐ。正解・不正解・わからないに仕分け（2026-12-25）。検証：`37-verify-partner-midpoint-boundary.py` |
-| `docs/38-quality-number-definition/38-quality-number-definition.md` | 質の数と質量数の定義のし直し：Q = 2000A は一つの原子核の質量数（整数）で決め、天然の平均・原子量と分ける。水素と重水素の区別、「欠損」を放出量と書く、質 2000 あたりの放出量は鉄56 が最大、銅の 64。表：[`TTT-periodic-table.html`](docs/38-quality-number-definition/TTT-periodic-table.html)（118 元素、同位体ごとの Q）。正解・不正解・わからないに仕分け（2026-12-26）。検証：`38-quality-number-table.py` |
 
 ### 検証・計算記録
 
