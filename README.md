@@ -14,6 +14,7 @@
 - [第39章：TTT第一原理の別見解](docs/39-f-revolution-mass/39-f-revolution-mass.md) — 500要素、Fの革命、U/M、電気・磁気的な関係、核反応の再検証。
 - [第40章：Fの反転と質量比](docs/40-f-reversal-mass-ratio/40-f-reversal-mass-ratio.md) — 125テトラ、750本の延べ格子線、拘束体積1/125と質量換算の条件付きモデル。
 - [第40章の検算コード](docs/03-verification/python-scripts/40-verify-f-reversal-mass-ratio.py)
+- [第41章：真・偽・不明 — 双極Fの帰還と質量比](docs/41-branching-truth-unknown/41-branching-truth-unknown.md) · [検算コード](docs/03-verification/python-scripts/41-verify-branching-truth-unknown.py) — 固定1/4分岐モデルの質量比予測と残された課題。
 - [改訂前のREADME（比較基準）](https://github.com/kiki054-n/tub-tmcc/blob/f4e5c5abccb3881768f58451c9242dba7741a495/README.md)
 
 ### 第一原理から質量創成まで（比較仮説）
@@ -98,6 +99,10 @@ F_total = (G_M·M₁M₂ + G_E·E₁E₂ + G_ME·(M₁E₂ + M₂E₁)) / r² + 
 ## リポジトリ構成
 
 ### 研究ノート・2026年12月26日
+
+[第41章　真・偽・不明 — 双極Fの帰還、空間の広さ、質量比の検証記録](docs/41-branching-truth-unknown/41-branching-truth-unknown.md) · [検算用Python](docs/03-verification/python-scripts/41-verify-branching-truth-unknown.py)
+
+真（条件付き計数・保存則）、偽（固定1/4分岐・整数回による実測質量比の再現）、不明（境界からの帰還、時間と物理スケール、立方体と球の対応）を区別し、次の探索課題を記録する。
 
 [第40章　Fの反転から質量比へ](docs/40-f-reversal-mass-ratio/40-f-reversal-mass-ratio.md) · [検算用Python](docs/03-verification/python-scripts/40-verify-f-reversal-mass-ratio.py)
 
