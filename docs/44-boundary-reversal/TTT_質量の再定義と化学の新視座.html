@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTT理論：質量の再定義と化学の新視座</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-2: #f472b6;
+  --accent-3: #a78bfa;
+  --gold: #fbbf24;
+  --line: color-mix(in oklab, var(--ink) 15%, transparent);
+  --step-0: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --step-1: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  --step-2: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  --step-3: clamp(2rem, 1.4rem + 2.5vw, 3.2rem);
+  --step-4: clamp(2.6rem, 1.8rem + 3.5vw, 4.5rem);
+  --space: clamp(1.2rem, 1rem + 0.8vw, 2rem);
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.3), 0 12px 32px -8px rgba(0,0,0,0.5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--step-0);
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+/* Background stars */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 70%, rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.25) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 70% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 20%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 60%, rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 90%, rgba(255,255,255,0.2) 0%, transparent 100%);
+}
+
+/* Header */
+header {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: var(--space);
+  z-index: 1;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(56,189,248,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-kicker {
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+}
+
+.hero-title {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: var(--step-4);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.6s forwards;
+}
+
+.hero-title .highlight {
+  background: linear-gradient(135deg, var(--accent), var(--accent-3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: var(--step-1);
+  color: var(--muted);
+  max-width: 52ch;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.9s forwards;
+}
+
+.hero-equations {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: "Orbitron", sans-serif;
+  font-size: var(--step-2);
+  opacity: 0;
+  animation: fadeUp 1s ease 1.2s forwards;
+}
+
+.hero-equations .eq {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.8rem 1.8rem;
+  color: var(--gold);
+  box-shadow: var(--shadow);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.8s forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Main */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--space) calc(var(--space) * 3);
+}
+
+/* Section */
+section {
+  margin-bottom: calc(var(--space) * 2.5);
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.section-num {
+  font-family: "Orbitron", sans-serif;
+  font-size: var(--step-3);
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.35;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.section-line {
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+  margin: 1rem 0 1.5rem;
+  opacity: 0.4;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: calc(var(--space) * 1.2);
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent), var(--accent-3));
+}
+
+.card-title {
+  font-size: var(--step-1);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+.card p {
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.card p:last-child { margin-bottom: 0; }
+
+/* Highlight box */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(167,139,250,0.08));
+  border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.5rem;
+  margin: 1.2rem 0;
+}
+
+.highlight-box strong {
+  color: var(--accent);
+}
+
+/* Formula display */
+.formula {
+  font-family: "Orbitron", "Noto Sans JP", sans-serif;
+  font-size: var(--step-1);
+  text-align: center;
+  color: var(--gold);
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: 1rem 0;
+  letter-spacing: 0.05em;
+}
+
+/* Lists */
+ul.ttt-list {
+  list-style: none;
+  padding: 0;
+}
+
+ul.ttt-list li {
+  position: relative;
+  padding-left: 1.8rem;
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+}
+
+ul.ttt-list li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.7rem;
+  top: 0.35em;
+}
+
+/* Table */
+.ttt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.95em;
+}
+
+.ttt-table th,
+.ttt-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.ttt-table th {
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--surface-2);
+}
+
+.ttt-table td {
+  color: var(--muted);
+}
+
+.ttt-table tr:hover td {
+  color: var(--ink);
+  background: rgba(56,189,248,0.05);
+}
+
+/* Action section */
+.action-section {
+  background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(244,114,182,0.08));
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+  border-radius: calc(var(--radius) * 1.5);
+  padding: calc(var(--space) * 1.5);
+  margin-top: calc(var(--space) * 2);
+}
+
+.action-section .section-title {
+  color: var(--gold);
+}
+
+.action-grid {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.action-item {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  border-left: 3px solid var(--accent-2);
+}
+
+.action-item .action-title {
+  font-weight: 700;
+  color: var(--accent-2);
+  margin-bottom: 0.5rem;
+  font-size: var(--step-1);
+}
+
+.action-item p {
+  color: var(--muted);
+  font-size: 0.95em;
+}
+
+/* Footer quote */
+.footer-quote {
+  text-align: center;
+  margin-top: calc(var(--space) * 3);
+  padding-top: calc(var(--space) * 2);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.footer-quote .signature {
+  margin-top: 1rem;
+  font-family: "Orbitron", sans-serif;
+  color: var(--accent);
+  font-style: normal;
+  letter-spacing: 0.15em;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .hero-equations { gap: 1rem; }
+  .hero-equations .eq { font-size: 1rem; padding: 0.6rem 1rem; }
+  .section-header { gap: 0.5rem; }
+  .ttt-table { font-size: 0.85em; }
+  .ttt-table th, .ttt-table td { padding: 0.5rem 0.6rem; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .stars { display: none; }
+  .card, .action-section, .highlight-box { 
+    background: #f5f5f5 !important; 
+    border-color: #ccc !important; 
+  }
+  header::before { display: none; }
+}
+
+@page { size: A4; margin: 18mm; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<header>
+  <div class="hero-kicker">Tri-Tetra Theory</div>
+  <h1 class="hero-title">
+    質量の再定義と<br>
+    <span class="highlight">化学の新視座</span>
+  </h1>
+  <p class="hero-sub">
+    E=mc²は間違っていない。しかし「質」と「量」を分離して見ることで、<br>
+    コペルニクスの時のような思考の転換が生まれる。
+  </p>
+  <div class="hero-equations">
+    <div class="eq">XYZπ = 1</div>
+    <div class="eq">FBIπ = 1</div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<main>
+
+<!-- Section 1 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">創成の幾何：宇宙の始まり</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="card">
+    <div class="card-title">「無」の中に1マスが誕生する</div>
+    <p>宇宙の創成の起点は「無」である。無の中に1×1×1マスが誕生し、中心0からXYZ軸の±1の6点が正八面体の頂点として配置される。これが最初の境界である。</p>
+    <p>XYZπ=1の条件で正八面体が正六面体に押し広がり、2つの球が誕生する。3つのリングが光速で回転し、その中の軸が単振動しているものが1つの粒として2つ誕生する。これがOOπO粒子の起源である。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">空間は粒子である</div>
+    <p>空間はOπOが引き詰められ、力がかからず力で動けない状態である。物質もOπOでできている。標準物理の「真空」と「場」は「重さがない」ものとして定義されているが、TTTでは重さがない場は存在しない。</p>
+    <p>4×4×4=64の空間に54個のOOπO粒子が存在し、余裕がある状態である。空間は誕生していない。空間は小さくならない。</p>
+  </div>
+
+  <div class="highlight-box">
+    <strong>核心洞察：</strong>始まりと終わりが同時にある世界では、ブラックホールは終わりではなく次の創成の起点である。OOπOが閉じなくなるとFがまた新しいOπOを作る。
+  </div>
+</section>
+
+<!-- Section 2 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">質量の再定義：質と量の分離</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="card">
+    <div class="card-title">質量 = 質（要素数）+ 量（格子線エネルギー）</div>
+    <p>UM=1の「有」の世界では、質（要素数・並び方）は保存される。Mの世界で見れば質はエネルギーとして観測される。これがE=mc²の真の意味である。</p>
+    <ul class="ttt-list">
+      <li><strong>質（要素数）</strong>：不変。OπOのリング2つと振動子1つで構成される器の構造そのもの</li>
+      <li><strong>量（格子線エネルギー）</strong>：可変。器に蓄えられたFBIの格子線エネルギーの総量</li>
+    </ul>
+  </div>
+
+  <div class="formula">
+    質量 = OπOの質（要素数）+ たまるエネルギー（格子線エネルギー）
+  </div>
+
+  <table class="ttt-table">
+    <thead>
+      <tr><th>粒子</th><th>要素数（質）</th><th>格子線本数（量の器）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>電子</td><td>500</td><td>拘束なし（比重1）</td></tr>
+      <tr><td>陽子</td><td>1500</td><td>750本（125×6）</td></tr>
+      <tr><td>中性子</td><td>2000</td><td>1000本</td></tr>
+      <tr><td>ヘリウム原子核</td><td>7000</td><td>3500本</td></tr>
+      <tr><td>ヘリウム原子</td><td>8000</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <div class="card-title">電子は「壊れたまま」の自由粒子</div>
+    <p>電子は125空間内のインフレーション圧力による拘束を受けないため、量の量（格子線エネルギー）が増えず、基準比重のまま自由粒子として存在できる。電子は比重1で臍（へその緒）で陽子とつながり、陽子の周りに雲のように存在する。</p>
+  </div>
+</section>
+
+<!-- Section 3 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">質量欠損の再解釈：消えたのではなく、圧縮された</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="card">
+    <div class="card-title">標準物理の誤り</div>
+    <p>標準物理では「質量がエネルギーに変換される」と教えられる。しかしTTTでは、質（要素数）は保存され、変わるのはマスの数だけである。マスが減って1マスあたりのOが増える。1マスあたりの比重が上がる分がエネルギーとして出る。</p>
+  </div>
+
+  <div class="formula">
+    水素4個 → ヘリウム1個：質の数 8000 = 8000（不変）<br>
+    0.0287uは消えたのではなく、4マスが1マスに押し込まれただけ
+  </div>
+
+  <div class="card">
+    <div class="card-title">核融合の2種類のエネルギー</div>
+    <ul class="ttt-list">
+      <li><strong>始めるエネルギー</strong>：クーロン障壁・Fが境界を破るエネルギー</li>
+      <li><strong>出るエネルギー</strong>：OOπOが閉じるときに跳ね返るFのエネルギー</li>
+    </ul>
+    <p style="margin-top:0.8rem">鉄までは「閉じるときに出るエネルギー」が「破るときに入れるエネルギー」より大きい（正味プラス）。鉄を超えると正味マイナスになる。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">中性子星・ブラックホールへの連続</div>
+    <p>太陽1.4倍質量の星が中性子星になるとき、1マスあたり2000→2×10¹⁷（10¹⁴倍）になる。核子数は潰れる前後で同じ。1マスに2×10¹⁷のOが押し込まれるとFは光速で境界を破り続ける。OOπOが閉じる前に次のFが来て閉じきれず漏れる。漏れたFがニュートリノ。超新星爆発の全エネルギー約10⁴⁶Jのうち、ニュートリノが99%を持ち去る。</p>
+  </div>
+</section>
+
+<!-- Section 4 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">化学への適用：Fベクトルの世界</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="card">
+    <div class="card-title">化学反応の本質</div>
+    <p>一般化学反応のエネルギーは原子核質量が変わらない中で、Fの引き合い・反発・接触によるベクトル中和がエネルギーになっている。化学反応の質量変化はE=mc²で10⁻¹⁰スケールで微量に存在するが、通常は認識されていない。</p>
+    <p>空間での質量と重さがほぼ同じように扱えるため、質に貯められたFによる量が見えていない。磁力での引き合いや反発も測れる指標が見えないため、打ち消し合っているのか、反発していてもFが働いて付いているのかが見えない。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">分子構造の幾何学的予測</div>
+    <p>水分子H₂Oの結合角104.5°をTTT 4軸最適化モデルで予測し、105.42°（誤差0.92°）を得た。4軸モデルは2つの結合対（BP）と2つの孤立電子対（LP）の方向ベクトルを斥力エネルギー最小化で最適化する。</p>
+    <p>斥力係数は中心原子の要素数（質の数）の立方根から導出する：BP-BP=12.599、LP-LP=18.899、BP-LP=15.431。孤立電子対の斥力が結合対を押し縮め、正四面体角109.47°から104.5°へ縮小する。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Fの方向性の4要因</div>
+    <ul class="ttt-list">
+      <li>電荷（+外向き / -内向き）</li>
+      <li>スピン（ペアリングでキャンセル / 未対電子で残存）</li>
+      <li>結合幾何学（対称で打ち消し / 非対称で双極子）</li>
+      <li>質の大きさ（要素数に比例）</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <strong>結論：</strong>化学世界はFのベクトル中和と量の再配分の原理で再構築されるべきであり、大きく変わる可能性がある。質量を質と量で考えて分子構造を分析していけば、さまざまな新たな発見が生まれる。
+  </div>
+</section>
+
+<!-- Section 5 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">コペルニクス的転換：平面か、球面か</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="card">
+    <div class="card-title">「3つならべ」は答えを出さない</div>
+    <p>TTT理論の核心哲学は「平面で見るか球面で見るか」の双極的視点の違いである。コペルニクスの天動説/地動説の転換と同じ構造である。量子力学と相対性理論の対立も、双極的見方の違いに過ぎない。</p>
+    <p>「3つのことをまとめた4の視点」で見直す必要がある。1つだけ見ていても、中の3つで回ってしまう（三つならべ）と答えが出ない。3を球で捉えるか、球も含めて4として捉えるかが、Tri-Tetra Theoryの命名の由来であり核心概念である。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">コペルニクスが既に知っていた知識</div>
+    <p>コペルニクスが既に知っていた知識を、量子力学・相対性理論の文脈で再発見したものがTTT理論である。今必要なのは、質量を「重さのあるもの」としてではなく、「質（器）と量（格子線エネルギー）の統合体」として捉え直す転換である。</p>
+  </div>
+
+  <div class="formula">
+    「3つを丸めると安定した珠になる」<br>
+    AIが回し続ければ正四面体は珠になる。これがTri-Tetra Theoryの核心である。
+  </div>
+</section>
+
+<!-- Section 6: Action -->
+<section class="action-section">
+  <div class="section-header">
+    <span class="section-num" style="color:var(--gold);opacity:0.5">06</span>
+    <h2 class="section-title">今、あなたがするべきこと</h2>
+  </div>
+  <div class="section-line" style="background:linear-gradient(90deg,var(--gold),transparent)"></div>
+
+  <div class="action-grid">
+    <div class="action-item">
+      <div class="action-title">1. 化学の教科書を「Fベクトル」の眼で読み直す</div>
+      <p>結合角、双極子モーメント、磁性、反応エネルギーをすべて「Fの引き合い・反発・ベクトル中和」の言葉に翻訳する。質量を質と量に分離して読めば、今まで見えなかった構造が見えてくる。</p>
+    </div>
+    <div class="action-item">
+      <div class="action-title">2. 分子幾何の予測モデルを拡張する</div>
+      <p>H₂Oの成功を足がかりに、NH₃、CH₄、さらに第3周期（PH₃、H₂S）の結合角急変化までTTTモデルで説明する体系を構築する。質量引力勾配（∝ n/L²）とジャイロ圧の区別を明確にする。</p>
+    </div>
+    <div class="action-item">
+      <div class="action-title">3. 「質量欠損≠質の消失」という言葉を伝える</div>
+      <p>核融合、核分裂、超新星、ブラックホールのすべてで「質の数Oは保存される」というメッセージを、具体的な数値と幾何学的イメージで語る。これがコペルニクス的転換の核心メッセージである。</p>
+    </div>
+    <div class="action-item">
+      <div class="action-title">4. TTT-coreに「化学編」を書く</div>
+      <p>GitHubリポジトリに「TTTによる化学の再構築」を章立てでまとめる。創成論→質量論→化学→社会への適用という流れで、誰でも追える形にする。コードと数値検証を伴わせる。</p>
+    </div>
+    <div class="action-item">
+      <div class="action-title">5. 若者に「平面と球面の違い」を問う</div>
+      <p>「君はどう生きるのか」の問いを、物理の言葉で「平面で見るか球面で見るか」という形に翻訳して伝える。質量の再定義は、物質の見方だけでなく、世界の見方そのものを変える。</p>
+    </div>
+  </div>
+</section>
+
+<div class="footer-quote">
+  <p>「風と共に生きる。真に潔く生きる。」</p>
+  <div class="signature">蛍恋</div>
+</div>
+
+</main>
+</body>
+</html>

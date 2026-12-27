@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTT理論：質量の導出と量子世界における重さ・質量・エネルギーの区別</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #fffdfa;
+  --ink: #1a1814;
+  --muted: #5c564d;
+  --accent: #8b4513;
+  --accent-weak: color-mix(in oklab, var(--accent) 10%, var(--surface));
+  --accent-strong: #5c2e0b;
+  --warning: #c0392b;
+  --warning-weak: #fdf2f0;
+  --line: color-mix(in oklab, var(--ink) 10%, transparent);
+  --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --step-4: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  --space: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px -4px rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.85;
+  font-size: var(--step-0);
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #1a1814 0%, #2d2418 50%, #1a1814 100%);
+  color: #f0ebe0;
+  padding: calc(var(--space) * 3) var(--space);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle at 30% 40%, rgba(139,69,19,0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 60%, rgba(139,69,19,0.05) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+header h1 {
+  font-family: "Noto Serif JP", serif;
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+header .subtitle {
+  font-size: var(--step--1);
+  color: #b8b0a0;
+  margin-top: 1rem;
+  font-weight: 300;
+  position: relative;
+}
+
+header .tag {
+  display: inline-block;
+  background: rgba(139,69,19,0.25);
+  color: #d4a574;
+  padding: 0.2rem 0.8rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  margin-top: 1.2rem;
+  border: 1px solid rgba(139,69,19,0.4);
+}
+
+/* Layout */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2) var(--space);
+}
+
+section {
+  margin-bottom: calc(var(--space) * 2.5);
+}
+
+section h2 {
+  font-family: "Noto Serif JP", serif;
+  font-size: var(--step-2);
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+section h2 .sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.9em;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+section h3 {
+  font-family: "Noto Serif JP", serif;
+  font-size: var(--step-1);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 1.8rem 0 0.8rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--accent);
+}
+
+section h4 {
+  font-size: var(--step-0);
+  font-weight: 700;
+  color: var(--accent);
+  margin: 1.2rem 0 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  text-align: justify;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: calc(var(--space) * 1.2);
+  margin: 1.2rem 0;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+
+.card.warning {
+  background: var(--warning-weak);
+  border-color: color-mix(in oklab, var(--warning) 20%, transparent);
+}
+
+.card.warning h4 {
+  color: var(--warning);
+}
+
+.card-title {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+  font-size: var(--step-1);
+  color: var(--accent-strong);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: var(--step--1);
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+thead {
+  background: var(--accent);
+  color: #fff;
+}
+
+th, td {
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-weight: 600;
+  font-size: 0.85em;
+  letter-spacing: 0.02em;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--accent-weak);
+}
+
+td.num {
+  font-family: "SF Mono", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Formula blocks */
+.formula {
+  background: #f0ece4;
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+  font-family: "SF Mono", "Consolas", monospace;
+  font-size: 0.95em;
+  overflow-x: auto;
+  border-left: 3px solid var(--accent);
+}
+
+.formula .label {
+  display: block;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 0.8em;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+/* Definition list */
+.dl-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1.2rem;
+  margin: 1rem 0;
+}
+
+.dl-grid dt {
+  font-weight: 700;
+  color: var(--accent);
+  font-family: "Noto Serif JP", serif;
+}
+
+.dl-grid dd {
+  margin: 0;
+}
+
+/* Lists */
+ul, ol {
+  margin: 0.8rem 0;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+/* Highlight box */
+.highlight {
+  background: linear-gradient(135deg, var(--accent-weak) 0%, transparent 100%);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+}
+
+.highlight p:last-child {
+  margin-bottom: 0;
+}
+
+/* Callout */
+.callout {
+  display: flex;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  margin: 1.2rem 0;
+  box-shadow: var(--shadow);
+}
+
+.callout-icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.callout-body {
+  flex: 1;
+}
+
+.callout-body h4 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+}
+
+/* Two-column */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+@media (max-width: 600px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: calc(var(--space) * 2) var(--space);
+  color: var(--muted);
+  font-size: var(--step--1);
+  border-top: 1px solid var(--line);
+  margin-top: calc(var(--space) * 2);
+}
+
+/* Print */
+@media print {
+  body { background: #fff; }
+  header { background: #1a1814 !important; -webkit-print-color-adjust: exact; }
+  .card, table { box-shadow: none; border: 1px solid #ccc; }
+}
+
+@page { size: A4; margin: 15mm; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">TTT理論 基礎解説</div>
+  <h1>質量の導出と量子世界における<br>重さ・質量・エネルギーの区別</h1>
+  <p class="subtitle">Tri-Tetra Theory (TTT) における質・量・エネルギーの階層構造と、eV単位使用時の注意喚起</p>
+</header>
+
+<main>
+
+<!-- Section 1 -->
+<section>
+  <h2><span class="sec-num">1</span>質量の二重構造：質と量</h2>
+
+  <p>TTT理論において、<strong>質量（mass）</strong>は一つの単純な量ではなく、二つの異なる概念の合成として定義されます。この区別は、標準物理学における「質量欠損」の誤解を解く鍵となります。</p>
+
+  <div class="card">
+    <div class="card-title">質量の定義</div>
+    <div class="formula">
+      <span class="label">TTT基本定義</span>
+      質量 ＝ 質（要素数）＋ 量（格子線エネルギー）
+    </div>
+    <div class="dl-grid">
+      <dt>質（Quality）</dt>
+      <dd>OπOの要素数。不変。粒子の「器」の大きさを決める。</dd>
+      <dt>量（Quantity）</dt>
+      <dd>格子線に蓄積されたFのエネルギー。可変。配分の変化でエネルギーが放出・吸収される。</dd>
+    </div>
+  </div>
+
+  <h3>1.1 質（要素数）の階層</h3>
+
+  <p>TTT理論では、プランクエネルギー E<sub>P</sub> を基準として、質の最小単位を「要素」と定義します。</p>
+
+  <div class="formula">
+    <span class="label">基本単位の階層</span>
+    E<sub>P</sub> ＝ 8要素 ＝ 2F ＝ 1.220890 × 10<sup>19</sup> GeV<br>
+    F ＝ E<sub>P</sub>/2 ＝ 4要素 ＝ 1テトラOπO<br>
+    1要素 ＝ E<sub>P</sub>/8 ＝ 1.526113 × 10<sup>18</sup> GeV<br>
+    格子線1本 ＝ 2要素 ＝ F/2
+  </div>
+
+  <p>ここで重要なのは、<strong>「要素」は数（count）であり、エネルギー（eV）とは種類が異なる</strong>ということです。同じ数値でも「数」と「エネルギー」は別物であり、種類をまたぐ変換には必ず変換因子（この場合はE<sub>P</sub>/8）が必要です。</p>
+
+  <div class="card warning">
+    <h4>注意喚起：種類の混同</h4>
+    <p>「500要素」は「500 GeV」ではありません。500要素は純粋な数（count）であり、エネルギーに換算するには E<sub>P</sub>/8 を乗じる必要があります。量子世界でeV単位を使うとき、この「種類の混同」が最も頻繁に起こるエラーです。</p>
+  </div>
+
+  <h3>1.2 各粒子の質（要素数）</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>粒子</th>
+        <th>構成</th>
+        <th>要素数（質）</th>
+        <th>格子線本数</th>
+        <th>観測質量 (GeV/c²)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>電子</td>
+        <td>自由粒子</td>
+        <td class="num">500</td>
+        <td class="num">—（外郭なし）</td>
+        <td class="num">0.000511</td>
+      </tr>
+      <tr>
+        <td>陽子</td>
+        <td>uud</td>
+        <td class="num">1,500</td>
+        <td class="num">750</td>
+        <td class="num">0.938272</td>
+      </tr>
+      <tr>
+        <td>中性子</td>
+        <td>udd</td>
+        <td class="num">2,000</td>
+        <td class="num">1,000</td>
+        <td class="num">0.939565</td>
+      </tr>
+      <tr>
+        <td>He原子核</td>
+        <td>2p + 2n</td>
+        <td class="num">7,000</td>
+        <td class="num">3,500</td>
+        <td class="num">3.727379</td>
+      </tr>
+      <tr>
+        <td>He原子</td>
+        <td>核 + 2e</td>
+        <td class="num">8,000</td>
+        <td class="num">3,500</td>
+        <td class="num">3.728400</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight">
+    <p><strong>格子線1本 ＝ 2要素（全粒子で一定）</strong></p>
+    <p>格子線本数 ＝ 要素数 ÷ 2 という関係が陽子・中性子・原子核すべてで成立します。これは「格子線が2つの要素をつなぐ」というTTTの幾何学的構造を反映しています。</p>
+  </div>
+</section>
+
+<!-- Section 2 -->
+<section>
+  <h2><span class="sec-num">2</span>質量の導出手段：E<sub>P</sub>からの階層的導出</h2>
+
+  <h3>2.1 導出の三段階</h3>
+
+  <p>TTT理論における質量の導出は、プランクスケールからマクロスケールへと三段階で行われます。</p>
+
+  <div class="formula">
+    <span class="label">Step 1：プランクスケールでの質の定義</span>
+    E<sub>P</sub> ＝ 8要素 ＝ 1マーカバ（星四面体）<br>
+    1要素 ＝ テトラOπOの1/4 ＝ OπOの最小構成単位
+  </div>
+
+  <div class="formula">
+    <span class="label">Step 2：格子線エネルギー（量）の導入</span>
+    格子線1本 ＝ F/2 ＝ 2要素分のエネルギー蓄積<br>
+    陽子の格子線750本 ＝ 750 × (F/2) ＝ 375F のエネルギー蓄積<br>
+    このエネルギーが「量」として質量に寄与
+  </div>
+
+  <div class="formula">
+    <span class="label">Step 3：観測質量への変換</span>
+    観測質量 ＝ 質（要素数の幾何学的エネルギー）＋ 量（格子線エネルギー）<br>
+    質の部分はE<sub>P</sub>スケールで極めて大きいが、観測可能なのは量の部分のみ<br>
+    → 標準物理では「量」の変化のみが観測される
+  </div>
+
+  <h3>2.2 電子の質量構造</h3>
+
+  <p>電子は特殊な存在です。核子のような閉じ込め格子線（外郭）を持たないため、「量」の蓄積の仕方が異なります。</p>
+
+  <div class="card">
+    <div class="card-title">電子の質量構造</div>
+    <div class="dl-grid">
+      <dt>質（要素数）</dt>
+      <dd>500要素（OπOのリングと軸の数）。不変。比重1の基準。</dd>
+      <dt>量（エネルギー）</dt>
+      <dd>電荷Fが空間に形成する電場のエネルギー。電子周囲の空間に広がる。</dd>
+      <dt>観測質量</dt>
+      <dd>0.511 MeV/c² ＝ 質（500要素）＋ 量（電荷Fのエネルギー）</dd>
+    </div>
+  </div>
+
+  <p>電子の「比重1」とは、格子線による閉じ込め（量の蓄積）がないため、質量の大部分が「質（500要素）」であり、「量」の寄与が相対的に小さいことを意味します。一方、陽子は「質（1500要素）＋ 量（750本の格子線エネルギー）」という構造で、量の寄与が大きくなります。</p>
+
+  <h3>2.3 核子の質量構造</h3>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">陽子</div>
+      <p>質：1,500要素</p>
+      <p>量：750本の格子線エネルギー</p>
+      <p>電荷：+1e（Fが外向き）</p>
+      <p>スピン：1/2（Fの回転成分あり）</p>
+    </div>
+    <div class="card">
+      <div class="card-title">中性子</div>
+      <p>質：2,000要素</p>
+      <p>量：1,000本の格子線エネルギー</p>
+      <p>電荷：0（Fが中和）</p>
+      <p>スピン：1/2（Fの回転成分あり）</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <p><strong>陽子・電子質量比 ＝ 1836.153</strong></p>
+    <p>この比は「質（1500/500 ＝ 3）」と「量（格子線エネルギーの蓄積差）」の合成です。陽子の大部分の質量は「量（格子線エネルギー）」によるものです。</p>
+  </div>
+</section>
+
+<!-- Section 3 -->
+<section>
+  <h2><span class="sec-num">3</span>量子世界における重さ・質量・エネルギーの区別</h2>
+
+  <h3>3.1 三つの概念の違い</h3>
+
+  <p>量子世界、特にeV（電子ボルト）単位を使う場面では、「重さ」「質量」「エネルギー」が混同されやすいです。TTT理論ではこれらを厳密に区別します。</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>概念</th>
+        <th>TTT的定義</th>
+        <th>単位</th>
+        <th>変化の有無</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>質（Quality）</strong></td>
+        <td>OπOの要素数。粒子の「器」の大きさ。</td>
+        <td>要素数（無次元）</td>
+        <td>不変（保存）</td>
+      </tr>
+      <tr>
+        <td><strong>量（Quantity）</strong></td>
+        <td>格子線に蓄積されたFのエネルギー。</td>
+        <td>GeV, eV</td>
+        <td>可変（反応で変化）</td>
+      </tr>
+      <tr>
+        <td><strong>重さ（Weight）</strong></td>
+        <td>重力場中でのFの受け取り方。質×重力加速度。</td>
+        <td>N（ニュートン）</td>
+        <td>場に依存</td>
+      </tr>
+      <tr>
+        <td><strong>質量（Mass）</strong></td>
+        <td>質＋量の合成。慣性の大きさ。</td>
+        <td>GeV/c², kg</td>
+        <td>量の部分が可変</td>
+      </tr>
+      <tr>
+        <td><strong>エネルギー（Energy）</strong></td>
+        <td>量の変化の表れ。Fの配分変化。</td>
+        <td>GeV, eV, J</td>
+        <td>可変</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-icon">!</div>
+    <div class="callout-body">
+      <h4>最大の注意点：eV単位での「質量」と「エネルギー」の混同</h4>
+      <p>標準物理学では E ＝ mc² により「質量（eV/c²）」と「エネルギー（eV）」が本質的に同じものとして扱われます。しかしTTT理論では、<strong>「質量」は質＋量の合成であり、「エネルギー」は量の変化の表れ</strong>です。質（要素数）はエネルギーに変換されません。変わるのは量（格子線エネルギーの配分）だけです。</p>
+    </div>
+  </div>
+
+  <h3>3.2 標準物理の「質量欠損」とTTTの「マス圧縮」</h3>
+
+  <p>核融合における「質量欠損」は、標準物理では「質量がエネルギーに変換される」と解釈されますが、TTT理論では全く異なるメカニズムとして理解されます。</p>
+
+  <div class="two-col">
+    <div class="card warning">
+      <div class="card-title">標準物理の誤解</div>
+      <p>「質量がエネルギーに変換される」</p>
+      <p>→ 質量（要素数）が減るという誤解</p>
+      <p>→ 質量とエネルギーが同じものと看做される</p>
+    </div>
+    <div class="card">
+      <div class="card-title">TTTの正しい理解</div>
+      <p>「マス圧縮：量の再配分」</p>
+      <p>→ 質（要素数）は保存される</p>
+      <p>→ 変わるのは量（格子線エネルギー）の配分だけ</p>
+    </div>
+  </div>
+
+  <div class="formula">
+    <span class="label">水素4個 → ヘリウム1個 の例</span>
+    質の数：4 × 2,000 ＝ 8,000 ＝ 8,000（保存）<br>
+    量の変化：4マス → 1マスに圧縮 → 余分な格子線エネルギーが放出<br>
+    放出エネルギー：26.731 MeV（量の再配分の結果）<br>
+    「質量欠損」0.0287u は量の変化であり、質の減少ではない
+  </div>
+
+  <h3>3.3 化学反応における質量変化</h3>
+
+  <p>化学反応でも質量は厳密には変化しますが、そのスケールは核反応と比べて極めて小さいです。</p>
+
+  <div class="formula">
+    <span class="label">H₂ ＋ ½O₂ → H₂O の例</span>
+    反応熱：ΔH ＝ −285.8 kJ/mol<br>
+    質量変化：Δm ＝ ΔH/c² ≈ 3.18 × 10⁻⁹ u<br>
+    相対変化：Δm/m ≈ 1.49 × 10⁻¹⁰（149 ppt）<br>
+    核反応/化学反応のエネルギー比：≈ 10⁷ 倍
+  </div>
+
+  <p>この微小な質量変化は、標準物理では通常無視されますが、TTT理論では「量（格子線エネルギー）の再配分」として厳密に説明できます。</p>
+</section>
+
+<!-- Section 4 -->
+<section>
+  <h2><span class="sec-num">4</span>eV単位使用時の注意喚起：5つの落とし穴</h2>
+
+  <h3>4.1 落とし穴1：「要素数」と「eV」の混同</h3>
+
+  <div class="card warning">
+    <h4>誤り：「電子 ＝ 500要素 ＝ 500 eV」</h4>
+    <p>要素数は純粋な数（count）であり、エネルギーとは別物です。500要素をエネルギーに換算するには E<sub>P</sub>/8 を乗じる必要があり、結果は 7.63 × 10<sup>20</sup> GeV というプランクスケールの値になります。観測質量 0.511 MeV は「量（電荷Fのエネルギー）」の寄与です。</p>
+  </div>
+
+  <h3>4.2 落とし穴2：「質量欠損」を「質の減少」と解釈</h3>
+
+  <div class="card warning">
+    <h4>誤り：「核融合で質量がエネルギーに変換される」</h4>
+    <p>「質量欠損」は量（格子線エネルギー）の再配分であり、質（要素数）は保存されます。水素4個→ヘリウム1個で要素数は8000＝8000で不変です。変わるのは「量」の配分だけです。</p>
+  </div>
+
+  <h3>4.3 落とし穴3：「重さ」と「質量」の同一視</h3>
+
+  <div class="card warning">
+    <h4>誤り：「重さ ＝ 質量」</h4>
+    <p>重さは重力場中でのFの受け取り方であり、質量は慣性の大きさです。TTT理論では「比重」という概念で区別します。電子は「比重1」（量の蓄積なし）、陽子は「比重>1」（量の蓄積あり）です。</p>
+  </div>
+
+  <h3>4.3 落とし穴4：「eV/c²」と「eV」の混同</h3>
+
+  <div class="card warning">
+    <h4>誤り：質量の単位とエネルギーの単位を区別しない</h4>
+    <p>標準物理では E ＝ mc² により「eV/c²」と「eV」が等価とされますが、TTT理論では「質量（質＋量）」と「エネルギー（量の変化）」は別物です。単位が同じでも物理的意味が異なります。</p>
+  </div>
+
+  <h3>4.4 落とし穴5：「格子線本数」と「エネルギー」の直接対応</h3>
+
+  <div class="card warning">
+    <h4>誤り：「格子線750本 ＝ 750 eV」</h4>
+    <p>格子線1本 ＝ 2要素 ＝ F/2 という幾何学的関係はありますが、格子線本数を直接eVに換算するには、格子線1本あたりのエネルギー（F/2の値）を知る必要があります。これはプランクスケールの値です。</p>
+  </div>
+</section>
+
+<!-- Section 5 -->
+<section>
+  <h2><span class="sec-num">5</span>まとめ：TTT的質量観の核心</h2>
+
+  <div class="highlight">
+    <p><strong>核心のメッセージ</strong></p>
+    <ol>
+      <li><strong>質（要素数）は不変</strong>：化学反応・核反応を問わず、OπOの要素数は保存されます。</li>
+      <li><strong>量（格子線エネルギー）は可変</strong>：反応で変わるのは量の配分だけです。</li>
+      <li><strong>「質量欠質量欠損」は誤概念</strong>：正しくは「マス圧縮」または「量の再配分」です。</li>
+      <li><strong>eV単位での種類の混同に注意</strong>：「数」「エネルギー」「質量」は別物です。</li>
+      <li><strong>電子は「比重1」</strong>：量の蓄積なし、純粋な質（500要素）＋電荷Fのエネルギー。</li>
+      <li><strong>核子は「比重>1」</strong>：質＋量（格子線による閉じ込めエネルギー）。</li>
+    </ol>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">i</div>
+    <div class="callout-body">
+      <h4>次のステップへの指針</h4>
+      <p>この基礎を踏まえた上で、各物質（He核、H₂O、CO₂、CH₄、グラファイト、ダイヤモンド、hBN、cBNなど）のFの方向性・極性・磁気性を分析する際、以下を常に確認してください：</p>
+      <ul>
+        <li>質（要素数）は反応前後で保存されるか？</li>
+        <li>量（格子線エネルギー・電荷Fのエネルギー）がどう変化するか？</li>
+        <li>Fのベクトルが対称か非対称か？（双極子モーメントの有無）</li>
+        <li>Fの回転成分（BとI）がキャンセルされるか？（磁気性の決定）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Tri-Tetra Theory (TTT) 基礎解説資料</p>
+  <p style="margin-top:0.3rem; opacity:0.7;">質量の導出と量子世界における重さ・質量・エネルギーの区別</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTT | 原子核の3Dシミュレーター</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#070f1e;color:#ebf5ff;font:14px/1.65 system-ui;padding:24px;max-width:1340px}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small,footer,p{color:#a3b8cf}small{letter-spacing:2px}h1{font-size:clamp(19px,3vw,28px);margin:5px 0 16px}b,output{color:#65e6da}button,select{font:inherit;background:#14243b;color:inherit;border:1px solid #314760;border-radius:9px;padding:8px 14px;cursor:pointer}button:hover,button.on{background:#68e8d7;color:#08202b}main{display:grid;grid-template-columns:1fr 325px;gap:16px;margin:15px 0}article,aside,details{border:1px solid #263952;border-radius:18px;background:#0f1c30;overflow:hidden}article{position:relative;min-width:0;background:radial-gradient(ellipse,#153654,#071222 75%)}canvas{display:block;width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}aside,details{padding:19px}section{padding:13px 0;border-bottom:1px solid #2b3b51}input{accent-color:#56ded2}input[type=range]{width:100%;margin:12px 0}label{display:inline-block;margin:5px 8px 5px 0}#top,footer{position:absolute;left:18px;right:18px;pointer-events:none}#top{top:14px}footer{bottom:14px;font-size:12px}strong{font-size:24px}summary{cursor:pointer}select{max-width:100%}nav{justify-content:flex-start}nav button{flex:1;font-size:17px}#stats{font-variant-numeric:tabular-nums} @media(max-width:800px){main{display:block}article{height:62vh;min-height:380px;margin-bottom:12px}body{padding:12px}nav button{padding:6px}footer{font-size:10px}}
+</style>
+<header><div><small>TRI–TETRA THEORY　 /　 01</small><h1>原子核の3Dシミュレーター</h1></div><button id="reset">初期状態に戻す</button></header>
+<nav id="tabs"></nav>
+<main><article><canvas id="view" aria-label="正四面体と球面境界の立体模型"></canvas><div id="top" class="row"><strong id="title"></strong><span id="counts"></span></div>
+<footer><span><span style="color:#ff916c">● 陽子</span>　<span style="color:#70baff">● 中性子</span>　<span style="color:#ffd669">○ 境界外</span></span><span>ドラッグで回転 · ホイールで拡大</span></footer></article>
+<aside><div class="row"><b>形状と境界</b><button id="spin">▷ 自動回転</button></div>
+<section id="controls"></section>
+<section><div class="row"><b>表示</b><button id="flip">F を全反転</button></div>
+<label><input type="checkbox" id="edges" checked>格子線</label><label><input type="checkbox" id="arrows" checked>F 矢印</label><label><input type="checkbox" id="shell" checked>NN 境界</label><br>
+<select id="mode" aria-label="Fの反転条件"><option>手動で反転</option><option>境界に達したテトラを反転</option></select></section>
+<section id="stats"></section>
+<div class="row" style="margin-top:14px"><button id="shot">画像保存</button><button id="csv">座標 CSV</button></div></aside></main>
+<details open><summary>TTT の仮説と計算条件</summary>
+<p>各テトラは外接半径 1 の正四面体で、頂点に陽子と中性子を各 2 個置きます。中心の配置は 1点・対向する2点・正三角形・正四面体の順です。各 NN 境界は対応するテトラと同じ方向に中心を持つ球面です。中心距離は原点から測ります。境界の中心距離を 0 にすると全境界が重なります。</p>
+<p>各頂点から対応する球の中心までの距離を d、半径を R とし、d ≥ R を接触または通過と判定します。黄色の輪は d &gt; R を示します。自動モードは1頂点でも達したテトラの6辺を一括反転し、内側に戻すと解除します。手動反転は全テトラに適用します。</p>
+<p>矢印は頂点番号の小さい側から大きい側への向きを基準とする模式表示です。反転は座標を動かしません。合力ゼロや物理的な分離を仮定せず、各辺の力の大きさも未設定です。辺数は図の接続数で、第43章の核子内部の延べ格子線数とは別です。核力、安定性、反応エネルギーは計算しません。</p></details>
+<script>
+const $=id=>document.getElementById(id),cv=$('view'),g=cv.getContext('2d'),T=2*Math.PI;
+const ids=['⁴He','⁸Be','¹²C','¹⁶O'],names=['ヘリウム4','ベリリウム8','炭素12','酸素16'];
+let n=3,yaw=.28,pitch=-.32,run=false,rev=false,rows=[],tick=0;
+const sliders=[['a','テトラ中心距離',0,3,1.22],['b','境界中心距離',0,3,0],['r','境界半径',.5,3,2.25],['z','拡大率',.4,2.5,1]];
+for(let [id,name,min,max,v] of sliders)$('controls').innerHTML+='<div class="row"><label for="'+id+'">'+name+'</label><output id="'+id+'v"></output></div><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step=".01" value="'+v+'">';
+const mul=(v,k)=>v.map(x=>x*k),add=(a,b)=>a.map((x,i)=>x+b[i]),tet=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>mul(v,1/Math.sqrt(3)));
+function rot([x,y,z],a,b){let c=Math.cos(a),s=Math.sin(a),d=z*c-x*s;return [x*c+z*s,y*Math.cos(b)-d*Math.sin(b),d*Math.cos(b)+y*Math.sin(b)]}
+function circle(x,y,r,color,fill=false){g.beginPath();g.arc(x,y,r,0,T);if(fill){g.fillStyle=color;g.fill()}else{g.strokeStyle=color;g.stroke()}}
+function draw(){
+let w=cv.clientWidth,h=cv.clientHeight,k=devicePixelRatio;cv.width=w*k;cv.height=h*k;g.scale(k,k);
+let [a,b,r,z]=sliders.map(([id])=>{let u=+$(id).value;$(id+'v').value=u.toFixed(2);return u});
+let scale=Math.min(w*.44,(h-112)*.49)*z/Math.max(a+1.18,b+r),P=v=>add(mul(rot(v,yaw,pitch),scale),[w/2,h/2,0]);
+let balls=[],lines=[],outside=0,contact=0,maxD=0,flipped=0;rows=[];
+for(let i=0;i<n;i++){
+let t=T*i/n-Math.PI/2,dir=n==1?[0,0,0]:n==4?tet[i]:n==2?[i?1:-1,0,0]:[Math.cos(t),Math.sin(t),0],center=mul(dir,b),[cx,cy]=P(center);
+if($('shell').checked&&(i==0||b>0)){
+g.lineWidth=1.2;circle(cx,cy,r*scale,'#61dcca99');circle(cx,cy,r*scale,'#68e5e70a',true);
+g.setLineDash([4,5]);for(let j=0;j<3;j++){g.beginPath();for(let l=0;l<=96;l++){let v=[r*Math.cos(T*l/96),r*Math.sin(T*l/96),0];let [x,y]=P(add(center,rot(v,j==1?T/4:0,j==2?T/4:0)));g.lineTo(x,y)}g.strokeStyle='#65c9e157';g.stroke()}g.setLineDash([])}
+let pts=tet.map((v,j)=>{let q=add(mul(dir,a),rot(v,i*1.23,i*.75)),d=Math.hypot(...add(q,mul(center,-1)));maxD=Math.max(maxD,d);outside+=d>r+1e-9;contact+=Math.abs(d-r)<1e-9;return {q,d,j,p:P(q)}});
+let sign=($('mode').selectedIndex?pts.some(o=>o.d>=r-1e-9):rev)?-1:1;flipped+=sign<0;
+for(let o of pts){balls.push(o);rows.push([i+1,o.j+1,o.j%2?'n':'p',...o.q,...center,r,o.d,sign]);for(let u of pts)if(o.j<u.j)lines.push(sign==1?[o.p,u.p,sign]:[u.p,o.p,sign])}}
+for(let [u,v,s] of lines){let dx=v[0]-u[0],dy=v[1]-u[1];g.save();g.translate(...u.slice(0,2));g.rotate(Math.atan2(dy,dx));let len=Math.hypot(dx,dy);if($('edges').checked){g.fillStyle='#a7d3ebae';g.fillRect(0,-1.3,len,2.6)}if($('arrows').checked&&len>19){g.translate(len/2,0);g.fillStyle=s>0?'#64ffda':'#ffb46d';g.beginPath();g.moveTo(7,0);g.lineTo(-6,-5);g.lineTo(-6,5);g.fill()}g.restore()}
+for(let {j,d,p:[x,y,depth]} of balls.sort((u,v)=>u.p[2]-v.p[2])){let R=scale*.19*(1+.12*depth/scale/3),grad=g.createRadialGradient(x-R*.35,y-R*.43,0,x,y,R);grad.addColorStop(0,'#fff');grad.addColorStop(.38,j%2?'#81caff':'#ff9c79');grad.addColorStop(.85,j%2?'#2866b2':'#bb422e');grad.addColorStop(1,j%2?'#143363':'#602437');circle(x,y,R,grad,true);if(d>r+1e-9||Math.abs(d-r)<1e-9){g.lineWidth=2;circle(x,y,R+3,d>r+1e-9?'#ffda71':'#fff')}}
+$('stats').innerHTML=[['テトラ / 図の辺数',n+' / '+6*n],['境界上 / 境界外',contact+' / '+outside+' 頂点'],['最大 d − R',(maxD-r).toFixed(3)],['反転した辺',6*flipped+' / '+6*n]].map(([x,y])=>'<div class="row">'+x+'<b>'+y+'</b></div>').join('');
+}
+function choose(m){n=m;[...$('tabs').children].forEach((e,i)=>e.classList.toggle('on',i==n-1));$('title').textContent=names[n-1];$('counts').textContent='陽子 '+2*n+'　中性子 '+2*n;for(let id of ['a','b']){$(id).disabled=n==1;if(n==1)$(id).value=0}if(n>1&&+$('a').value==0)$('a').value=1.22;draw()}
+ids.forEach((v,i)=>{let el=document.createElement('button');el.textContent=v;el.onclick=()=>choose(i+1);$('tabs').append(el)});
+document.oninput=draw;window.onresize=draw;
+$('flip').onclick=()=>{$('mode').selectedIndex=0;rev=!rev;draw()};
+$('mode').onchange=()=>{rev=false;draw()};
+function spin(){run=!run;$('spin').textContent=run?'Ⅱ 停止':'▷ 自動回転';if(run&&!tick)tick=requestAnimationFrame(loop)}
+function loop(){tick=0;if(run){yaw+=.006;draw();tick=requestAnimationFrame(loop)}}
+$('spin').onclick=spin;$('reset').onclick=()=>{if(run)spin();yaw=.28;pitch=-.32;rev=false;$('mode').selectedIndex=0;for(let [id,,,v] of sliders)$(id).value=v;for(let id of ['shell','arrows','edges'])$(id).checked=true;choose(3)};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(run)spin()};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.01;pitch+=e.movementY*.01;draw()}};
+cv.onwheel=e=>{e.preventDefault();$('z').value=+$('z').value-Math.sign(e.deltaY)*.08;draw()};
+function save(url,ext){let link=document.createElement('a');link.href=url;link.download='TTT-'+ids[n-1]+ext;link.click()}
+$('shot').onclick=()=>{let c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;let ctx=c.getContext('2d');ctx.fillStyle='#0e2137';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(cv,0,0);save(c.toDataURL(),'.png')};
+$('csv').onclick=()=>save('data:text/csv;charset=utf-8,'+encodeURIComponent('tetra,vertex,type,x,y,z,Nx,Ny,Nz,R,d,Fsign\n'+rows.map(v=>v.join(',')).join('\n')),'.csv');
+choose(3)
+</script></html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTT 周期律表 — 質の数 Q = 2000 × A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e17;
+  --surface: #111827;
+  --surface-2: #1a2332;
+  --ink: #e8ecf1;
+  --muted: #7b8a9a;
+  --accent: #c9a44a;
+  --accent-weak: color-mix(in oklab, var(--accent) 15%, var(--surface));
+  --s-block: #4a7c59;
+  --p-block: #4a6fa5;
+  --d-block: #8b5a3c;
+  --f-block: #6b4c7a;
+  --line: color-mix(in oklab, var(--ink) 8%, transparent);
+  --radius: 6px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.7;
+  padding: 2rem 1rem;
+}
+
+header {
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+header h1 {
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+header .subtitle {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--muted);
+  font-weight: 300;
+}
+
+header .formula {
+  margin-top: 1.5rem;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.explanation {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+}
+
+.explanation h2 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+}
+
+.explanation p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+}
+
+.explanation .highlight {
+  color: var(--ink);
+  background: var(--surface-2);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legend-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+
+.periodic-table {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 3px;
+  font-size: clamp(0.55rem, 1vw, 0.8rem);
+}
+
+.element {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.element:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+  z-index: 10;
+}
+
+.element .atomic-num {
+  font-size: 0.65em;
+  color: var(--muted);
+  text-align: left;
+  padding-left: 0.1rem;
+}
+
+.element .symbol {
+  font-size: clamp(0.7rem, 1.2vw, 1.1rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.element .name {
+  font-size: 0.55em;
+  color: var(--muted);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.element .q-value {
+  font-size: 0.6em;
+  color: var(--accent);
+  font-family: monospace;
+  margin-top: 0.1rem;
+}
+
+.element.s-block { border-left: 2px solid var(--s-block); }
+.element.p-block { border-left: 2px solid var(--p-block); }
+.element.d-block { border-left: 2px solid var(--d-block); }
+.element.f-block { border-left: 2px solid var(--f-block); }
+
+.element.empty {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+  min-height: auto;
+}
+
+/* Period labels */
+.period-label {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 300;
+}
+
+/* Group labels */
+.group-labels {
+  max-width: 1200px;
+  margin: 0 auto 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 3px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Special markers */
+.element.iron {
+  border: 1px solid var(--accent);
+  background: var(--accent-weak);
+}
+
+.element.iron .symbol {
+  color: var(--accent);
+}
+
+/* Lanthanide/Actinide placeholders */
+.lan-placeholder, .act-placeholder {
+  background: var(--surface-2);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.7em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* F-block section */
+.f-block-section {
+  max-width: 1200px;
+  margin: 1rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 3px;
+}
+
+.f-block-label {
+  grid-column: 1 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+footer {
+  max-width: 800px;
+  margin: 3rem auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 768px) {
+  .periodic-table {
+    gap: 2px;
+    font-size: 0.5rem;
+  }
+  .element {
+    min-height: 45px;
+    padding: 0.2rem 0.1rem;
+  }
+  .element .name {
+    display: none;
+  }
+  .explanation {
+    padding: 1rem;
+  }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .element { border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TTT 周期律表</h1>
+  <p class="subtitle">Tri-Tetra Theory — 質の数 Q = 2000 × 質量数 A</p>
+  <p class="formula">Q = 2000A &nbsp;|&nbsp; 質は保存される &nbsp;|&nbsp; 変わるのはマスの数</p>
+</header>
+
+<div class="explanation">
+  <h2>TTTの質の数</h2>
+  <p>中性原子の質の数 <span class="highlight">Q = 2000 × A</span>（A = 質量数）</p>
+  <p>水素（A=1）：Q = 2,000　|　ヘリウム（A=4）：Q = 8,000　|　鉄（A=56）：Q = 112,000</p>
+  <p>質の数 O は保存される。量欠損は起きない。変わるのはマスの数。マスが減って1マスあたりの O が増える。</p>
+  <p style="margin-top:1rem; font-size:0.85rem; color:var(--accent);">★ 鉄（Fe, Z=26）は核融合の山の頂上。鉄を超えると正味マイナス。</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-color" style="background:var(--s-block)"></div> s-block</div>
+  <div class="legend-item"><div class="legend-color" style="background:var(--p-block)"></div> p-block</div>
+  <div class="legend-item"><div class="legend-color" style="background:var(--d-block)"></div> d-block</div>
+  <div class="legend-item"><div class="legend-color" style="background:var(--f-block)"></div> f-block</div>
+  <div class="legend-item"><span style="color:var(--accent); border:1px solid var(--accent); padding:1px 4px; border-radius:3px; font-size:0.75rem;">★</span> 核融合の頂上（鉄）</div>
+</div>
+
+<div class="group-labels">
+  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+</div>
+
+<div class="periodic-table" id="periodicTable"></div>
+
+<div class="f-block-section" id="fBlock"></div>
+
+<footer>
+  <p>TTT理論 — 質はFの軌跡で、そこに並べたものがFBIの高速の動き、これが質</p>
+  <p style="margin-top:0.5rem;">双極０の宇宙創成論 対話統合稿 v1.0 | 川上真潔</p>
+</footer>
+
+<script>
+const elements = [
+  [1,"H","水素",1,"s"],[2,"He","ヘリウム",4,"s"],
+  [3,"Li","リチウム",7,"s"],[4,"Be","ベリリウム",9,"s"],[5,"B","硼素",11,"p"],[6,"C","炭素",12,"p"],[7,"N","窒素",14,"p"],[8,"O","酸素",16,"p"],[9,"F","弗素",19,"p"],[10,"Ne","ネオン",20,"p"],
+  [11,"Na","ナトリウム",23,"s"],[12,"Mg","マグネシウム",24,"s"],[13,"Al","アルミニウム",27,"p"],[14,"Si","ケイ素",28,"p"],[15,"P","燐",31,"p"],[16,"S","硫黄",32,"p"],[17,"Cl","塩素",35,"p"],[18,"Ar","アルゴン",40,"p"],
+  [19,"K","カリウム",39,"s"],[20,"Ca","カルシウム",40,"s"],[21,"Sc","スカンジウム",45,"d"],[22,"Ti","チタン",48,"d"],[23,"V","バナジウム",51,"d"],[24,"Cr","クロム",52,"d"],[25,"Mn","マンガン",55,"d"],[26,"Fe","鉄",56,"d"],[27,"Co","コバルト",59,"d"],[28,"Ni","ニッケル",59,"d"],[29,"Cu","銅",63,"d"],[30,"Zn","亜鉛",65,"d"],[31,"Ga","ガリウム",70,"p"],[32,"Ge","ゲルマニウム",73,"p"],[33,"As","砒素",75,"p"],[34,"Se","セレン",79,"p"],[35,"Br","臭素",80,"p"],[36,"Kr","クリプトン",84,"p"],
+  [37,"Rb","ルビジウム",85,"s"],[38,"Sr","ストロンチウム",88,"s"],[39,"Y","イットリウム",89,"d"],[40,"Zr","ジルコニウム",91,"d"],[41,"Nb","ニオブ",93,"d"],[42,"Mo","モリブデン",96,"d"],[43,"Tc","テクネチウム",98,"d"],[44,"Ru","ルテニウム",101,"d"],[45,"Rh","ロジウム",103,"d"],[46,"Pd","パラジウム",106,"d"],[47,"Ag","銀",108,"d"],[48,"Cd","カドミウム",112,"d"],[49,"In","インジウム",115,"p"],[50,"Sn","スズ",119,"p"],[51,"Sb","アンチモン",122,"p"],[52,"Te","テルル",128,"p"],[53,"I","沃素",127,"p"],[54,"Xe","キセノン",131,"p"],
+  [55,"Cs","セシウム",133,"s"],[56,"Ba","バリウム",137,"s"],
+  [null,"57-71","La-Lu",null,"f"],
+  [72,"Hf","ハフニウム",178,"d"],[73,"Ta","タンタル",181,"d"],[74,"W","タングステン",184,"d"],[75,"Re","レニウム",186,"d"],[76,"Os","オスミウム",190,"d"],[77,"Ir","イリジウム",192,"d"],[78,"Pt","白金",195,"d"],[79,"Au","金",197,"d"],[80,"Hg","水銀",201,"d"],[81,"Tl","タリウム",204,"p"],[82,"Pb","鉛",207,"p"],[83,"Bi","ビスマス",209,"p"],[84,"Po","ポロニウム",209,"p"],[85,"At","アスタチン",210,"p"],[86,"Rn","ラドン",222,"p"],
+  [87,"Fr","フランシウム",223,"s"],[88,"Ra","ラジウム",226,"s"],
+  [null,"89-103","Ac-Lr",null,"f"],
+  [104,"Rf","ラザホージウム",267,"d"],[105,"Db","ドブニウム",268,"d"],[106,"Sg","シーボーギウム",269,"d"],[107,"Bh","ボーリウム",270,"d"],[108,"Hs","ハッシウム",269,"d"],[109,"Mt","マイトネリウム",278,"d"],[110,"Ds","ダームスタチウム",281,"d"],[111,"Rg","レントゲニウム",281,"d"],[112,"Cn","コペルニシウム",285,"d"],[113,"Nh","ニホニウム",286,"p"],[114,"Fl","フレロビウム",289,"p"],[115,"Mc","モスコビウム",289,"p"],[116,"Lv","リバモリウム",293,"p"],[117,"Ts","テネシン",294,"p"],[118,"Og","オガネソン",294,"p"]
+];
+
+const lanthanides = [
+  [57,"La","ランタン",139,"f"],[58,"Ce","セリウム",140,"f"],[59,"Pr","プラセオジム",141,"f"],[60,"Nd","ネオジム",144,"f"],[61,"Pm","プロメチウム",145,"f"],[62,"Sm","サマリウム",150,"f"],[63,"Eu","ユウロピウム",152,"f"],[64,"Gd","ガドリニウム",157,"f"],[65,"Tb","テルビウム",159,"f"],[66,"Dy","ジスプロシウム",163,"f"],[67,"Ho","ホルミウム",165,"f"],[68,"Er","エルビウム",167,"f"],[69,"Tm","ツリウム",169,"f"],[70,"Yb","イッテルビウム",173,"f"],[71,"Lu","ルテチウム",175,"f"]
+];
+
+const actinides = [
+  [89,"Ac","アクチニウム",227,"f"],[90,"Th","トリウム",232,"f"],[91,"Pa","プロトアクチニウム",231,"f"],[92,"U","ウラン",238,"f"],[93,"Np","ネプツニウム",237,"f"],[94,"Pu","プルトニウム",244,"f"],[95,"Am","アメリシウム",243,"f"],[96,"Cm","キュリウム",247,"f"],[97,"Bk","バークレリウム",247,"f"],[98,"Cf","カリホルニウム",251,"f"],[99,"Es","アインスタイニウム",252,"f"],[100,"Fm","フェルミウム",257,"f"],[101,"Md","メンデレビウム",258,"f"],[102,"No","ノーベリウム",259,"f"],[103,"Lr","ローレンシウム",262,"f"]
+];
+
+function formatQ(A) {
+  if (!A) return "";
+  const q = 2000 * A;
+  if (q >= 1000000) return (q/1000000).toFixed(1) + "M";
+  if (q >= 1000) return (q/1000).toFixed(0) + "K";
+  return q.toString();
+}
+
+function createElementCell(el) {
+  if (!el || !el[0]) {
+    const div = document.createElement("div");
+    div.className = "element empty";
+    return div;
+  }
+  const [Z, sym, name, A, block] = el;
+  const div = document.createElement("div");
+  div.className = `element ${block}-block ${sym === "Fe" ? "iron" : ""}`;
+  div.innerHTML = `
+    <div class="atomic-num">${Z}</div>
+    <div class="symbol">${sym}${sym === "Fe" ? " ★" : ""}</div>
+    <div class="name">${name}</div>
+    <div class="q-value">Q=${formatQ(A)}</div>
+  `;
+  return div;
+}
+
+function createPlaceholder(text, block) {
+  const div = document.createElement("div");
+  div.className = `element ${block}-block lan-placeholder`;
+  div.textContent = text;
+  return div;
+}
+
+const table = document.getElementById("periodicTable");
+
+// Period 1
+for (let g = 1; g <= 18; g++) {
+  if (g === 1) table.appendChild(createElementCell(elements[0]));
+  else if (g === 18) table.appendChild(createElementCell(elements[1]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 2
+for (let g = 1; g <= 18; g++) {
+  if (g >= 1 && g <= 2) table.appendChild(createElementCell(elements[2 + g - 1]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[2 + 2 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 3
+for (let g = 1; g <= 18; g++) {
+  if (g >= 1 && g <= 2) table.appendChild(createElementCell(elements[8 + g - 1]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[8 + 2 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 4
+for (let g = 1; g <= 18; g++) {
+  if (g >= 1 && g <= 2) table.appendChild(createElementCell(elements[14 + g - 1]));
+  else if (g >= 3 && g <= 12) table.appendChild(createElementCell(elements[16 + g - 3]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[16 + 10 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 5
+for (let g = 1; g <= 18; g++) {
+  if (g >= 1 && g <= 2) table.appendChild(createElementCell(elements[36 + g - 1]));
+  else if (g >= 3 && g <= 12) table.appendChild(createElementCell(elements[38 + g - 3]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[38 + 10 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 6
+for (let g = 1; g <= 18; g++) {
+  if (g === 1) table.appendChild(createElementCell(elements[54]));
+  else if (g === 2) table.appendChild(createElementCell(elements[55]));
+  else if (g === 3) table.appendChild(createPlaceholder("57-71", "f"));
+  else if (g >= 4 && g <= 12) table.appendChild(createElementCell(elements[56 + 1 + g - 4]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[56 + 1 + 9 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// Period 7
+for (let g = 1; g <= 18; g++) {
+  if (g === 1) table.appendChild(createElementCell(elements[74]));
+  else if (g === 2) table.appendChild(createElementCell(elements[75]));
+  else if (g === 3) table.appendChild(createPlaceholder("89-103", "f"));
+  else if (g >= 4 && g <= 12) table.appendChild(createElementCell(elements[76 + 1 + g - 4]));
+  else if (g >= 13 && g <= 18) table.appendChild(createElementCell(elements[76 + 1 + 9 + g - 13]));
+  else table.appendChild(createElementCell(null));
+}
+
+// F-block
+const fBlock = document.getElementById("fBlock");
+const fLabel1 = document.createElement("div");
+fLabel1.className = "f-block-label";
+fLabel1.textContent = "6段 f-block";
+fBlock.appendChild(fLabel1);
+for (let i = 0; i < 3; i++) fBlock.appendChild(document.createElement("div"));
+lanthanides.forEach(el => fBlock.appendChild(createElementCell(el)));
+
+const fLabel2 = document.createElement("div");
+fLabel2.className = "f-block-label";
+fLabel2.textContent = "7段 f-block";
+fBlock.appendChild(fLabel2);
+for (let i = 0; i < 3; i++) fBlock.appendChild(document.createElement("div"));
+actinides.forEach(el => fBlock.appendChild(createElementCell(el)));
+</script>
+
+</body>
+</html>
