@@ -1,10 +1,10 @@
-# 34. FF→BI のエネルギー配分 ― 光速で移し切り、F は軌跡として残る
+# 35. FF→BI のエネルギー配分 ― 光速で移し切り、F は軌跡として残る
 
-**TUB-TMCC リポジトリ理論展開 v0.34**
+**TUB-TMCC リポジトリ理論展開 v0.35**
 **Date**: 2026-12-16（水）08:48〜08:56
 **Status**: 作業仮説（式の形は Claude の提案、読みの選択は本人）/ 数値はスクリプトで検証済み
 **Author**: 川上真潔（Kawakami Naoyuki）・Claude（検証の相手）
-**検証スクリプト**: [`docs/03-verification/python-scripts/34-verify-ff-bi-allocation.py`](../03-verification/python-scripts/34-verify-ff-bi-allocation.py)（出力：同名の `.output.txt`）
+**検証スクリプト**: [`docs/03-verification/python-scripts/35-verify-ff-bi-allocation.py`](../03-verification/python-scripts/35-verify-ff-bi-allocation.py)（出力：同名の `.output.txt`）
 **前の記録**: [`docs/30`](../30-fb-fp-forces/30-fb-fp-forces.md)、[`docs/33`](../33-mass-as-stored-force/33-mass-as-stored-force.md)
 **双極の側の記録**: [JA0XUY-BPFF logs/2026-12-16.md](https://github.com/kiki054-n/JA0XUY-BPFF/blob/main/logs/2026-12-16.md)
 
