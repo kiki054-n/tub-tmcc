@@ -19,6 +19,7 @@
 - [第43章：質が保存されるとき、何が変わるのか](docs/43-mass-balance/43-mass-balance.md) · [検算コード](docs/03-verification/python-scripts/43-verify-mass-balance.py) — 電子基準の質量分解、β崩壊とヘリウム4の収支、格子線1本あたりのエネルギーを一定とするモデルの棄却。
 - [第44章：格子線の反転と三重境界の分離](docs/44-boundary-reversal/44-boundary-reversal.md) — テトラの反転伝播条件、境界接触と分離の区別、炭素12とヘリウム4の質量収支。章内にPython検算例を収録。
 - [第45章：格子線エネルギーの見直し](docs/45-lattice-line-energy/45-lattice-line-energy.md) · [検算コード](docs/03-verification/python-scripts/45-verify-lattice-line-energy.py) — 格子線1本の過去の値の整理、中性子750本の比較、膜の圧力、2027-01-01の対話の判定台帳。
+- [第46章：質と量、Fの関係、2枚の膜NN](docs/46-quality-quantity-nn/46-quality-quantity-nn.md) · [検算コード](docs/03-verification/python-scripts/46-verify-quality-quantity-nn.py) — 中性子2000要素の数え方、質量の内訳、Fが関係を持つ所、膜2枚の読み。第45章の訂正を含む。
 - [改訂前のREADME（比較基準）](https://github.com/kiki054-n/tub-tmcc/blob/f4e5c5abccb3881768f58451c9242dba7741a495/README.md)
 
 ### 第一原理から質量創成まで（比較仮説）
