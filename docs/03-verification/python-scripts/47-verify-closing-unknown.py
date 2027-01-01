@@ -51,4 +51,15 @@ for t in (0, 1, 1e3, 1e9):
     print(f"t={t:g}: 極からの長さ {2*atan(t):.6f}")
 assert isclose(2*atan(1e12), pi) and isclose(2*atan(3) + 2*atan(1/3), pi)
 print(f"極から極まで {pi:.6f}（半径1）; r と 1/r は球の上で上下対称、入れ替えて動かないのは r=1")
+print("== 7. 125個目のテトラと、段7 ==")
+for q in (164, 486, 496, 500):
+    print(f"粒子 {q}: テトラ {q/4:g}")
+stage = {k: 2*3**(k-1) for k in range(1, 8)}
+new = stage[7] - stage[6]
+fill = 500 - stage[6]
+out = new - fill
+print(f"段6 {stage[6]}, 段7 {stage[7]}, 増える数 {new}; 不足 {fill}, 外へ {out}, 境界250を引いて {out-250}")
+print(f"5x5x5 の外側で 7x7x7 までのマス {7**3-5**3}; 境界250との差 {250-(7**3-5**3)}")
+print(f"124テトラ {124*16} 要素 + 125個目 {16} = {125*16}; ヘリウム {4*125*16}")
+assert (fill, out, out-250, 125*16) == (14, 958, 708, 2000)
 print("検算終了。物理仮説は未検証。")
