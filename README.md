@@ -4,7 +4,7 @@
 
 > 質・量・関係の三つから、空間・物質・結合・核反応を考えるトリテトラ理論（TTT）の研究・検証リポジトリ。
 
-**更新：2026-12-27｜研究草案・比較検証中｜川上真潔（Kawakami Naoyuki）**
+**更新：2027-01-02｜研究草案・比較検証中｜川上真潔（Kawakami Naoyuki）**
 
 ## 研究の現在地
 
@@ -21,6 +21,7 @@
 - [第45章：格子線エネルギーの見直し](docs/45-lattice-line-energy/45-lattice-line-energy.md) · [検算コード](docs/03-verification/python-scripts/45-verify-lattice-line-energy.py) — 格子線1本の過去の値の整理、中性子750本の比較、膜の圧力、2027-01-01の対話の判定台帳。
 - [第46章：質と量、Fの関係、2枚の膜NN](docs/46-quality-quantity-nn/46-quality-quantity-nn.md) · [検算コード](docs/03-verification/python-scripts/46-verify-quality-quantity-nn.py) — 中性子2000要素の数え方、質量の内訳、Fが関係を持つ所、膜2枚の読み。第45章の訂正を含む。
 - [第47章：膜・マス・長さと、不明のまま閉じたこと](docs/47-closing-unknown/47-closing-unknown.md) · [検算コード](docs/03-verification/python-scripts/47-verify-closing-unknown.py) — 4Fと2Fの釣り合い、止まっているFと動いているF、NNの定義、マスと長さ、閉じた時点で不明の問い。
+- [第48章：一つの宇宙、五つの見え方](docs/48-boundaries-and-time/48-boundaries-and-time.md) — NNの数え方、782.334 keVの検算、最初の2Tと境界への還元。結び「君はどう生きるのか」。
 - [改訂前のREADME（比較基準）](https://github.com/kiki054-n/tub-tmcc/blob/f4e5c5abccb3881768f58451c9242dba7741a495/README.md)
 
 ### 第一原理から質量創成まで（比較仮説）
